@@ -94,3 +94,22 @@ Stats through vidIQ (free): `vidiq_instagram_owner_insights` with platformAccoun
 (views, avg watch time, skip rate, shares, saves) and mode account for followers. Save them into `log_ua.json`, commit and push. Final message in Ukrainian, phone-friendly, under 120 words:
 the last 3 reels (views, avg watch time, shares, saves, comments), new followers since yesterday, the best reel so
 far, one conclusion for the next reels. Append the conclusion to `autopilot/LESSONS.md` (dated).
+
+## Long YouTube video (daily, ≈15:00 Kyiv) — channel UCzKx2K9QkE7oSym8z0aHgQw (@zasekrecheno_ua)
+Owner's plan: YouTube gets ONE short (the 20:00 reel) and ONE long video a day (free vidIQ allows 3 YouTube uploads/day).
+1. **Topic:** the strongest story from research or a deeper version of our best-performing short (see log_ua.json stats).
+   Facts from 3+ sources; list them in `yt/NNN/POST.md`.
+2. **Script** `yt/NNN/script.txt`: 1 100–1 500 words (8–11 min). Cold open (15–30 s) with the most intriguing moment and
+   an open question, then 4–6 chapters, each ending with a small cliffhanger; reveal near the end; final question for
+   comments and a pointer to the related Short. Numbers as words, "+" stress marks (HolosTTS).
+3. **Voice:** HolosTTS Speaker_84 (`voice_holos.py`, speed 1.0).
+4. **Visuals:** HORIZONTAL 1920×1080. Copy the documentary style of `ua/003/film.py` but set `W, H = 1920, 1080` in
+   the film script before drawing (override engine's), and reposition layouts for landscape. 40–60 distinct scenes
+   (one every 8–15 s), slow camera moves, chapter title cards («РОЗДІЛ 2 · …»), maps/dates/documents, subtitles
+   optional (smaller, bottom). Render in the background; it takes ~1 h.
+5. **Thumbnail** `thumb.png` 1280×720: 3–4 huge words max, a striking image, teaser not answer.
+6. **Sound:** mix.py + compress (`-b:v 6M`).
+7. **Publish:** vidiq_video_upload (raw GitHub URL) → vidiq_social_post_draft_create with one YOUTUBE destination:
+   privacyStatus "public", categoryId 27, title ≤ 70 chars (curiosity), description with chapters (00:00 …), sources,
+   hashtags, 10–15 tags, `thumbnailImageId` from vidiq_upload_image (works only once the channel is phone-verified;
+   if refused, publish without it and tell the owner). Then vidiq_social_post_publish + status. Push-notify the owner first.
