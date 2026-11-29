@@ -80,6 +80,9 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
     Publish only a reel that passed your own frame check and fact check; if anything is doubtful, do not
     publish and say why. Poll the container until PUBLISHED. Log the reel in `autopilot/log_ua.json`
     (folder, topic, trend it came from, container id, permalink, published time). Commit and push the log.
+10b. **TikTok** (account `_000Dlo37xHwmXdo87Afrh49IdtddjaQL-WV`, owner's settings: public, comments on,
+    music usage confirmed, AI label on): vidiq_social_post_draft_create with the same upload id and a short caption,
+    follow pacing advice, vidiq_social_post_publish, vidiq_social_post_status. Log the TikTok link too.
 11. **Final message** (Ukrainian, short): topic, why (which trend), the Instagram link, anything that failed.
 
 ## Daily report (≈21:30 Kyiv)
