@@ -28,12 +28,16 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
    nobody told). Never copy a video's script, shots or title. Use `LESSONS.md` and past stats to choose.
 2. **Facts.** Verify the story (dates, names, numbers) with at least two independent sources via web search.
    No myths, no invented details, no propaganda. If unsure about a detail, leave it out.
-3. **Script** `ua/NNN/script.txt`, Ukrainian, 70–90 words (32–42 s with the Daniel voice). All numbers written as words.
-   - Line 1 = hook with the most shocking true fact, no intro ("У Вінниці лежить тіло, яке не гниє 140 років.").
-   - Then the story in short punchy sentences, each one a new turn; one open question in the middle
-     ("Але навіщо?") to hold attention; the reveal near the end.
-   - Last line: a loop or a question for comments ("А ви знали? Пишіть у коментарях.") or "Підписуйся — завтра
-     ще одна історія, в яку важко повірити."
+3. **Script** `ua/NNN/script.txt`, Ukrainian, 70–90 words (32–42 s with the Daniel voice). All numbers as words.
+   **Curiosity first, answer last (owner's rule).** Never give away what happened in the hook, the cover or the caption.
+   - Line 1 = a hook that opens a question the viewer needs answered, without the answer:
+     a mystery ("У тисяча дев'ятсот сімдесят другому під Харковом сталося те, що СРСР приховував десятиліттями."),
+     a contradiction ("Щоб загасити пожежу, вони вирішили зробити щось набагато страшніше."),
+     or a "you would not believe" detail. BAD (spoils it): "На Харківщині підірвали атомну бомбу, щоб загасити пожежу."
+   - Reveal step by step: each sentence answers a small question and raises a bigger one. Keep the key fact
+     (what it was, who did it, how it ended) for the second half, and the final twist for the last 5–8 s.
+   - One open question in the middle ("Але навіщо?" / "І тут почалося найдивніше.") to stop the swipe.
+   - Last line: a question for comments or a loop back to the start; never "підписуйся" as the only ending.
 4. **Voice:** `cd ua/NNN && VOICE_SPEED=1.12 python3 ../../autopilot/voice.py script.txt "phrase" …` —
    ElevenLabs, voice Daniel (`onwK4e9ZLuTAKqWW03F9`, multilingual v2, language uk), chosen by the owner
    (Piper sounded robotic, never use it unless ElevenLabs is out of characters; then say so in the final message).
@@ -55,11 +59,14 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
    `ffmpeg -i final_raw.mp4 -c:v libx264 -preset slow -b:v 5M -maxrate 7M -bufsize 10M -c:a copy -movflags +faststart final.mp4`
    (whoosh on cuts, boom/thud on
    reveals, tick for dates, minor chords). Loudness −14 LUFS.
-8. **Cover** `cover.png`: 2–3 lines of huge Ukrainian text in the top third + the key image.
+8. **Cover** `cover.png`: a TEASER, never the answer. 2–4 huge words that make people tap: a question or an
+   unfinished statement ("ЩО ПРИХОВУВАВ СРСР?", "ЦЕ ТРИМАЛИ В ТАЄМНИЦІ 50 РОКІВ", "НІХТО НЕ ПОВІРИВ…"),
+   plus a mysterious image (a detail, a silhouette, a stamped document), not the full scene. No spoilers.
    vidIQ publishing has NO cover field and Instagram uses the first frame, so ALWAYS bake the cover in as
    frame 1: `../../autopilot/cover_first.sh final_nocover.mp4 cover.png final.mp4` (rename the compressed
    file to final_nocover.mp4 first). Check the first frame of final.mp4 is the cover before publishing.
-9. **Caption** `caption.txt` (Ukrainian): hook line, 1–2 sentences of context, a question for comments,
+9. **Caption** `caption.txt` (Ukrainian): a teaser line that does not reveal the outcome, one line of intrigue
+   (place/year/hint), a question for comments,
    6–8 hashtags (#історія #історіяукраїни #цікавіфакти #таємниці #україна + topic tags). Sources in `POST.md`.
 10. **Commit and push** the reel (script, align.json, voice.mp3, sources, cover, final mp4, caption, POST.md;
     never intermediate wavs), then **publish through vidIQ** (free, 0 credits; Instagram account
