@@ -157,7 +157,7 @@ def _render(args):
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium",
                            "-crf", "18", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     nf = len(S["frames"])
-    loop = int(0.5 * FPS)
+    loop = int(0.5 * FPS) if S.get("loop", True) else 0
     for fi in range(a, b):
         c = cairo.Context(surf)
         c.set_antialias(cairo.ANTIALIAS_GOOD)
@@ -174,7 +174,7 @@ def _render(args):
     return path
 
 
-def render(draw, S, out):
+def render(draw, S, out, audio_fn=None):
     tmp = os.path.join(os.path.dirname(os.path.abspath(out)), ".lab_" + os.path.splitext(os.path.basename(out))[0])
     os.makedirs(tmp, exist_ok=True)
     nf = len(S["frames"])
@@ -186,7 +186,7 @@ def render(draw, S, out):
     with open(lst, "w") as fh:
         fh.writelines(f"file '{p}'\n" for p in paths)
     wav = os.path.join(tmp, "a.wav")
-    audio(S, wav)
+    (audio_fn or audio)(S, wav)
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav,
                     "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
