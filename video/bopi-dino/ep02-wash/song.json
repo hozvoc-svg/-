@@ -1,0 +1,21 @@
+{"bpm":120,"start":2.5,"transpose":-5,"voice":"cgSgspJ2msm6clMCkdW9",
+ "_doc":"each line: text + notes; a note is [word, beats, midi or list of midi for syllables]. Lines follow each other bar by bar (4 beats).",
+ "prog":["C","G","C","C", "F","C","G","C", "Am","F","G","G", "C","G","C","C"],
+ "lines":[
+  {"part":"chorus","notes":[["Wash",1,67],["wash",1,64],["wash",0.5,67],["your",0.5,69],["hands",1,67]]},
+  {"part":"chorus","notes":[["Bopi",1,[65,65]],["wash",0.5,65],["your",0.5,64],["hands",2,62]]},
+  {"part":"chorus","notes":[["Rub",0.5,64],["and",0.5,64],["scrub",1,67],["and",0.5,64],["bubble",0.5,[65,64]],["bubble",1,[67,65]]]},
+  {"part":"chorus","notes":[["make",0.5,65],["them",0.5,64],["nice",1,62],["and",0.5,64],["clean",1.5,60]]},
+  {"part":"verse","notes":[["Turn",1,69],["the",0.5,69],["water",1,[72,69]],["on",1.5,65]]},
+  {"part":"verse","notes":[["Squeeze",0.5,64],["the",0.5,64],["soap",1,67],["squish",1,72],["squish",1,72]]},
+  {"part":"verse","notes":[["Front",0.5,71],["and",0.5,71],["back",1,67],["and",0.5,67],["in",0.5,65],["between",1,[64,62]]]},
+  {"part":"verse","notes":[["Germs",1,64],["go",0.5,64],["down",0.5,62],["the",0.5,62],["drain",1.5,60]]},
+  {"part":"bridge","notes":[["Rinse",0.5,69],["rinse",0.5,69],["shake",1,72],["shake",1,72],["shake",1,72]]},
+  {"part":"bridge","notes":[["dry",1,65],["them",0.5,65],["with",0.5,64],["a",0.5,62],["towel",1.5,[65,64]]]},
+  {"part":"bridge","notes":[["Now",0.5,67],["my",0.5,67],["paws",1,71],["are",0.5,69],["clean",1.5,67]]},
+  {"part":"bridge","notes":[["cookie",1,[72,71]],["time",1,69],["for",0.5,71],["me",1.5,74]]},
+  {"part":"chorus","notes":[["Wash",1,67],["wash",1,64],["wash",0.5,67],["your",0.5,69],["hands",1,67]]},
+  {"part":"chorus","notes":[["Bopi",1,[65,65]],["wash",0.5,65],["your",0.5,64],["hands",2,62]]},
+  {"part":"chorus","notes":[["Rub",0.5,64],["and",0.5,64],["scrub",1,67],["and",0.5,64],["bubble",0.5,[65,64]],["bubble",1,[67,65]]]},
+  {"part":"chorus","notes":[["Clean",1,67],["hands",1,72],["yay",2,76]]}
+ ]}

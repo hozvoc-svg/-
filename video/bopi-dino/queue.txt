@@ -1,0 +1,29 @@
+ep02-wash S1
+ep02-wash S2
+ep02-wash S3
+ep02-wash S4
+ep02-wash S5
+ep02-wash S6
+ep02-wash S7
+ep02-wash S8
+ep02-wash S9
+ep02-wash HI wide
+ep02-wash BYE wide
+ep01-brush S1 wide
+ep01-brush S2 wide
+ep01-brush S3 wide
+ep01-brush S4 wide
+ep01-brush S5 wide
+ep01-brush S6 wide
+ep01-brush S7 wide
+ep01-brush S8 wide
+ep01-brush S9 wide
+ep02-wash S1 wide
+ep02-wash S2 wide
+ep02-wash S3 wide
+ep02-wash S4 wide
+ep02-wash S5 wide
+ep02-wash S6 wide
+ep02-wash S7 wide
+ep02-wash S8 wide
+ep02-wash S9 wide

@@ -2,7 +2,8 @@
 then re-time every word onto its beat and replace its pitch with the melody (WORLD vocoder).
 Output: audio/vocals.wav (+ audio/words.json for captions)."""
 import json, os, base64, urllib.request, numpy as np, pyworld as pw, librosa, soundfile as sf
-SR=44100; d=json.load(open('song.json')); beat=60/d['bpm']; T=d['transpose']
+SR=44100; d=json.load(open('song.json')); d['bpm']=float(os.environ.get('BPM',d['bpm'])); beat=60/d['bpm']; T=d['transpose']
+OUT=os.environ.get('OUT','audio'); os.makedirs(OUT,exist_ok=True)
 os.makedirs('audio/lines',exist_ok=True)
 def tts_ts(text,out):
     if os.path.exists(out+'.json'): return json.load(open(out+'.json'))
@@ -66,5 +67,5 @@ for i,L in enumerate(d['lines']):
         tb+=b*beat
     t0+=4*beat
 out/=np.max(np.abs(out))*1.1
-sf.write('audio/vocals.wav',out,SR); json.dump(words,open('audio/words.json','w'),indent=0)
+sf.write(f'{OUT}/vocals.wav',out,SR); json.dump(words,open(f'{OUT}/words.json','w'),indent=0)
 print('vocals', round(total,2),'s', len(words),'words')

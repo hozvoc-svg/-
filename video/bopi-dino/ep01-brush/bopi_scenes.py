@@ -5,7 +5,7 @@ import bpy, math, random, sys, os
 from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['S1']
-SHOT = ARGS[0]; PREVIEW = 'preview' in ARGS
+SHOT = ARGS[0]; PREVIEW = 'preview' in ARGS; WIDE = 'wide' in ARGS   # wide: 16:9 render for the long-form video
 FR = [a for a in ARGS if a.startswith('frames=')]
 FPS = 12
 # shot: (start s, end s) in the final timeline
@@ -30,7 +30,7 @@ try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2
 sc.cycles.transmission_bounces = 6; sc.cycles.transparent_max_bounces = 8; sc.cycles.volume_bounces = 0
-sc.render.resolution_x, sc.render.resolution_y = 540, 960
+sc.render.resolution_x, sc.render.resolution_y = (960, 540) if WIDE else (540, 960)
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NF
 sc.render.image_settings.file_format = 'PNG'
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = -0.3
@@ -111,6 +111,7 @@ def light(kind, loc, energy, color=(1, 1, 1), size=3, target=(0, 0, 1)):
     return o
 def camera(loc, target, lens=50, fstop=2.8):
     d = bpy.data.cameras.new('cam'); d.lens = lens; d.dof.use_dof = True; d.dof.aperture_fstop = fstop
+    if WIDE: d.sensor_fit = 'VERTICAL'; d.sensor_height = 36   # same vertical framing as the 9:16 version, wider view
     o = bpy.data.objects.new('cam', d); sc.collection.objects.link(o); o.location = loc; sc.camera = o
     t = empty('camtarget', target); tr = o.constraints.new('TRACK_TO'); tr.target = t
     tr.track_axis = 'TRACK_NEGATIVE_Z'; tr.up_axis = 'UP_Y'; d.dof.focus_object = t
@@ -206,12 +207,13 @@ def toothbrush(parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):
             cyl((-0.02 + j * 0.04, -0.08, 0.34 + k * 0.035), 0.012, 0.06, toon('bristle', WHITE), e, rot=(math.radians(90), 0, 0))
     cube((0, -0.1, 0.38), (0.06, 0.04, 0.09), toon('paste', (0.4, 0.85, 1.0), rough=0.6), e, bevel=0.02)   # toothpaste blob
     return e
-def germ(loc, parent=None, s=1.0):
+def germ(loc, parent=None, s=1.0, glow=0.0):
     e = empty('germ', loc, parent); e.scale = (s, s, s)
-    sphere((0, 0, 0), 0.05, (1, 1, 1), toon('germ', GERM, rough=0.5), e, seg=24)
+    gm = toon('germglow', GERM, rough=0.5, emit=glow) if glow else toon('germ', GERM, rough=0.5)
+    sphere((0, 0, 0), 0.05, (1, 1, 1), gm, e, seg=24)
     for k in range(6):
         a = k * math.pi / 3
-        cone((0.055 * math.cos(a), 0, 0.055 * math.sin(a)), 0.015, 0.0, 0.03, toon('germ', GERM), e, rot=(0, -a + math.pi / 2, 0))
+        cone((0.055 * math.cos(a), 0, 0.055 * math.sin(a)), 0.015, 0.0, 0.03, gm, e, rot=(0, -a + math.pi / 2, 0))
     for x in (-0.017, 0.017):
         sphere((x, -0.042, 0.012), 0.014, (1, 1, 1), toon('white', WHITE), e, seg=16)
         sphere((x, -0.054, 0.012), 0.007, (1, 1, 1), toon('black', BLACK), e, seg=12)
@@ -414,10 +416,11 @@ elif SHOT == 'S9':  # close smile and jump, "shiny teeth, yay!", sparkles; last 
     bopi.blink(5.0)
 
 # ------------------------------------------------------------------ render
-out = os.path.join(HERE, 'frames', SHOT); os.makedirs(out, exist_ok=True)
+TAG = ('W_' if WIDE else '') + SHOT
+out = os.path.join(HERE, 'frames', TAG); os.makedirs(out, exist_ok=True)
 if PREVIEW:
     fr = int(ARGS[ARGS.index('preview') + 1]) if len(ARGS) > ARGS.index('preview') + 1 and ARGS[ARGS.index('preview') + 1].isdigit() else NF // 2
-    sc.frame_set(fr); sc.render.filepath = os.path.join(HERE, 'preview', f'{SHOT}_{fr:04d}.png')
+    sc.frame_set(fr); sc.render.filepath = os.path.join(HERE, 'preview', f'{TAG}_{fr:04d}.png')
     os.makedirs(os.path.join(HERE, 'preview'), exist_ok=True); bpy.ops.render.render(write_still=True)
 else:
     a, b = 1, NF

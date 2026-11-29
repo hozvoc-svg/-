@@ -1,0 +1,464 @@
+[
+{
+"w": "Wash",
+"t": 2.5,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 3.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 3.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "your",
+"t": 3.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "hands",
+"t": 4.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "Bopi",
+"t": 4.5,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 5.0,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "your",
+"t": 5.25,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "hands",
+"t": 5.5,
+"d": 1.0,
+"part": "chorus"
+},
+{
+"w": "Rub",
+"t": 6.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "and",
+"t": 6.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "scrub",
+"t": 7.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "and",
+"t": 7.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "bubble",
+"t": 7.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "bubble",
+"t": 8.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "make",
+"t": 8.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "them",
+"t": 8.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "nice",
+"t": 9.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "and",
+"t": 9.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "clean",
+"t": 9.75,
+"d": 0.75,
+"part": "chorus"
+},
+{
+"w": "Turn",
+"t": 10.5,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "the",
+"t": 11.0,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "water",
+"t": 11.25,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "on",
+"t": 11.75,
+"d": 0.75,
+"part": "verse"
+},
+{
+"w": "Squeeze",
+"t": 12.5,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "the",
+"t": 12.75,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "soap",
+"t": 13.0,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "squish",
+"t": 13.5,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "squish",
+"t": 14.0,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "Front",
+"t": 14.5,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "and",
+"t": 14.75,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "back",
+"t": 15.0,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "and",
+"t": 15.5,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "in",
+"t": 15.75,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "between",
+"t": 16.0,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "Germs",
+"t": 16.5,
+"d": 0.5,
+"part": "verse"
+},
+{
+"w": "go",
+"t": 17.0,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "down",
+"t": 17.25,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "the",
+"t": 17.5,
+"d": 0.25,
+"part": "verse"
+},
+{
+"w": "drain",
+"t": 17.75,
+"d": 0.75,
+"part": "verse"
+},
+{
+"w": "Rinse",
+"t": 18.5,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "rinse",
+"t": 18.75,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "shake",
+"t": 19.0,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "shake",
+"t": 19.5,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "shake",
+"t": 20.0,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "dry",
+"t": 20.5,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "them",
+"t": 21.0,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "with",
+"t": 21.25,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "a",
+"t": 21.5,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "towel",
+"t": 21.75,
+"d": 0.75,
+"part": "bridge"
+},
+{
+"w": "Now",
+"t": 22.5,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "my",
+"t": 22.75,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "paws",
+"t": 23.0,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "are",
+"t": 23.5,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "clean",
+"t": 23.75,
+"d": 0.75,
+"part": "bridge"
+},
+{
+"w": "cookie",
+"t": 24.5,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "time",
+"t": 25.0,
+"d": 0.5,
+"part": "bridge"
+},
+{
+"w": "for",
+"t": 25.5,
+"d": 0.25,
+"part": "bridge"
+},
+{
+"w": "me",
+"t": 25.75,
+"d": 0.75,
+"part": "bridge"
+},
+{
+"w": "Wash",
+"t": 26.5,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 27.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 27.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "your",
+"t": 27.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "hands",
+"t": 28.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "Bopi",
+"t": 28.5,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "wash",
+"t": 29.0,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "your",
+"t": 29.25,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "hands",
+"t": 29.5,
+"d": 1.0,
+"part": "chorus"
+},
+{
+"w": "Rub",
+"t": 30.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "and",
+"t": 30.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "scrub",
+"t": 31.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "and",
+"t": 31.5,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "bubble",
+"t": 31.75,
+"d": 0.25,
+"part": "chorus"
+},
+{
+"w": "bubble",
+"t": 32.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "Clean",
+"t": 32.5,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "hands",
+"t": 33.0,
+"d": 0.5,
+"part": "chorus"
+},
+{
+"w": "yay",
+"t": 33.5,
+"d": 1.0,
+"part": "chorus"
+}
+]

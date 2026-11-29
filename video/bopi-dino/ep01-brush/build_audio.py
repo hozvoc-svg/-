@@ -1,8 +1,8 @@
 """Backing track + SFX + Bopi's hook line, mixed with audio/vocals.wav -> audio/mix.wav"""
 import json, os, base64, urllib.request, numpy as np, soundfile as sf, librosa, pyworld as pw
 from scipy.signal import butter, sosfilt
-SR=44100; d=json.load(open('song.json')); B=60/d['bpm']; T0=d['start']; TR=d['transpose']
-voc,_=librosa.load('audio/vocals.wav',sr=SR); TOTAL=T0+16*4*B+2.0; voc=np.pad(voc,(0,max(0,int(TOTAL*SR)-len(voc))))[:int(TOTAL*SR)]
+SR=44100; d=json.load(open('song.json')); d['bpm']=float(os.environ.get('BPM',d['bpm'])); OUT=os.environ.get('OUT','audio'); B=60/d['bpm']; T0=d['start']; TR=d['transpose']
+voc,_=librosa.load(f'{OUT}/vocals.wav',sr=SR); TOTAL=T0+16*4*B+2.0; voc=np.pad(voc,(0,max(0,int(TOTAL*SR)-len(voc))))[:int(TOTAL*SR)]
 rng=np.random.default_rng(3)
 def t(x): return np.arange(int(x*SR))/SR
 def env(n,a=0.005,r=0.2):
@@ -98,7 +98,7 @@ f0,tt=pw.harvest(x,SR,frame_period=5);sp=pw.cheaptrick(x,f0,tt,SR);ap=pw.d4c(x,f
 fb=np.arange(sp.shape[1]); sp2=np.array([np.interp(fb/1.12,fb,r) for r in sp])   # smaller "vocal tract" -> cuter
 hook=pw.synthesize(f0*1.35,np.ascontiguousarray(sp2),ap,SR,5); hook/=np.max(np.abs(hook))
 add(sfx,hook,0.25,0.95)
-sf.write('audio/hook_voice.wav',hook,SR)
+sf.write(f'{OUT}/hook_voice.wav',hook,SR)
 # mix: duck music under vocals
 mix=np.zeros_like(music); add(mix,voc,0,1.0)
 venv=np.convolve(np.abs(voc),np.ones(2205)/2205,'same')
@@ -106,5 +106,5 @@ duck=1-0.35*np.clip(venv/0.05,0,1)
 mix+=music*0.55*duck+sfx*0.8
 mix=np.tanh(mix*1.2)/1.2
 mix/=np.max(np.abs(mix))*1.05
-sf.write('audio/mix.wav',np.stack([mix,mix],1),SR)
+sf.write(f'{OUT}/mix.wav',np.stack([mix,mix],1),SR)
 print('mix',round(len(mix)/SR,2),'s')
