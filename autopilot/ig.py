@@ -9,7 +9,7 @@ import json, sys, time, subprocess, urllib.request, urllib.parse, urllib.error, 
 
 BASE = 'https://graph.instagram.com/v23.0/'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOG = os.path.join(ROOT, 'autopilot', 'log.json')
+LOG = os.path.join(ROOT, 'autopilot', os.environ.get('IG_LOG', 'log_ua.json'))
 REPO = 'hozvoc-svg/-'
 
 def call(path, method='GET', **params):

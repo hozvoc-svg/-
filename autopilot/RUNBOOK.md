@@ -1,58 +1,61 @@
-# Autopilot for @neuronbites (Instagram, English psychology reels)
+# Autopilot: Ukrainian channel "неймовірні реальні історії" (Instagram Reels)
 
 You run with nobody watching. Work end to end, never ask questions, never wait for a reply.
 If a step is impossible, skip it, keep going where you can, and say clearly in your final message what failed and why.
 
-Repository: `hozvoc-svg/-`, branch `claude/inspiring-heisenberg-7y05q5`. Everything you make is committed and pushed there.
-Memory between runs: `autopilot/log.json` (every reel, its Instagram id and stats) and `autopilot/followers.json`.
+Niche: incredible TRUE stories in Ukrainian — historical mysteries, forgotten Ukrainian history and folk customs,
+Soviet secrets, survival, disasters, space, spies, rises and falls of brands. Everything must be factually true.
+Schedule: three reels a day, published at ≈08:00, 13:00 and 22:00 Kyiv. Each run makes ONE reel and publishes it.
 
-## Setup (both jobs)
-1. If the repository is not in the working directory, clone it: `git clone https://github.com/hozvoc-svg/- repo && cd repo`
-   and `git checkout claude/inspiring-heisenberg-7y05q5`. If `git push` is refused, attach the repository with the
-   `add_repo` tool (owner `hozvoc-svg`, repo `-`, access `push`) and push again.
-2. `pip install -q pycairo numpy` if `python3 -c "import cairo"` fails.
-3. `python3 autopilot/ig.py check`. If it fails with an auth error, the Instagram token is missing or expired: still do
-   the rest of the job, and start the final message with «⚠️ Ключ Instagram не працює, онови його» and the error.
+Repository `hozvoc-svg/-`, branch `claude/inspiring-heisenberg-7y05q5`. Reels live in `ua/NNN/` (NNN = 001, 002 …).
+Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, stats), `autopilot/LESSONS.md`.
 
-## Night job (≈02:00 Kyiv): research → make → publish
-1. **Research.** `python3 autopilot/trends.py 7` lists English Shorts from the last 7 days that beat their channel size.
-   Ignore anything that is not psychology/relationships/human behaviour (games, cars, K-pop edits, horoscopes,
-   "your birth date reveals…" pseudo-science). Prefer topics with a high ratio (views ÷ subscribers) AND a named,
-   real psychological effect behind them. Skip topics already in `autopilot/log.json`.
-   Also read `autopilot/LESSONS.md` and the stats in `log.json`: lean towards what got the longest average watch time and the most shares.
-2. **Facts.** Only say what research supports. Name the effect or study when there is one. If a viral claim is a myth
-   ("laughing = genius", "sleeping position reveals personality"), either skip it or make the reel about why it's a myth.
-3. **Script** (`reelNN/script.txt`, NN = next free number): 60–80 words, 20–26 s spoken.
-   Structure that works for this channel: a relatable hook in the first sentence that opens a loop
-   ("…psychology has a name for it"), the named effect, why it happens, one practical tip, and the last line
-   "Send this to …" (a specific person: the friend who…, someone who…). Send-to-a-friend endings beat "Follow".
-   The very first frame must already show the conflict/situation, not a title card.
-4. **Voice:** `cd reelNN && python3 ../autopilot/voice.py script.txt "phrase" "phrase" …` (prints timings).
-   If the result is over 27 s, cut words and regenerate.
-5. **Animation:** write `reelNN/cartoonNN.py` in the channel style. Copy the structure of `reel11/cartoon11.py` or
-   `reel10/cartoon10.py`: `engine.py` (characters, backgrounds, captions, transitions) plus `stamp`, `speech`,
-   `phone` helpers imported from `reel07/cartoon7.py`. 5–6 scenes, one per sentence, a new visual event every 2–3 s,
-   a final share scene with a phone and a tapping finger, and a small "Follow @neuronbites" pill.
-6. **Check it with your own eyes.** Render a contact sheet: `PREVIEW_DIR=<scratchpad> python3 cartoonNN.py 0.8 3 5 …`
-   (12 timestamps), glue into one image and look at it. Fix every overlap (text over faces, labels hidden under the
-   title pill, objects off-screen, tiny unreadable text, stray lines). Repeat until clean. Never skip this.
-7. **Render + sound:** `python3 cartoonNN.py`, then write `cues.json` (sfx at phrases: whoosh on scene changes,
-   pop on labels, ding on reveals, buzz on bad moments) and `python3 ../autopilot/mix.py cues.json reelNN_<slug>.mp4`.
-8. **Cover** `cover_reelNN.png` (see `reel11/cover11.py`): 3 lines of big text in the top third, the key scene below,
-   readable when cropped to 3:4 in the profile grid.
-9. **Caption** `reelNN/caption.txt`: hook line + one sentence with the named effect + "Send this to …" + 8 hashtags.
-   Also `reelNN/POST.md` (Ukrainian): why this topic (the trend numbers), the psychology source, the caption.
-10. **Commit and push** (`git add` only the reel's sources, voice, align.json, cover, final mp4, caption, POST.md;
-    never bed.wav/sfx.wav/cartoon_video.mp4). Instagram downloads the files from GitHub, so push BEFORE publishing.
-11. **Publish:** `python3 autopilot/ig.py publish reelNN/reelNN_<slug>.mp4 reelNN/cover_reelNN.png reelNN/caption.txt "<topic>"`
-    then commit and push `autopilot/log.json`.
-12. **Final message (Ukrainian, short):** the topic and why, the Instagram link, and anything that failed.
+## Setup
+1. If the repository is not in the working directory: `git clone https://github.com/hozvoc-svg/- repo && cd repo &&
+   git checkout claude/inspiring-heisenberg-7y05q5`. If `git push` is refused, attach the repo with the `add_repo`
+   tool (owner `hozvoc-svg`, repo `-`, access `push`) and push again.
+2. `pip install -q pycairo numpy piper-tts` (skip what is already installed).
+3. `python3 autopilot/ig.py check`. On an auth error, still make the reel, skip publishing, and start the final
+   message with «⚠️ Ключ Instagram не працює, онови його».
 
-## Afternoon job (≈14:00 Kyiv): report
-1. Setup as above, `git pull`.
-2. `python3 autopilot/ig.py stats`, then commit and push `autopilot/log.json` and `autopilot/followers.json`.
-3. Final message in Ukrainian, phone-friendly, under 120 words:
-   - last night's reel: views, average watch time (s), shares, saves, likes, comments, new followers since yesterday;
-   - comparison with the channel's average and the best reel so far;
-   - one concrete conclusion for the next reel (what to repeat, what to change).
-   Write the conclusion also into `autopilot/LESSONS.md` (append, dated) so the night job can use it.
+## Production run
+1. **Research (10–20 videos).** `python3 autopilot/trends_ua.py 14 20` prints the Ukrainian Shorts that most beat
+   their channel size, with top comments. For each, note: the hook (first line), the emotion (shock, pride, fear,
+   nostalgia), the story shape, and what commenters react to. Look at 3–5 thumbnails (field `thumb`).
+   Pick ONE topic: not already in `log_ua.json`, ideally the same *kind* of story that is trending but a different
+   event (e.g. trend = "Pirogov mummy" → our reel = another embalmed/incorruptible-body mystery, or a Pirogov angle
+   nobody told). Never copy a video's script, shots or title. Use `LESSONS.md` and past stats to choose.
+2. **Facts.** Verify the story (dates, names, numbers) with at least two independent sources via web search.
+   No myths, no invented details, no propaganda. If unsure about a detail, leave it out.
+3. **Script** `ua/NNN/script.txt`, Ukrainian, 75–110 words (30–45 s). All numbers written as words.
+   - Line 1 = hook with the most shocking true fact, no intro ("У Вінниці лежить тіло, яке не гниє 140 років.").
+   - Then the story in short punchy sentences, each one a new turn; one open question in the middle
+     ("Але навіщо?") to hold attention; the reveal near the end.
+   - Last line: a loop or a question for comments ("А ви знали? Пишіть у коментарях.") or "Підписуйся — завтра
+     ще одна історія, в яку важко повірити."
+4. **Voice:** `cd ua/NNN && python3 ../../autopilot/voice_ua.py script.txt` (Piper, free). If ElevenLabs is
+   requested later in LESSONS.md, use `autopilot/voice.py` instead.
+5. **Visuals — documentary style, maximum quality.** One visual per sentence, a new visual event every 2–3 s.
+   Sources, in order: Pexels photos/videos (`api.pexels.com`, key injected by the proxy, if saved),
+   AI stills via Pollinations (`gen.pollinations.ai`/`image.pollinations.ai`, key injected if saved),
+   NASA images (`images-api.nasa.gov`, public domain) for space, Library of Congress (`loc.gov`) for archives.
+   Otherwise draw scenes with `engine.py` (cairo). Never use copyrighted footage from other creators.
+   Treatment: slow Ken Burns zoom/pan on every still, warm-dark grade, vignette, film grain, big dates and
+   place names as kinetic text, map pins where useful, flash/whip transitions on turns, word-highlight captions
+   (bottom third, yellow active word), a thin progress bar.
+6. **Check with your own eyes:** contact sheet of 12 frames; fix overlaps, unreadable text, wrong images. Repeat.
+7. **Sound:** `cues.json` + `python3 ../../autopilot/mix.py cues.json final.mp4` (whoosh on cuts, boom/thud on
+   reveals, tick for dates, minor chords). Loudness −14 LUFS.
+8. **Cover** `cover.png`: 2–3 lines of huge Ukrainian text in the top third + the key image.
+9. **Caption** `caption.txt` (Ukrainian): hook line, 1–2 sentences of context, a question for comments,
+   6–8 hashtags (#історія #історіяукраїни #цікавіфакти #таємниці #україна + topic tags). Sources in `POST.md`.
+10. **Commit and push** the reel (script, align.json, voice.mp3, sources, cover, final mp4, caption, POST.md;
+    never intermediate wavs), then **publish**:
+    `python3 autopilot/ig.py publish ua/NNN/final.mp4 ua/NNN/cover.png ua/NNN/caption.txt "<topic>"`
+    (writes to the log). Commit and push the log.
+11. **Final message** (Ukrainian, short): topic, why (which trend), the Instagram link, anything that failed.
+
+## Daily report (≈14:00 Kyiv)
+`python3 autopilot/ig.py stats`, commit and push. Final message in Ukrainian, phone-friendly, under 120 words:
+the last 3 reels (views, avg watch time, shares, saves, comments), new followers since yesterday, the best reel so
+far, one conclusion for the next reels. Append the conclusion to `autopilot/LESSONS.md` (dated).
