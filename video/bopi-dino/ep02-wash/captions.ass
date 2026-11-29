@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Fredoka,84,&H0032D7FF,&H00FFFFFF,&H00602A4A,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,430,1
+Style: Hook,Fredoka,104,&H00FFFFFF,&H00FFFFFF,&H001E1EC8,&H64000000,-1,0,0,0,100,100,2,0,1,9,4,8,60,60,300,1
+Style: End,Fredoka,120,&H0032D7FF,&H00FFFFFF,&H00602A4A,&H64000000,-1,0,0,0,100,100,2,0,1,9,4,8,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:02.45,Hook,,0,0,0,,{\fad(60,0)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}DON'T TOUCH\NTHE COOKIE!
+Dialogue: 0,0:00:02.35,0:00:04.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Wash {\k50}wash {\k25}wash {\k25}your {\k50}hands!
+Dialogue: 0,0:00:04.35,0:00:06.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}wash {\k25}your {\k100}hands!
+Dialogue: 0,0:00:06.35,0:00:08.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rub {\k25}and {\k50}scrub {\k25}and {\k25}bubble {\k50}bubble!
+Dialogue: 0,0:00:08.35,0:00:10.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}make {\k25}them {\k50}nice {\k25}and {\k75}clean!
+Dialogue: 0,0:00:10.35,0:00:12.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Turn {\k25}the {\k50}water {\k75}on!
+Dialogue: 0,0:00:12.35,0:00:14.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Squeeze {\k25}the {\k50}soap {\k50}squish {\k50}squish!
+Dialogue: 0,0:00:14.35,0:00:16.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Front {\k25}and {\k50}back {\k25}and {\k25}in {\k50}between!
+Dialogue: 0,0:00:16.35,0:00:18.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Germs {\k25}go {\k25}down {\k25}the {\k75}drain!
+Dialogue: 0,0:00:18.35,0:00:20.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rinse {\k25}rinse {\k50}shake {\k50}shake {\k50}shake!
+Dialogue: 0,0:00:20.35,0:00:22.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}dry {\k25}them {\k25}with {\k25}a {\k75}towel!
+Dialogue: 0,0:00:22.35,0:00:24.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Now {\k25}my {\k50}paws {\k25}are {\k75}clean!
+Dialogue: 0,0:00:24.35,0:00:26.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}cookie {\k50}time {\k25}for {\k75}me!
+Dialogue: 0,0:00:26.35,0:00:28.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Wash {\k50}wash {\k25}wash {\k25}your {\k50}hands!
+Dialogue: 0,0:00:28.35,0:00:30.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}wash {\k25}your {\k100}hands!
+Dialogue: 0,0:00:30.35,0:00:32.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rub {\k25}and {\k50}scrub {\k25}and {\k25}bubble {\k50}bubble!
+Dialogue: 0,0:00:32.35,0:00:34.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Clean {\k50}hands {\k100}yay!
+Dialogue: 1,0:00:34.30,0:00:36.40,End,,0,0,0,,{\fad(100,0)\t(0,200,\fscx115\fscy115)\t(200,350,\fscx100\fscy100)}CLEAN HANDS!
