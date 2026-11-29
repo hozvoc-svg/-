@@ -10,3 +10,6 @@ video/**/norm/
 video/**/list.txt
 !video/**/audio/vo*.mp3
 video/**/*.log
+video/house-build/chunks/
+video/house-build/teaser/
+video/house-build/frames/
