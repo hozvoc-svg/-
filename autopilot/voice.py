@@ -1,10 +1,14 @@
 """Voiceover with word timings (ElevenLabs, key injected by the proxy).
 Usage (inside a reel folder): python3 ../autopilot/voice.py script.txt ["phrase to time" ...]"""
-import json, sys, urllib.request, base64
-VOICE = 'nPczCjzI2devNBz1zQrb'  # channel voice, keep it the same for every reel
+import json, sys, os, urllib.request, base64
+# Ukrainian channel voice: Daniel (premade, works on the free plan), chosen by the owner.
+# The old English channel used VOICE_ID=nPczCjzI2devNBz1zQrb (Brian).
+VOICE = os.environ.get('VOICE_ID', 'onwK4e9ZLuTAKqWW03F9')
+LANG = os.environ.get('VOICE_LANG', 'uk')
+SPEED = float(os.environ.get('VOICE_SPEED', '1.05'))
 txt = open(sys.argv[1]).read().replace('\n', ' ').strip()
-body = json.dumps({"text": txt, "model_id": "eleven_multilingual_v2",
-                   "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.1}}).encode()
+body = json.dumps({"text": txt, "model_id": "eleven_multilingual_v2", "language_code": LANG,
+                   "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": SPEED}}).encode()
 req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps", data=body,
                              headers={"Content-Type": "application/json", "xi-api-key": "dummy"})
 d = json.load(urllib.request.urlopen(req, timeout=120))

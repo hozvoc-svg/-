@@ -14,7 +14,7 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
 1. If the repository is not in the working directory: `git clone https://github.com/hozvoc-svg/- repo && cd repo &&
    git checkout claude/inspiring-heisenberg-7y05q5`. If `git push` is refused, attach the repo with the `add_repo`
    tool (owner `hozvoc-svg`, repo `-`, access `push`) and push again.
-2. `pip install -q pycairo numpy piper-tts` (skip what is already installed).
+2. `pip install -q pycairo numpy` (skip what is already installed).
 3. `python3 autopilot/ig.py check`. On an auth error, still make the reel, skip publishing, and start the final
    message with «⚠️ Ключ Instagram не працює, онови його».
 
@@ -27,24 +27,32 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
    nobody told). Never copy a video's script, shots or title. Use `LESSONS.md` and past stats to choose.
 2. **Facts.** Verify the story (dates, names, numbers) with at least two independent sources via web search.
    No myths, no invented details, no propaganda. If unsure about a detail, leave it out.
-3. **Script** `ua/NNN/script.txt`, Ukrainian, 75–110 words (30–45 s). All numbers written as words.
+3. **Script** `ua/NNN/script.txt`, Ukrainian, 70–90 words (32–42 s with the Daniel voice). All numbers written as words.
    - Line 1 = hook with the most shocking true fact, no intro ("У Вінниці лежить тіло, яке не гниє 140 років.").
    - Then the story in short punchy sentences, each one a new turn; one open question in the middle
      ("Але навіщо?") to hold attention; the reveal near the end.
    - Last line: a loop or a question for comments ("А ви знали? Пишіть у коментарях.") or "Підписуйся — завтра
      ще одна історія, в яку важко повірити."
-4. **Voice:** `cd ua/NNN && python3 ../../autopilot/voice_ua.py script.txt` (Piper, free). If ElevenLabs is
-   requested later in LESSONS.md, use `autopilot/voice.py` instead.
+4. **Voice:** `cd ua/NNN && VOICE_SPEED=1.12 python3 ../../autopilot/voice.py script.txt "phrase" …` —
+   ElevenLabs, voice Daniel (`onwK4e9ZLuTAKqWW03F9`, multilingual v2, language uk), chosen by the owner
+   (Piper sounded robotic, never use it unless ElevenLabs is out of characters; then say so in the final message).
+   Target 32–42 s; if longer, shorten the script, do not speed the voice past 1.15.
+   The free plan has 10 000 characters a month (~15 reels); check
+   `curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: dummy"` and warn the owner when
+   fewer than 1 500 remain.
 5. **Visuals — documentary style, maximum quality.** One visual per sentence, a new visual event every 2–3 s.
    Sources, in order: Pexels photos/videos (`api.pexels.com`, key injected by the proxy, if saved),
    AI stills via Pollinations (`gen.pollinations.ai`/`image.pollinations.ai`, key injected if saved),
    NASA images (`images-api.nasa.gov`, public domain) for space, Library of Congress (`loc.gov`) for archives.
-   Otherwise draw scenes with `engine.py` (cairo). Never use copyrighted footage from other creators.
+   Otherwise draw scenes in code: copy `ua/001/film.py` (the template: palette, vignette + grain grade,
+   push-in camera, flash cuts, typewriter dates, stamps, labels, captions) and write new scene functions. Never use copyrighted footage from other creators.
    Treatment: slow Ken Burns zoom/pan on every still, warm-dark grade, vignette, film grain, big dates and
    place names as kinetic text, map pins where useful, flash/whip transitions on turns, word-highlight captions
    (bottom third, yellow active word), a thin progress bar.
 6. **Check with your own eyes:** contact sheet of 12 frames; fix overlaps, unreadable text, wrong images. Repeat.
-7. **Sound:** `cues.json` + `python3 ../../autopilot/mix.py cues.json final.mp4` (whoosh on cuts, boom/thud on
+7. **Sound:** `cues.json` + `python3 ../../autopilot/mix.py cues.json final_raw.mp4`, then compress (grain is heavy):
+   `ffmpeg -i final_raw.mp4 -c:v libx264 -preset slow -b:v 5M -maxrate 7M -bufsize 10M -c:a copy -movflags +faststart final.mp4`
+   (whoosh on cuts, boom/thud on
    reveals, tick for dates, minor chords). Loudness −14 LUFS.
 8. **Cover** `cover.png`: 2–3 lines of huge Ukrainian text in the top third + the key image.
 9. **Caption** `caption.txt` (Ukrainian): hook line, 1–2 sentences of context, a question for comments,

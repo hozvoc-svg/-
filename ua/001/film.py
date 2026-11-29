@@ -12,8 +12,8 @@ import engine
 
 t_of, DUR = load_timing('align.json')
 T = dict(notwar=t_of('Не на війні'), toput=t_of('А щоб'), s1=t_of('Біля села'), burned=t_of('Він палав'),
-         s2=t_of('Тоді в Москві'), s3=t_of('Під землю'), charge=t_of('І заклали'), s4=t_of("Дев'ятого"),
-         s5=t_of('А через'), s6=t_of('Операція'), fire_out=t_of('Вогонь'), truth=t_of('А правду'), s7=t_of('Ви знали'))
+         s2=t_of('Тоді в Москві'), s3=t_of('На глибину'), charge=t_of('заклали'), s4=t_of("Дев'ятого"),
+         s5=t_of('А через'), s6=t_of('Операція'), fire_out=t_of('Операція') + 1.3, truth=t_of('А правду'), s7=t_of('Ви знали'))
 BOOM = T['s4'] + 1.35          # moment of the underground blast
 ERUPT = T['s5'] + 1.6          # the new fountain breaks out
 
@@ -221,7 +221,7 @@ def cutaway(c, t, depth_f, charge_a=0.0, boom=0.0):
 
 def scene3(c, t):
     lt = t - T['s3']
-    cutaway(c, t, eio((t - T['s3'] - 0.3) / 3.4), pop(t, T['charge'] + 0.2, 0.5))
+    cutaway(c, t, eio((t - T['s3'] - 0.2) / 2.0), pop(t, T['charge'] + 0.2, 0.5))
     label(c, W / 2, 330, 'ПОХИЛА СВЕРДЛОВИНА', pop(t, T['s3'] + 0.2), 60)
     if t >= T['charge']: label(c, 360, 1230, 'ЯДЕРНИЙ ЗАРЯД', pop(t, T['charge'] + 0.4), 54, WHITE, SOV_RED)
 
