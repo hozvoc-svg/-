@@ -15,3 +15,5 @@
   ("Одна сигарета врятувала йому життя") works best so far; 42% watched (17.8 s of 42).
 - ua/001 (spoiled cover) is the weakest: 14% watched. Curiosity covers/hooks clearly beat answer-first ones.
 - Still 0 shares and 0 comments: end with a sharper question that invites an opinion, and put one surprising number on screen early.
+
+## 2026-11-29 — owner: every video uses the free HolosTTS voice Speaker_84 (no more ElevenLabs).
