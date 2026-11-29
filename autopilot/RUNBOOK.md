@@ -1,4 +1,4 @@
-# Autopilot: Ukrainian channel "неймовірні реальні історії" (Instagram Reels)
+# Autopilot: Ukrainian channel «Засекречено | Реальні історії» (Instagram Reels)
 
 You run with nobody watching. Work end to end, never ask questions, never wait for a reply.
 If a step is impossible, skip it, keep going where you can, and say clearly in your final message what failed and why.
@@ -15,8 +15,8 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
    git checkout claude/inspiring-heisenberg-7y05q5`. If `git push` is refused, attach the repo with the `add_repo`
    tool (owner `hozvoc-svg`, repo `-`, access `push`) and push again.
 2. `pip install -q pycairo numpy` (skip what is already installed).
-3. `python3 autopilot/ig.py check`. On an auth error, still make the reel, skip publishing, and start the final
-   message with «⚠️ Ключ Instagram не працює, онови його».
+3. `vidiq_social_account_list` (platform INSTAGRAM) must show `canPublish: true`. If not, still make the reel,
+   skip publishing, and start the final message with «⚠️ Instagram відключився від vidIQ, підключи знову».
 
 ## Production run
 1. **Research (10–20 videos).** `python3 autopilot/trends_ua.py 14 20` prints the Ukrainian Shorts that most beat
@@ -58,12 +58,18 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
 9. **Caption** `caption.txt` (Ukrainian): hook line, 1–2 sentences of context, a question for comments,
    6–8 hashtags (#історія #історіяукраїни #цікавіфакти #таємниці #україна + topic tags). Sources in `POST.md`.
 10. **Commit and push** the reel (script, align.json, voice.mp3, sources, cover, final mp4, caption, POST.md;
-    never intermediate wavs), then **publish**:
-    `python3 autopilot/ig.py publish ua/NNN/final.mp4 ua/NNN/cover.png ua/NNN/caption.txt "<topic>"`
-    (writes to the log). Commit and push the log.
+    never intermediate wavs), then **publish through vidIQ** (free, 0 credits; Instagram account
+    `platformAccountId 28587255234282023`): `vidiq_video_upload` with url =
+    `https://raw.githubusercontent.com/hozvoc-svg/-/claude/inspiring-heisenberg-7y05q5/ua/NNN/final.mp4`,
+    then `vidiq_instagram_publish_reel` with that videoUrl and the caption from caption.txt (regular Reel,
+    no trial). vidIQ requires the owner's approval of each exact video: if this run has no approval for it,
+    do NOT publish — finish everything else and end with the video, caption and the line
+    «Підтверди публікацію: напиши "публікуй NNN"». Log the reel in `autopilot/log_ua.json` either way
+    (`status: published | awaiting_approval`, permalink when published). Commit and push the log.
 11. **Final message** (Ukrainian, short): topic, why (which trend), the Instagram link, anything that failed.
 
 ## Daily report (≈14:00 Kyiv)
-`python3 autopilot/ig.py stats`, commit and push. Final message in Ukrainian, phone-friendly, under 120 words:
+Stats through vidIQ (free): `vidiq_instagram_owner_insights` with platformAccountId 28587255234282023, mode reels
+(views, avg watch time, skip rate, shares, saves) and mode account for followers. Save them into `log_ua.json`, commit and push. Final message in Ukrainian, phone-friendly, under 120 words:
 the last 3 reels (views, avg watch time, shares, saves, comments), new followers since yesterday, the best reel so
 far, one conclusion for the next reels. Append the conclusion to `autopilot/LESSONS.md` (dated).
