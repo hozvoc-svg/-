@@ -1,0 +1,90 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Fredoka,78,&H0032D7FF,&H00FFFFFF,&H00602A4A,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,120,120,70,1
+Style: Big,Fredoka,112,&H00FFFFFF,&H00FFFFFF,&H001E1EC8,&H64000000,-1,0,0,0,100,100,2,0,1,9,4,8,80,80,70,1
+Style: Title,Fredoka,120,&H0032D7FF,&H00FFFFFF,&H00602A4A,&H64000000,-1,0,0,0,100,100,2,0,1,10,4,8,80,80,60,1
+Style: Sub,Fredoka,64,&H00FFFFFF,&H00FFFFFF,&H00602A4A,&H64000000,-1,0,0,0,100,100,1,0,1,6,3,2,80,80,80,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:04.90,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}BOPI DINO\NHEALTHY HABITS SONGS
+Dialogue: 1,0:00:01.00,0:00:04.90,Sub,,0,0,0,,{\fad(200,80)}Brush Your Teeth  •  Wash Your Hands
+Dialogue: 1,0:00:05.15,0:00:07.45,Big,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}BOPI FORGOT\NTO BRUSH!
+Dialogue: 0,0:00:07.35,0:00:09.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Brush {\k50}brush {\k25}brush {\k25}your {\k50}teeth!
+Dialogue: 0,0:00:09.35,0:00:11.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}brush {\k25}your {\k100}teeth!
+Dialogue: 0,0:00:11.35,0:00:13.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Up {\k25}and {\k50}down {\k25}and {\k25}round {\k25}and {\k25}round!
+Dialogue: 0,0:00:13.35,0:00:15.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}make {\k25}them {\k50}shiny {\k100}clean!
+Dialogue: 0,0:00:15.35,0:00:17.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Sugar {\k50}bugs {\k25}go {\k75}away!
+Dialogue: 0,0:00:17.35,0:00:19.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Scrub {\k50}scrub {\k25}scrub {\k75}hooray!
+Dialogue: 0,0:00:19.35,0:00:21.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Tiny {\k50}bubbles {\k25}pop {\k25}pop {\k50}pop!
+Dialogue: 0,0:00:21.35,0:00:23.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Brushing {\k25}is {\k25}the {\k100}best!
+Dialogue: 0,0:00:23.35,0:00:25.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Swish {\k25}and {\k25}swish {\k25}and {\k25}spit {\k25}it {\k50}out!
+Dialogue: 0,0:00:25.35,0:00:27.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}one {\k50}two {\k100}three!
+Dialogue: 0,0:00:27.35,0:00:29.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Now {\k25}give {\k25}a {\k25}great {\k50}big {\k50}smile!
+Dialogue: 0,0:00:29.35,0:00:31.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}just {\k50}like {\k100}me!
+Dialogue: 0,0:00:31.35,0:00:33.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Brush {\k50}brush {\k25}brush {\k25}your {\k50}teeth!
+Dialogue: 0,0:00:33.35,0:00:35.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}brush {\k25}your {\k100}teeth!
+Dialogue: 0,0:00:35.35,0:00:37.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Up {\k25}and {\k50}down {\k25}and {\k25}round {\k25}and {\k25}round!
+Dialogue: 0,0:00:37.35,0:00:39.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}shiny {\k50}teeth {\k100}yay!
+Dialogue: 1,0:00:39.30,0:00:41.40,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}SHINY TEETH!
+Dialogue: 1,0:00:41.50,0:00:43.40,Big,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}FASTER!
+Dialogue: 0,0:00:41.35,0:00:43.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Brush {\k42}brush {\k21}brush {\k21}your {\k42}teeth!
+Dialogue: 0,0:00:43.02,0:00:44.78,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Bopi {\k21}brush {\k21}your {\k83}teeth!
+Dialogue: 0,0:00:44.68,0:00:46.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Up {\k21}and {\k42}down {\k21}and {\k21}round {\k21}and {\k21}round!
+Dialogue: 0,0:00:46.35,0:00:48.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}make {\k21}them {\k42}shiny {\k83}clean!
+Dialogue: 0,0:00:48.02,0:00:49.78,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Sugar {\k42}bugs {\k21}go {\k62}away!
+Dialogue: 0,0:00:49.68,0:00:51.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Scrub {\k42}scrub {\k21}scrub {\k62}hooray!
+Dialogue: 0,0:00:51.35,0:00:53.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Tiny {\k42}bubbles {\k21}pop {\k21}pop {\k42}pop!
+Dialogue: 0,0:00:53.02,0:00:54.78,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Brushing {\k21}is {\k21}the {\k83}best!
+Dialogue: 0,0:00:54.68,0:00:56.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Swish {\k21}and {\k21}swish {\k21}and {\k21}spit {\k21}it {\k42}out!
+Dialogue: 0,0:00:56.35,0:00:58.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}one {\k42}two {\k83}three!
+Dialogue: 0,0:00:58.02,0:00:59.78,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Now {\k21}give {\k21}a {\k21}great {\k42}big {\k42}smile!
+Dialogue: 0,0:00:59.68,0:01:01.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}just {\k42}like {\k83}me!
+Dialogue: 0,0:01:01.35,0:01:03.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Brush {\k42}brush {\k21}brush {\k21}your {\k42}teeth!
+Dialogue: 0,0:01:03.02,0:01:04.78,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Bopi {\k21}brush {\k21}your {\k83}teeth!
+Dialogue: 0,0:01:04.68,0:01:06.45,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Up {\k21}and {\k42}down {\k21}and {\k21}round {\k21}and {\k21}round!
+Dialogue: 0,0:01:06.35,0:01:08.12,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}shiny {\k42}teeth {\k83}yay!
+Dialogue: 1,0:01:08.13,0:01:09.78,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}YAY!
+Dialogue: 1,0:01:09.98,0:01:12.28,Big,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}DON'T TOUCH\NTHE COOKIE!
+Dialogue: 0,0:01:12.18,0:01:14.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Wash {\k50}wash {\k25}wash {\k25}your {\k50}hands!
+Dialogue: 0,0:01:14.18,0:01:16.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}wash {\k25}your {\k100}hands!
+Dialogue: 0,0:01:16.18,0:01:18.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rub {\k25}and {\k50}scrub {\k25}and {\k25}bubble {\k50}bubble!
+Dialogue: 0,0:01:18.18,0:01:20.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}make {\k25}them {\k50}nice {\k25}and {\k75}clean!
+Dialogue: 0,0:01:20.18,0:01:22.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Turn {\k25}the {\k50}water {\k75}on!
+Dialogue: 0,0:01:22.18,0:01:24.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Squeeze {\k25}the {\k50}soap {\k50}squish {\k50}squish!
+Dialogue: 0,0:01:24.18,0:01:26.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Front {\k25}and {\k50}back {\k25}and {\k25}in {\k50}between!
+Dialogue: 0,0:01:26.18,0:01:28.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Germs {\k25}go {\k25}down {\k25}the {\k75}drain!
+Dialogue: 0,0:01:28.18,0:01:30.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rinse {\k25}rinse {\k50}shake {\k50}shake {\k50}shake!
+Dialogue: 0,0:01:30.18,0:01:32.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}dry {\k25}them {\k25}with {\k25}a {\k75}towel!
+Dialogue: 0,0:01:32.18,0:01:34.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Now {\k25}my {\k50}paws {\k25}are {\k75}clean!
+Dialogue: 0,0:01:34.18,0:01:36.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}cookie {\k50}time {\k25}for {\k75}me!
+Dialogue: 0,0:01:36.18,0:01:38.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Wash {\k50}wash {\k25}wash {\k25}your {\k50}hands!
+Dialogue: 0,0:01:38.18,0:01:40.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Bopi {\k25}wash {\k25}your {\k100}hands!
+Dialogue: 0,0:01:40.18,0:01:42.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k25}Rub {\k25}and {\k50}scrub {\k25}and {\k25}bubble {\k50}bubble!
+Dialogue: 0,0:01:42.18,0:01:44.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k50}Clean {\k50}hands {\k100}yay!
+Dialogue: 1,0:01:44.13,0:01:46.23,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}CLEAN HANDS!
+Dialogue: 1,0:01:46.33,0:01:48.23,Big,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}FASTER!
+Dialogue: 0,0:01:46.18,0:01:47.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Wash {\k42}wash {\k21}wash {\k21}your {\k42}hands!
+Dialogue: 0,0:01:47.85,0:01:49.62,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Bopi {\k21}wash {\k21}your {\k83}hands!
+Dialogue: 0,0:01:49.52,0:01:51.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Rub {\k21}and {\k42}scrub {\k21}and {\k21}bubble {\k42}bubble!
+Dialogue: 0,0:01:51.18,0:01:52.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}make {\k21}them {\k42}nice {\k21}and {\k62}clean!
+Dialogue: 0,0:01:52.85,0:01:54.62,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Turn {\k21}the {\k42}water {\k62}on!
+Dialogue: 0,0:01:54.52,0:01:56.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Squeeze {\k21}the {\k42}soap {\k42}squish {\k42}squish!
+Dialogue: 0,0:01:56.18,0:01:57.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Front {\k21}and {\k42}back {\k21}and {\k21}in {\k42}between!
+Dialogue: 0,0:01:57.85,0:01:59.62,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Germs {\k21}go {\k21}down {\k21}the {\k62}drain!
+Dialogue: 0,0:01:59.52,0:02:01.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Rinse {\k21}rinse {\k42}shake {\k42}shake {\k42}shake!
+Dialogue: 0,0:02:01.18,0:02:02.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}dry {\k21}them {\k21}with {\k21}a {\k62}towel!
+Dialogue: 0,0:02:02.85,0:02:04.62,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Now {\k21}my {\k42}paws {\k21}are {\k62}clean!
+Dialogue: 0,0:02:04.52,0:02:06.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}cookie {\k42}time {\k21}for {\k62}me!
+Dialogue: 0,0:02:06.18,0:02:07.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Wash {\k42}wash {\k21}wash {\k21}your {\k42}hands!
+Dialogue: 0,0:02:07.85,0:02:09.62,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Bopi {\k21}wash {\k21}your {\k83}hands!
+Dialogue: 0,0:02:09.52,0:02:11.28,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k21}Rub {\k21}and {\k42}scrub {\k21}and {\k21}bubble {\k42}bubble!
+Dialogue: 0,0:02:11.18,0:02:12.95,Lyric,,0,0,0,,{\fad(80,60)}{\k15}{\k42}Clean {\k42}hands {\k83}yay!
+Dialogue: 1,0:02:12.97,0:02:14.62,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}YAY!
+Dialogue: 1,0:02:14.97,0:02:20.57,Title,,0,0,0,,{\fad(80,80)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}BYE BYE, FRIENDS!\NSEE YOU NEXT TIME!
