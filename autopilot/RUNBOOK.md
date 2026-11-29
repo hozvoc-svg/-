@@ -56,6 +56,9 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
    (whoosh on cuts, boom/thud on
    reveals, tick for dates, minor chords). Loudness −14 LUFS.
 8. **Cover** `cover.png`: 2–3 lines of huge Ukrainian text in the top third + the key image.
+   vidIQ publishing has NO cover field and Instagram uses the first frame, so ALWAYS bake the cover in as
+   frame 1: `../../autopilot/cover_first.sh final_nocover.mp4 cover.png final.mp4` (rename the compressed
+   file to final_nocover.mp4 first). Check the first frame of final.mp4 is the cover before publishing.
 9. **Caption** `caption.txt` (Ukrainian): hook line, 1–2 sentences of context, a question for comments,
    6–8 hashtags (#історія #історіяукраїни #цікавіфакти #таємниці #україна + topic tags). Sources in `POST.md`.
 10. **Commit and push** the reel (script, align.json, voice.mp3, sources, cover, final mp4, caption, POST.md;
