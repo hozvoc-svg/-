@@ -7,6 +7,8 @@
   "enabledPlugins": {
     "video-studio@hozvoc-video": true
   },
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
       "mcp__vidIQ__vidiq_video_upload",
