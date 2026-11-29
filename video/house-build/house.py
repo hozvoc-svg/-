@@ -8,7 +8,7 @@ few minutes, then held to 30 fps in ffmpeg.
 Usage (EGL_PLATFORM=surfaceless /opt/bpyenv/bin/python house.py ...):
   house.py info                      -> event counts and phase times
   house.py preview t=SEC[,SEC]       -> preview/t_<sec>.png
-  house.py render a=SEC b=SEC        -> frames/######.png for that time span (resumable)
+  house.py render a=SEC b=SEC        -> frames/######.jpg for that time span (resumable)
 """
 import bpy, sys, os, math, random, json
 from math import radians
@@ -474,9 +474,11 @@ if __name__ == '__main__':
             bpy.ops.render.render(write_still=True)
     elif cmd == 'render':
         os.makedirs(f'{HERE}/frames', exist_ok=True)
+        # JPEG q95 (~150 KB) instead of PNG (~2.5 MB): the disk allowance cannot hold 36k PNGs
+        sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95
         a, b = frame(float(opts['a'])), min(frame(float(opts['b'])), frame(TOTAL))
         for f in range(a, b + 1):
-            out = f'{HERE}/frames/{f:06d}.png'
-            if os.path.exists(out): continue
+            out = f'{HERE}/frames/{f:06d}.jpg'
+            if os.path.exists(out) or os.path.exists(out[:-3] + 'png') or os.path.exists(f'{HERE}/chunks/{(f - 1) // 1000:03d}.mp4'): continue
             sc.frame_set(f); sc.render.filepath = out; bpy.ops.render.render(write_still=True)
         print('DONE', a, b)

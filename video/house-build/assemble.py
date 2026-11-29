@@ -1,5 +1,5 @@
 """Builds labels.ass + YouTube chapters from phases.json, then encodes final.mp4 (1080p30) with the music.
-Run after all frames exist: python3 assemble.py [check]   ('check' only verifies frames)."""
+Run after pack.py has made all chunks: python3 assemble.py [check]   ('check' only verifies frames)."""
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 TOTAL = 7200; RFPS = 5
@@ -38,14 +38,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 open('labels.ass', 'w').write(head + '\n'.join(ev) + '\n')
 
 need = int(TOTAL * RFPS) + 1
-missing = [f for f in range(1, need + 1) if not os.path.exists(f'frames/{f:06d}.png')]
-print('frames missing:', len(missing), (missing[:5] if missing else ''))
+nch = (need + 999) // 1000
+missing = [k for k in range(nch) if not os.path.exists(f'chunks/{k:03d}.mp4')]
+print('chunks missing:', len(missing), missing[:5])
 if 'check' in sys.argv or missing: sys.exit(0 if not missing else 1)
+open('chunks.txt', 'w').write(''.join(f"file 'chunks/{k:03d}.mp4'\n" for k in range(nch)))
 
 L = TOTAL + INTRO
-subprocess.run(['ffmpeg', '-v', 'error', '-stats', '-y', '-framerate', '30', '-i', 'frames/%06d.png',
-    '-framerate', str(RFPS), '-i', 'frames/%06d.png', '-i', 'audio/music.wav',
-    '-filter_complex', f"[0:v]select='not(mod(n,48))',setpts=N/30/TB,trim=duration={INTRO}[iv];[1:v]fps=30[mv];[iv][mv]concat=n=2:v=1:a=0,"
+subprocess.run(['ffmpeg', '-v', 'error', '-stats', '-y', '-framerate', '30', '-i', 'teaser/%06d.png',
+    '-f', 'concat', '-safe', '0', '-i', 'chunks.txt', '-i', 'audio/music.wav',
+    '-filter_complex', f"[0:v]trim=duration={INTRO},setpts=PTS-STARTPTS[iv];[1:v]fps=30,setpts=PTS-STARTPTS[mv];[iv][mv]concat=n=2:v=1:a=0,"
                        f"eq=saturation=1.15:contrast=1.04,ass=labels.ass,fade=in:0:20,fade=out:st={L - 4}:d=4,format=yuv420p[v];"
                        f'[2:a]afade=in:d=2,afade=out:st={L - 6}:d=6,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
     '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'faster', '-crf', '20', '-tune', 'animation',
