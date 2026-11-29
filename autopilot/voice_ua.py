@@ -12,6 +12,7 @@ os.makedirs(MODEL_DIR, exist_ok=True)
 for f in (MODEL, MODEL + '.json'):
     if not os.path.exists(f): urllib.request.urlretrieve(URL + os.path.basename(f), f)
 speed = float(sys.argv[2]) if len(sys.argv) > 2 else 0.92
+GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.22  # pause between sentences, s
 text = open(sys.argv[1]).read().replace('\n', ' ').strip()
 sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', text) if s.strip()]
 sr = None; audio = []; chars = []; starts = []; ends = []; t = 0.0
@@ -30,7 +31,7 @@ for i, s in enumerate(sents):
         for k, ch in enumerate(wd + (' ' if j < len(words) - 1 else '')):
             chars.append(ch); cs = pos + wdur * k / (len(wd) + 1); starts.append(cs); ends.append(cs + wdur / (len(wd) + 1))
         pos += wdur
-    gap = 0.35 if i < len(sents) - 1 else 0.0
+    gap = GAP if i < len(sents) - 1 else 0.0
     audio.append(x); audio.append(np.zeros(int(gap * sr), np.int16))
     if i < len(sents) - 1: chars.append(' '); starts.append(t + dur); ends.append(t + dur + gap)
     t += dur + gap
