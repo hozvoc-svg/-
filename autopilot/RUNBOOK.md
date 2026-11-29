@@ -83,6 +83,8 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
 10b. **TikTok** (account `_000Dlo37xHwmXdo87Afrh49IdtddjaQL-WV`, owner's settings: public, comments on,
     music usage confirmed, AI label on): vidiq_social_post_draft_create with the same upload id and a short caption,
     follow pacing advice, vidiq_social_post_publish, vidiq_social_post_status. Log the TikTok link too.
+10c. **YouTube Shorts** (channel `UCzKx2K9QkE7oSym8z0aHgQw`, @zasekrecheno_ua, public, category 27): same draft as TikTok,
+    title ending with " #shorts". The free vidIQ plan allows 3 YouTube uploads a day (resets 10:00 Kyiv).
 11. **Final message** (Ukrainian, short): topic, why (which trend), the Instagram link, anything that failed.
 
 ## Daily report (≈21:30 Kyiv)
