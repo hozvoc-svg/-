@@ -38,13 +38,15 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
      (what it was, who did it, how it ended) for the second half, and the final twist for the last 5–8 s.
    - One open question in the middle ("Але навіщо?" / "І тут почалося найдивніше.") to stop the swipe.
    - Last line: a question for comments or a loop back to the start; never "підписуйся" as the only ending.
-4. **Voice:** `cd ua/NNN && VOICE_SPEED=1.12 python3 ../../autopilot/voice.py script.txt "phrase" …` —
-   ElevenLabs, voice Daniel (`onwK4e9ZLuTAKqWW03F9`, multilingual v2, language uk), chosen by the owner
-   (Piper sounded robotic, never use it unless ElevenLabs is out of characters; then say so in the final message).
-   Target 32–42 s; if longer, shorten the script, do not speed the voice past 1.15.
-   The free plan has 10 000 characters a month (~15 reels); check
-   `curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: dummy"` and warn the owner when
-   fewer than 1 500 remain.
+4. **Voice.** Default for shorts: ElevenLabs, voice Daniel (`onwK4e9ZLuTAKqWW03F9`, multilingual v2, uk):
+   `cd ua/NNN && VOICE_SPEED=1.12 python3 ../../autopilot/voice.py script.txt "phrase" …`. Target 32–42 s.
+   Check characters first: `curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: dummy"`.
+   If fewer than 900 characters remain (free plan, resets on the 29th), switch to the FREE voice the owner chose:
+   **HolosTTS Speaker_84** — `python3 ../../autopilot/voice_holos.py script.txt 1.05` (install once per container:
+   `pip install -q holos-tts-onnx git+https://github.com/patriotyk/ipa-uk.git`, owner-approved). For HolosTTS put "+"
+   after the stressed vowel of every word of 2+ syllables in script.txt (e.g. «сигаре+та», «життя+»); wrong stress is
+   the main thing that makes it sound unnatural. Long YouTube videos always use HolosTTS. Never use Piper.
+   Say in the final message which voice was used.
 5. **Visuals — documentary style, maximum quality.** One visual per sentence, a new visual event every 2–3 s.
    Sources, in order: Pexels photos/videos (`api.pexels.com`, key injected by the proxy, if saved),
    AI stills via Pollinations (`gen.pollinations.ai`/`image.pollinations.ai`, key injected if saved),
