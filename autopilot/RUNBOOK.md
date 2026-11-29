@@ -75,6 +75,8 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
     then `vidiq_instagram_publish_reel` with that videoUrl and the caption from caption.txt (regular Reel,
     no trial). On 2026-11-29 the owner gave standing approval for every reel this autopilot makes to be published on
     their account without asking first (regular Reel, no trial, no AI label, caption from caption.txt).
+    The Claude app still shows a one-time permission prompt for every vidIQ publish (it has no "always" option),
+    so right before publishing send a PushNotification: «🎬 Ролик "<тема>" готовий — натисни «Дозволити один раз»».
     Publish only a reel that passed your own frame check and fact check; if anything is doubtful, do not
     publish and say why. Poll the container until PUBLISHED. Log the reel in `autopilot/log_ua.json`
     (folder, topic, trend it came from, container id, permalink, published time). Commit and push the log.
