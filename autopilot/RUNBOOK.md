@@ -5,7 +5,8 @@ If a step is impossible, skip it, keep going where you can, and say clearly in y
 
 Niche: incredible TRUE stories in Ukrainian — historical mysteries, forgotten Ukrainian history and folk customs,
 Soviet secrets, survival, disasters, space, spies, rises and falls of brands. Everything must be factually true.
-Schedule: three reels a day, published at ≈08:00, 13:00 and 22:00 Kyiv. Each run makes ONE reel and publishes it.
+Schedule (Ukrainian audience peaks): three reels a day, published at ≈08:00 (morning commute), 13:00 (lunch)
+and 20:00 (evening, the biggest peak). Each run makes ONE reel and publishes it. Report at ≈21:30.
 
 Repository `hozvoc-svg/-`, branch `claude/inspiring-heisenberg-7y05q5`. Reels live in `ua/NNN/` (NNN = 001, 002 …).
 Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, stats), `autopilot/LESSONS.md`.
@@ -62,13 +63,14 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
     `platformAccountId 28587255234282023`): `vidiq_video_upload` with url =
     `https://raw.githubusercontent.com/hozvoc-svg/-/claude/inspiring-heisenberg-7y05q5/ua/NNN/final.mp4`,
     then `vidiq_instagram_publish_reel` with that videoUrl and the caption from caption.txt (regular Reel,
-    no trial). vidIQ requires the owner's approval of each exact video: if this run has no approval for it,
-    do NOT publish — finish everything else and end with the video, caption and the line
-    «Підтверди публікацію: напиши "публікуй NNN"». Log the reel in `autopilot/log_ua.json` either way
-    (`status: published | awaiting_approval`, permalink when published). Commit and push the log.
+    no trial). On 2026-11-29 the owner gave standing approval for every reel this autopilot makes to be published on
+    their account without asking first (regular Reel, no trial, no AI label, caption from caption.txt).
+    Publish only a reel that passed your own frame check and fact check; if anything is doubtful, do not
+    publish and say why. Poll the container until PUBLISHED. Log the reel in `autopilot/log_ua.json`
+    (folder, topic, trend it came from, container id, permalink, published time). Commit and push the log.
 11. **Final message** (Ukrainian, short): topic, why (which trend), the Instagram link, anything that failed.
 
-## Daily report (≈14:00 Kyiv)
+## Daily report (≈21:30 Kyiv)
 Stats through vidIQ (free): `vidiq_instagram_owner_insights` with platformAccountId 28587255234282023, mode reels
 (views, avg watch time, skip rate, shares, saves) and mode account for followers. Save them into `log_ua.json`, commit and push. Final message in Ukrainian, phone-friendly, under 120 words:
 the last 3 reels (views, avg watch time, shares, saves, comments), new followers since yesterday, the best reel so
