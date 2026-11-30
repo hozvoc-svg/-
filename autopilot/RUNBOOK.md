@@ -109,3 +109,9 @@ Owner's plan: YouTube gets ONE short (the 20:00 reel) and ONE long video a day (
    privacyStatus "public", categoryId 27, title ≤ 70 chars (curiosity), description with chapters (00:00 …), sources,
    hashtags, 10–15 tags, `thumbnailImageId` from vidiq_upload_image (works only once the channel is phone-verified;
    if refused, publish without it and tell the owner). Then vidiq_social_post_publish + status. Push-notify the owner first.
+
+## YouTube 3-day cycle (owner, 2026-11-30)
+Day index = (Kyiv date − 2026-11-30) mod 3.
+- Index 0 ("long day"): YouTube gets the long video (~15:00) + the evening Short (~20:00).
+- Index 1, 2 ("two-shorts day"): YouTube gets the midday Short (~13:00) + the evening Short (~20:00); no long video.
+Instagram and TikTok always get all three daily reels.
