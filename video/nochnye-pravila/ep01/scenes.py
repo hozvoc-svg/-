@@ -13,7 +13,7 @@ random.seed(11)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
-sc.cycles.samples = 24 if PREVIEW else 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
+sc.cycles.samples = 24 if PREVIEW else 32; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03
 sc.cycles.use_denoising = True
 try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 except Exception: pass
