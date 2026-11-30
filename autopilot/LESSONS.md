@@ -17,3 +17,9 @@
 - Still 0 shares and 0 comments: end with a sharper question that invites an opinion, and put one surprising number on screen early.
 
 ## 2026-11-29 — owner: every video uses the free HolosTTS voice Speaker_84 (no more ElevenLabs).
+
+## 2026-11-30 morning — YouTube Shorts is the strongest platform
+- First 10 h on YouTube: «Що сталося під Харковом у 1972?» 1 271 views (19 likes, 2 comments), «Одна сигарета…» 869,
+  «Це квиток в один кінець» 189 — vs ~200 views total for the same reels on Instagram.
+- The same Fakel reel was the weakest on Instagram (spoiler caption/cover) and the best on YouTube (question title):
+  the title/caption hook decides. Always use a question or an unfinished statement as the title.
