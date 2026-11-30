@@ -11,16 +11,17 @@ Style: Step,Inter ExtraBold,40,&H00FFFFFF,&H00FFFFFF,&H00202020,&H80000000,1,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:01.00,0:00:08.00,Title,,0,0,0,,{\fad(600,600)}BUILDING A HOUSE\N{\fs44}FROM START TO FINISH
-Dialogue: 0,0:02:18.20,0:02:26.20,Step,,0,0,0,,{\fad(500,500)}STEP 1  ·  EXCAVATION
-Dialogue: 0,0:09:34.20,0:09:42.20,Step,,0,0,0,,{\fad(500,500)}STEP 2  ·  GRAVEL & FORMWORK
-Dialogue: 0,0:15:03.20,0:15:11.20,Step,,0,0,0,,{\fad(500,500)}STEP 3  ·  REBAR
-Dialogue: 0,0:18:58.20,0:19:06.20,Step,,0,0,0,,{\fad(500,500)}STEP 4  ·  CONCRETE FOUNDATION
-Dialogue: 0,0:22:50.90,0:22:58.90,Step,,0,0,0,,{\fad(500,500)}STEP 5  ·  GROUND FLOOR WALLS
-Dialogue: 0,0:44:23.10,0:44:31.10,Step,,0,0,0,,{\fad(500,500)}STEP 6  ·  FLOOR JOISTS & SECOND FLOOR WALLS
-Dialogue: 0,1:11:08.50,1:11:16.50,Step,,0,0,0,,{\fad(500,500)}STEP 7  ·  GABLES
-Dialogue: 0,1:16:09.70,1:16:17.70,Step,,0,0,0,,{\fad(500,500)}STEP 8  ·  ROOF TRUSSES & TILES
-Dialogue: 0,1:43:54.50,1:44:02.50,Step,,0,0,0,,{\fad(500,500)}STEP 9  ·  WINDOWS & DOORS
-Dialogue: 0,1:46:41.00,1:46:49.00,Step,,0,0,0,,{\fad(500,500)}STEP 10  ·  PLASTER
-Dialogue: 0,1:53:37.20,1:53:45.20,Step,,0,0,0,,{\fad(500,500)}STEP 11  ·  LANDSCAPING
-Dialogue: 0,1:59:16.00,1:59:24.00,Step,,0,0,0,,{\fad(500,500)}STEP 12  ·  FINISHED HOUSE
-Dialogue: 1,2:00:13.00,2:00:24.00,Title,,0,0,0,,{\fad(800,800)}FINISHED
+Dialogue: 0,0:01:22.10,0:01:30.10,Step,,0,0,0,,{\fad(500,500)}STEP 1  ·  EXCAVATION
+Dialogue: 0,0:05:00.10,0:05:08.10,Step,,0,0,0,,{\fad(500,500)}STEP 2  ·  GRAVEL & FORMWORK
+Dialogue: 0,0:07:44.60,0:07:52.60,Step,,0,0,0,,{\fad(500,500)}STEP 3  ·  REBAR
+Dialogue: 0,0:09:42.10,0:09:50.10,Step,,0,0,0,,{\fad(500,500)}STEP 4  ·  CONCRETE FOUNDATION
+Dialogue: 0,0:11:38.45,0:11:46.45,Step,,0,0,0,,{\fad(500,500)}STEP 5  ·  GROUND FLOOR WALLS
+Dialogue: 0,0:22:24.55,0:22:32.55,Step,,0,0,0,,{\fad(500,500)}STEP 6  ·  FLOOR JOISTS & SECOND FLOOR WALLS
+Dialogue: 0,0:35:47.25,0:35:55.25,Step,,0,0,0,,{\fad(500,500)}STEP 7  ·  GABLES
+Dialogue: 0,0:38:17.85,0:38:25.85,Step,,0,0,0,,{\fad(500,500)}STEP 8  ·  ROOF TRUSSES & TILES
+Dialogue: 0,0:52:10.25,0:52:18.25,Step,,0,0,0,,{\fad(500,500)}STEP 9  ·  WINDOWS & DOORS
+Dialogue: 0,0:53:33.50,0:53:41.50,Step,,0,0,0,,{\fad(500,500)}STEP 10  ·  PLASTER
+Dialogue: 0,0:57:01.60,0:57:09.60,Step,,0,0,0,,{\fad(500,500)}STEP 11  ·  LANDSCAPING
+Dialogue: 1,1:00:27.00,1:00:37.00,Title,,0,0,0,,{\fad(800,800)}FINISHED
+Dialogue: 0,1:30:27.00,1:30:35.00,Step,,0,0,0,,{\fad(500,500)}GOLDEN HOUR
+Dialogue: 0,1:45:27.00,1:45:35.00,Step,,0,0,0,,{\fad(500,500)}NIGHT: LIGHTS ON

@@ -1,14 +1,16 @@
 0:00 The whole build in 25 seconds
 0:25 Start: the empty plot
-2:17 Excavation
-9:33 Gravel & formwork
-15:02 Rebar
-18:57 Concrete foundation
-22:49 Ground floor walls
-44:22 Floor joists & second floor walls
-1:11:07 Gables
-1:16:08 Roof trusses & tiles
-1:43:53 Windows & doors
-1:46:40 Plaster
-1:53:36 Landscaping
-1:59:15 Finished house
+1:21 Excavation
+4:59 Gravel & formwork
+7:43 Rebar
+9:41 Concrete foundation
+11:37 Ground floor walls
+22:23 Floor joists & second floor walls
+35:46 Gables
+38:16 Roof trusses & tiles
+52:09 Windows & doors
+53:32 Plaster
+57:00 Landscaping
+1:00:25 The finished house
+1:30:25 Golden hour
+1:45:25 Night: lights on
