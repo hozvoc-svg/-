@@ -110,5 +110,15 @@
   "tiktok_post_id": "2ef3e6ca-6297-48d4-b53a-86d6b5270957",
   "youtube": null,
   "note": "YT day index 0: long video + evening short only"
+ },
+ {
+  "id": "yt/001",
+  "topic": "Операція «Факел» — повна історія (довге відео)",
+  "date": "2026-11-30",
+  "slot": "15:00",
+  "duration": "7:57",
+  "youtube": "https://www.youtube.com/watch?v=EhL0u8037f0",
+  "yt_post_id": "b2e753b9-bb02-4cd0-b94f-b1888490fe9b",
+  "thumbnail": "uploaded (thumbnailImageId)"
  }
 ]
