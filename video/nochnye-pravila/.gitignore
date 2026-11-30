@@ -1,0 +1,9 @@
+*/preview/
+*/contact.jpg
+*/out/*video_only.mp4
+*.log
+branding/banner_safe_preview.jpg
+!branding/*.png
+!*/out/cover.png
+!*/tex/*.png
+!*/out/*.mp4
