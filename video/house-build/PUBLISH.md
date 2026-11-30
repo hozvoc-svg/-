@@ -1,6 +1,6 @@
 # Канал 4 · Відео #1 — Building a House From Start to Finish (2 години)
 
-**Файл:** `final.mp4` (1920×1080, 30 fps, 2:00:25, музика −14 LUFS) · **Обкладинка:** `cover.png` (1280×720)
+**Файл:** `final.mp4` (1920×1080, 30 fps, 2:00:25, музика −14 LUFS) — будівництво ~1 год, далі 1 год готовий будинок: день, захід сонця, ніч · **Обкладинка:** `cover.png` (1280×720)
 
 ## Тайтл (оберіть один)
 1. **Building a House From Start to Finish — 2 Hours, No Talking** ← рекомендований
@@ -9,22 +9,24 @@
 
 ## Опис
 ```
-An empty plot becomes a finished two-storey house — every stage, from the first stakes to the last fence post. No talking, just the build and calm lo-fi music. Good for studying, working or falling asleep.
+An empty plot becomes a finished two-storey house — every stage, from the first stakes to the last fence post. Then an hour with the finished house: daylight, golden hour and night with the lights on. No talking, just the build and calm lo-fi music. Good for studying, working or falling asleep.
 
 0:00 The whole build in 25 seconds
 0:25 Start: the empty plot
-2:17 Excavation
-9:33 Gravel & formwork
-15:02 Rebar
-18:57 Concrete foundation
-22:49 Ground floor walls
-44:22 Floor joists & second floor walls
-1:11:07 Gables
-1:16:08 Roof trusses & tiles
-1:43:53 Windows & doors
-1:46:40 Plaster
-1:53:36 Landscaping
-1:59:15 Finished house
+1:21 Excavation
+4:59 Gravel & formwork
+7:43 Rebar
+9:41 Concrete foundation
+11:37 Ground floor walls
+22:23 Floor joists & second floor walls
+35:46 Gables
+38:16 Roof trusses & tiles
+52:09 Windows & doors
+53:32 Plaster
+57:00 Landscaping
+1:00:25 The finished house
+1:30:25 Golden hour
+1:45:25 Night: lights on
 
 Music: original, made for this channel.
 #construction #housebuilding #relaxing

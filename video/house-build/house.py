@@ -472,6 +472,43 @@ if __name__ == '__main__':
         for t in opts['t'].split(','):
             sc.frame_set(frame(float(t))); sc.render.filepath = f'{HERE}/preview/t_{int(float(t)):05d}.png'
             bpy.ops.render.render(write_still=True)
+    elif cmd == 'stills':
+        # Showcase stills of the finished house (day, golden hour, night with lit windows), 2560x1440.
+        import mathutils
+        os.makedirs(f'{HERE}/stills', exist_ok=True)
+        sc.frame_set(frame(TOTAL - 62)); w = sc.world; w.animation_data_clear()
+        sc.render.resolution_x, sc.render.resolution_y = 2560, 1440
+        sc.display.render_aa = '8'; sc.render.image_settings.file_format = 'PNG'
+        objs = [o for o in sc.objects if o.type == 'MESH' and o.material_slots and o.material_slots[0].material]
+        def is_col(m, rgb): return all(abs(a - b) < 0.01 for a, b in zip(m.diffuse_color[:3], rgb))
+        for o in objs:   # glass sat hidden inside the frame box: bring it forward so the panes show
+            if is_col(o.material_slots[0].material, GLASS):
+                i = 0 if o.scale[0] < o.scale[1] else 1; o.scale[i] *= 1.9
+        mats = {m: tuple(m.diffuse_color) for m in bpy.data.materials}
+        def mood(name):
+            for m, c in mats.items():
+                r, g, b, a = c
+                glow = any(all(abs(x - y) < 0.01 for x, y in zip(c[:3], k)) for k in (GLASS, WARM))
+                if name == 'day': m.diffuse_color = c
+                elif name == 'golden': m.diffuse_color = (min(1, r * 1.06), g * 0.93, b * 0.78, a)
+                elif glow: m.diffuse_color = (1.0, 0.80, 0.42, a)
+                else: m.diffuse_color = (r * 0.03, g * 0.035, b * 0.06, a)
+            w.color = {'day': SKY_DAY, 'golden': (0.96, 0.70, 0.50), 'night': (0.025, 0.035, 0.09)}[name]
+            sc.display.shading.cavity_type = 'BOTH'
+        cd = bpy.data.cameras.new('show'); cam = bpy.data.objects.new('show', cd); sc.collection.objects.link(cam)
+        sc.timeline_markers.clear(); sc.camera = cam
+        SHOTS = [('day', (0, -17, 1.8), (0, 0, 3.2), 32), ('day', (11, -12.5, 6.5), (0, 0, 2.6), 30),
+                 ('day', (-13, -9, 4.5), (0, 0, 2.8), 30), ('day', (10, 11.5, 6.0), (0, 0, 2.6), 30),
+                 ('day', (15, -15, 14), (0, 0, 2.0), 28), ('day', (5, -8.5, 1.0), (0, 0, 3.6), 22),
+                 ('golden', (-15, -3, 3.5), (0, 0, 3.0), 30), ('golden', (13, -7, 3.2), (0, 0, 3.0), 30),
+                 ('golden', (0, -17, 1.8), (0, 0, 3.2), 32), ('night', (0, -17, 1.8), (0, 0, 3.2), 32),
+                 ('night', (11, -12.5, 6.5), (0, 0, 2.6), 30), ('night', (-13, -9, 4.5), (0, 0, 2.8), 30)]
+        only = opts.get('only')
+        for i, (md, loc, look, lens) in enumerate(SHOTS):
+            if only is not None and str(i) not in only.split(','): continue
+            mood(md); cd.lens = lens; cd.clip_end = 400; cam.location = loc
+            cam.rotation_euler = (mathutils.Vector(look) - mathutils.Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+            sc.render.filepath = f'{HERE}/stills/{i:02d}_{md}.png'; bpy.ops.render.render(write_still=True)
     elif cmd == 'render':
         os.makedirs(f'{HERE}/frames', exist_ok=True)
         # JPEG q95 (~150 KB) instead of PNG (~2.5 MB): the disk allowance cannot hold 36k PNGs
