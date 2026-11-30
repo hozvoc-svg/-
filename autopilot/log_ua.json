@@ -97,5 +97,18 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7713846066583489806",
   "voice": "HolosTTS Speaker_84",
   "stats": []
+ },
+ {
+  "id": "ua/005",
+  "topic": "Біороботи Чорнобиля",
+  "date": "2026-11-30",
+  "slot": "13:00",
+  "trend": "UA Shorts: радіаційні таємниці СРСР (398K/377K)",
+  "instagram": "https://www.instagram.com/reel/DgXNWzEy3GH/",
+  "ig_media_id": "18110203757360264",
+  "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7713912081237445901",
+  "tiktok_post_id": "2ef3e6ca-6297-48d4-b53a-86d6b5270957",
+  "youtube": null,
+  "note": "YT day index 0: long video + evening short only"
  }
 ]
