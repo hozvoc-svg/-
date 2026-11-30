@@ -16,6 +16,7 @@ from ipa_uk import ipa
 VOICE = os.environ.get('HOLOS_VOICE', 'Speaker_84')
 speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.05
 GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.2
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stress_fix.py'), sys.argv[1]], check=True)
 raw = open(sys.argv[1]).read().replace('\n', ' ').strip()
 sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', raw) if s.strip()]
 

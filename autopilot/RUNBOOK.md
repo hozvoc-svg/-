@@ -98,7 +98,7 @@ Owner's plan: YouTube gets ONE short (the 20:00 reel) and ONE long video a day (
 2. **Script** `yt/NNN/script.txt`: 1 100–1 500 words (8–11 min). Cold open (15–30 s) with the most intriguing moment and
    an open question, then 4–6 chapters, each ending with a small cliffhanger; reveal near the end; final question for
    comments and a pointer to the related Short. Numbers as words, "+" stress marks (HolosTTS).
-3. **Voice:** HolosTTS Speaker_84 (`voice_holos.py`, speed 1.0).
+3. **Voice:** HolosTTS Speaker_84 (`voice_holos.py`, speed 1.0). It runs `stress_fix.py` first (dictionary `stress_dict.txt`); read its output, mark every WARNING word, re-run.
 4. **Visuals:** HORIZONTAL 1920×1080. Copy the documentary style of `ua/003/film.py` but set `W, H = 1920, 1080` in
    the film script before drawing (override engine's), and reposition layouts for landscape. 40–60 distinct scenes
    (one every 8–15 s), slow camera moves, chapter title cards («РОЗДІЛ 2 · …»), maps/dates/documents, subtitles
@@ -115,3 +115,7 @@ Day index = (Kyiv date − 2026-11-30) mod 3.
 - Index 0 ("long day"): YouTube gets the long video (~15:00) + the evening Short (~20:00).
 - Index 1, 2 ("two-shorts day"): YouTube gets the midday Short (~13:00) + the evening Short (~20:00); no long video.
 Instagram and TikTok always get all three daily reels.
+
+
+## Stresses (owner, 30.11)
+Before EVERY voiceover: `python3 autopilot/stress_fix.py script.txt` (voice_holos.py also runs it). Fix every WARNING word with a correct "+". Never guess a stress: check it or rephrase. Any word the owner reports as wrong goes into `autopilot/stress_dict.txt` the same turn.

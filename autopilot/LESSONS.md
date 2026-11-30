@@ -23,3 +23,11 @@
   «Це квиток в один кінець» 189 — vs ~200 views total for the same reels on Instagram.
 - The same Fakel reel was the weakest on Instagram (spoiler caption/cover) and the best on YouTube (question title):
   the title/caption hook decides. Always use a question or an unfinished statement as the title.
+
+## 2026-11-30 — Наголоси (відгук власника)
+- Власник почув неправильні наголоси. Мої типові помилки: глибоко́→глибо́ко, майже́→ма́йже, тобто́→то́бто,
+  по́тому→пото́му, «потом»→по́тім, пору́ч→по́руч, ма́шини→маши́ни, іноді́→і́ноді, досі́→до́сі, загибе́ль→заги́бель,
+  гори́зонті→горизо́нті, ли́ше→лише́, но́ву→нову́, слабше́→сла́бше, ва́рто, лиході́їв.
+- Тепер `voice_holos.py` спершу запускає `stress_fix.py`: він примусово ставить наголоси зі `stress_dict.txt`
+  і показує слова без позначки. Кожне слово, яке власник назве неправильним, ОДРАЗУ додавати в `stress_dict.txt`.
+- Не ставити «+» навмання: якщо не впевнений — перевірити в словнику (горох.уа / slovnyk.ua) або перефразувати.
