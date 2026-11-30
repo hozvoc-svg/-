@@ -133,5 +133,43 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7714026945213779214",
   "youtube": "https://www.youtube.com/watch?v=W_xlRh17h-w",
   "voice": "HolosTTS Speaker_84 + stress_fix"
+ },
+ {
+  "id": "report",
+  "date": "2026-11-30",
+  "source": "YouTube Data API (free)",
+  "channel": {
+   "views": 2349,
+   "subs": 12,
+   "videos": 5
+  },
+  "yt": {
+   "pirogov_short": [
+    201,
+    10,
+    1
+   ],
+   "fakel_long": [
+    4,
+    0,
+    0
+   ],
+   "fakel_short": [
+    1307,
+    21,
+    2
+   ],
+   "divers": [
+    228,
+    5,
+    0
+   ],
+   "cigarette": [
+    869,
+    9,
+    0
+   ]
+  },
+  "note": "IG/TikTok stats skipped: vidIQ owner_insights removed, new analytics tools cost 5 credits/call (3 left)."
  }
 ]
