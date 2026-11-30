@@ -21,3 +21,8 @@ reel01/cartoon_video.mp4
 __pycache__/
 ua/**/cartoon_video.mp4
 ua/**/*.wav
+yt/*/part_*.mp4
+yt/*/render_*.log
+yt/*/voice.log
+yt/*/__pycache__/
+ua/*/__pycache__/
