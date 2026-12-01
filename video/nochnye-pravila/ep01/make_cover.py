@@ -8,7 +8,7 @@ def t(s, size, y, fill, stroke, sw=10):
     f = ImageFont.truetype(F, size); w = d.textlength(s, font=f)
     if w > 1000: f = ImageFont.truetype(F, int(size * 1000 / w)); w = d.textlength(s, font=f)
     d.text(((1080 - w) / 2, y), s, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke)
-t('ДОМ ЗА 500₽', 150, 120, (255, 255, 255), (150, 0, 0))
+t('ДОМ ЗА $5', 150, 120, (255, 255, 255), (150, 0, 0))
 t('4 ПРАВИЛА', 130, 1440, (230, 30, 30), (0, 0, 0))
 t('НА ОДНУ НОЧЬ', 100, 1600, (255, 255, 255), (0, 0, 0), 8)
 im.save('out/cover.png'); print('ok')
