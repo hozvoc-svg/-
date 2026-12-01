@@ -34,6 +34,7 @@ vig = 1 - 0.55 * (((xx - OW / 2) / (OW * 0.62)) ** 2 + ((yy - OH / 2) / (OH * 0.
 vig = vig[..., None].astype(np.float32)
 rng = np.random.default_rng(5)
 snow = np.c_[rng.uniform(0, OW, 260), rng.uniform(0, OH, 260), rng.uniform(1.0, 4.5, 260), rng.uniform(40, 160, 260)]
+GRAIN = [rng.normal(0, 2.5, (OH, OW, 1)).astype(np.float32) for _ in range(6)]   # fine, soft grain (heavy grain breaks YouTube compression)
 def ease(x): return x * x * (3 - 2 * x)
 def frame(t):
     sh = next((s for s in shots if s['s'] <= t < s['e']), None)
@@ -46,13 +47,13 @@ def frame(t):
     x0 = (W - cw) * px; y0 = (H - ch) * py
     for k0 in SHAKES:   # knock shake
         if 0 <= t - k0 < 0.22:
-            a = (1 - (t - k0) / 0.22) * 14 * (W / OW); x0 += rng.uniform(-a, a); y0 += rng.uniform(-a, a)
+            a = (1 - (t - k0) / 0.22) * 10 * (W / OW); x0 += a * math.sin((t - k0) * 90); y0 += a * math.cos((t - k0) * 70)
     x0 = min(max(0, x0), W - cw); y0 = min(max(0, y0), H - ch)
     f = np.asarray(im.resize((OW, OH), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch)), np.float32)
     # grade: lift shadows a touch, cool them, keep warm highlights
     f = 255 * (f / 255) ** 0.88; f[..., 2] += 6 * (1 - f[..., 0] / 255); f[..., 0] *= 0.97
     if sh['shot'] in FLICKER:
-        fl = 1 + 0.05 * math.sin(t * 23) * math.sin(t * 7.3 + 1) + 0.03 * math.sin(t * 41)
+        fl = 1 + 0.035 * math.sin(t * 5.1) * math.sin(t * 2.3 + 1) + 0.012 * math.sin(t * 9.7)
         f *= fl
     if sh['shot'] == 'house_ext':   # falling snow
         for x, y, r, sp in snow:
@@ -60,7 +61,7 @@ def frame(t):
             a, b = int(yy_), int(xx_)
             f[max(0, a - ri):a + ri, max(0, b - ri):b + ri] = f[max(0, a - ri):a + ri, max(0, b - ri):b + ri] * 0.4 + 0.6 * 225
     f *= vig
-    g = rng.normal(0, 7, (OH // 2, OW // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)
+    g = GRAIN[int(t * FPS) % len(GRAIN)]
     f += g
     # dip to black around the stove going out, flash on the final creak
     if EV['stove_out'] + 0.2 < t < EV['stove_out'] + 0.45: f *= 0.15
