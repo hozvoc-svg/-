@@ -122,3 +122,6 @@ Before EVERY voiceover: `python3 autopilot/stress_fix.py script.txt` (voice_holo
 
 ## Instagram safety (owner, 01.12)
 No dead bodies, coffins, crypts, blood or corpses on the cover or in the first 3 seconds: Instagram silently stopped distributing the Pirogov reel (2 views). Tell such stories through a document, a place, a date or an object.
+
+## Instagram pause (owner, 01.12)
+Suspected shadowban (Pirogov 2 views, Bondarenko 0 after 4 h). Instagram PAUSED until 2026-12-03 07:00 Kyiv. After that: ONE reel a day on the evening run only. TikTok and YouTube continue as before. Owner warms the account manually (browsing, likes, comments, stories). Planned test: one reel posted manually from the phone after the pause.
