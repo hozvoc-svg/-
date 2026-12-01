@@ -171,5 +171,17 @@
    ]
   },
   "note": "IG/TikTok stats skipped: vidIQ owner_insights removed, new analytics tools cost 5 credits/call (3 left)."
+ },
+ {
+  "id": "ua/007",
+  "topic": "Валентин Бондаренко — за 20 днів до Гагаріна",
+  "date": "2026-12-01",
+  "slot": "08:00",
+  "trend": "UA Shorts: «Він згорів за 20 днів до польоту Гагаріна» 197K (16.6x)",
+  "instagram": "https://www.instagram.com/reel/DgZY8qhClRJ/",
+  "ig_media_id": "17961598554298788",
+  "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7714225979769589005",
+  "youtube": null,
+  "voice": "HolosTTS Speaker_84 + stress_fix"
  }
 ]
