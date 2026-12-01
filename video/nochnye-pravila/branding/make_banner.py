@@ -22,7 +22,7 @@ wa, wb = d.textlength(a, font=fo), d.textlength(b, font=fo); x = (W - wa - wb) /
 d.text((x, y), a, font=fo, fill=(245, 245, 245), stroke_width=8, stroke_fill=(0, 0, 0))
 d.text((x + wa, y), b, font=fo, fill=(225, 25, 25), stroke_width=8, stroke_fill=(0, 0, 0))
 text('Нарушишь правило — не доживёшь до утра', 52, H / 2 + 55, (235, 235, 235), (0, 0, 0), 5)
-text('НОВЫЕ ИСТОРИИ КАЖДЫЙ ДЕНЬ В 19:00 МСК', 40, H / 2 + 130, (225, 40, 40), (0, 0, 0), 4)
+text('НОВЫЕ СТРАШНЫЕ ИСТОРИИ КАЖДЫЙ ВЕЧЕР', 40, H / 2 + 130, (225, 40, 40), (0, 0, 0), 4)
 im.save('branding/banner.png')
 # preview of what phones show (safe area) for QA
 im.crop(((W - 1546) // 2, (H - 423) // 2, (W + 1546) // 2, (H + 423) // 2)).save('branding/banner_safe_preview.jpg')
