@@ -128,6 +128,6 @@ for i in range(nf):
 p.stdin.close(); p.wait()
 final = f'out/{tag}ep01_dom_za_500.mp4'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-i', 'audio/mix.wav', '-vf', f'ass=captions.ass:fontsdir={FONTS}',
-                '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:v', 'libx264', '-crf', '20', '-maxrate', '11M', '-bufsize', '22M', '-preset', 'slow', '-pix_fmt', 'yuv420p',
                 '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', final], check=True)
 print('->', final, round(TOTAL, 2), 's')
