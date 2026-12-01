@@ -291,5 +291,19 @@
    "views": 4611,
    "viewers": 3995
   }
+ },
+ {
+  "id": "tiktok_snapshot",
+  "date": "2026-12-01 20:47",
+  "source": "owner screenshot",
+  "period": "24-30 Nov",
+  "views": 1200,
+  "likes": 30,
+  "profile_views": 2,
+  "shares": 0,
+  "daily": {
+   "29.11": 339,
+   "30.11": 799
+  }
  }
 ]
