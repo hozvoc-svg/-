@@ -26,6 +26,11 @@ EL_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
 EL_SETTINGS = getattr(_ep, "EL_SETTINGS", dict(stability=0.5, similarity_boost=0.75))
 EL_VOICE = getattr(_ep, "EL_VOICE", EL_VOICE)
 EL_MODEL = getattr(_ep, "EL_MODEL", EL_MODEL)
+KOKORO = os.environ.get("KOKORO_VOICE", getattr(_ep, "KOKORO_VOICE", None))   # free local TTS, e.g. "am_adam"
+KOKORO_SPEED = float(getattr(_ep, "KOKORO_SPEED", 1.0))
+KOKORO_PY = os.environ.get("KOKORO_PY", "/tmp/claude-0/-home-user--/13bf8f26-6d41-5547-80d2-3344a1ad7992/scratchpad/kvenv/bin/python")
+if KOKORO:
+    EL_ON = False
 SPEAKER = int(os.environ.get("SPEAKER", getattr(_ep, "SPEAKER", 186)))
 LENGTH_SCALE = getattr(_ep, "LENGTH_SCALE", 1.07)
 AMBIENT = getattr(_ep, "AMBIENT", "drone")
@@ -66,8 +71,32 @@ def eleven(text):
         return np.frombuffer(r.read(), np.int16)
 
 
+def _tts_key(s):
+    who = ("kokoro", KOKORO, KOKORO_SPEED) if KOKORO else (EL_ON and (EL_VOICE, EL_MODEL, sorted(EL_SETTINGS.items())))
+    return hashlib.md5(f"{who}|{SPEAKER}|{LENGTH_SCALE}|{say_text(s)}".encode()).hexdigest()[:16]
+
+
+def kokoro_prefetch(segs):
+    """Synthesize every uncached sentence in one Kokoro process (model loads once)."""
+    items = []
+    for seg in segs:
+        for s in seg.get("text", ()):
+            p = os.path.join(TMP, f"tts_{_tts_key(s)}.wav")
+            if not os.path.exists(p) and [p, say_text(s)] not in items:
+                items.append([p, say_text(s)])
+    if not items:
+        return
+    jp = os.path.join(TMP, f"{EPISODE}_kokoro_jobs.json")
+    with open(jp, "w") as fh:
+        json.dump(dict(voice=KOKORO, speed=KOKORO_SPEED, sr=SR, items=items), fh)
+    subprocess.run([KOKORO_PY, os.path.join(HERE, "tools", "kokoro_batch.py"), jp], check=True)
+
+
 def tts(segs, tag):
-    if EL_ON:
+    if KOKORO:
+        kokoro_prefetch(segs)
+        synth = None
+    elif EL_ON:
         synth = eleven
     else:
         from piper import PiperVoice, SynthesisConfig
@@ -84,7 +113,7 @@ def tts(segs, tag):
     for si, seg in enumerate(segs):
         parts, sents, cur = [], [], 0
         for s in seg.get("text", ()):
-            key = hashlib.md5(f"{EL_ON and (EL_VOICE, EL_MODEL, sorted(EL_SETTINGS.items()))}|{SPEAKER}|{LENGTH_SCALE}|{say_text(s)}".encode()).hexdigest()[:16]
+            key = _tts_key(s)
             p = os.path.join(TMP, f"tts_{key}.wav")
             if os.path.exists(p):  # reuse paid/slow narration on re-runs
                 with wave.open(p) as w:

@@ -10,6 +10,7 @@ VERTICAL_FILL = True
 CAPTION_Y = 0.75
 CAPTION_PX = 84
 EL_VOICE = "cjVigY5qzO86Huf0OWal"   # Eric (free-tier premade voice)
+KOKORO_VOICE = "am_adam"           # free local voice (Kokoro), chosen by the user
 EL_MODEL = "eleven_v3"              # most human-sounding model
 EL_SETTINGS = dict(stability=0.5, similarity_boost=0.8)
 PRON = {"IRS": "I R S"}

@@ -8,6 +8,7 @@ XFADE = 0.3
 FADE = 0.001
 GAP, TAIL = 0.3, 0.5
 EL_VOICE = "cjVigY5qzO86Huf0OWal"   # Eric (free-tier premade voice)
+KOKORO_VOICE = "am_adam"           # free local voice (Kokoro), chosen by the user
 EL_MODEL = "eleven_v3"              # most human-sounding model
 EL_SETTINGS = dict(stability=0.5, similarity_boost=0.8)
 FINAL = "x264"
