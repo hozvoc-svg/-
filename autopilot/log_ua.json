@@ -195,5 +195,18 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7714279586330152205",
   "youtube": "https://www.youtube.com/watch?v=Nt63hTHw1yQ",
   "voice": "HolosTTS Speaker_84 + stress_fix"
+ },
+ {
+  "id": "ua/009",
+  "topic": "Перший Керченський міст (1944–45)",
+  "date": "2026-12-01",
+  "slot": "20:00",
+  "trend": "UA Shorts: «Кримський міст уже руйнувався» (24.7x)",
+  "instagram": "https://www.instagram.com/reel/Dgaq4acp-Zc/",
+  "ig_media_id": "18026279879723208",
+  "youtube": "https://www.youtube.com/watch?v=2mx4i6lmSMY",
+  "social_post_id": "82383012-5ef5-442a-a934-138d6f47ac75",
+  "tiktok": null,
+  "voice": "HolosTTS Speaker_84 + stress_fix"
  }
 ]
