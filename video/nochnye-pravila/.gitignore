@@ -8,3 +8,5 @@ branding/banner_safe_preview.jpg
 !*/tex/*.png
 !*/out/*.mp4
 */out/*video_only.mp4
+# final videos are delivered directly (too large for the repo)
+*/out/ep*.mp4
