@@ -271,5 +271,25 @@
    ]
   ],
   "ig_manual": "owner screenshots: Kramatorsk 134 (3h), Bondarenko 0, Pirogov 2, Biorobots 114, Kurenivka 145, Cigarette 151"
+ },
+ {
+  "id": "ig_snapshot",
+  "date": "2026-12-01 20:46",
+  "source": "owner screenshot",
+  "reels": {
+   "kerch_bridge_53min": 46,
+   "kramatorsk_9h": 146,
+   "bondarenko_13h": 0,
+   "pirogov_1d": 3,
+   "biorobots": 115,
+   "kurenivka": 145,
+   "cigarette": 151,
+   "divers": 134,
+   "fakel": 137
+  },
+  "account_30d": {
+   "views": 4611,
+   "viewers": 3995
+  }
  }
 ]
