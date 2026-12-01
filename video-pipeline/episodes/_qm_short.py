@@ -9,7 +9,7 @@ CAPTION_STYLE = "punch"
 VERTICAL_FILL = True
 CAPTION_Y = 0.75
 CAPTION_PX = 84
-EL_VOICE = "UgBBYS2sOqTuMpoF3BR0"   # Mark: natural, conversational
+EL_VOICE = "cjVigY5qzO86Huf0OWal"   # Eric (free-tier premade voice)
 EL_MODEL = "eleven_v3"              # most human-sounding model
 EL_SETTINGS = dict(stability=0.5, similarity_boost=0.8)
 PRON = {"IRS": "I R S"}
