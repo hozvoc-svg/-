@@ -183,5 +183,17 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7714225979769589005",
   "youtube": null,
   "voice": "HolosTTS Speaker_84 + stress_fix"
+ },
+ {
+  "id": "ua/008",
+  "topic": "Краматорськ — радіоактивна стіна",
+  "date": "2026-12-01",
+  "slot": "13:00",
+  "trend": "UA Shorts: «9 років радіація била зі стіни дитячої кімнати, Краматорськ» 377K",
+  "instagram": "https://www.instagram.com/reel/DgZwtXrh2I-/",
+  "ig_media_id": "18123021014079689",
+  "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7714279586330152205",
+  "youtube": "https://www.youtube.com/watch?v=Nt63hTHw1yQ",
+  "voice": "HolosTTS Speaker_84 + stress_fix"
  }
 ]
