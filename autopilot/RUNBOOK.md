@@ -119,3 +119,6 @@ Instagram and TikTok always get all three daily reels.
 
 ## Stresses (owner, 30.11)
 Before EVERY voiceover: `python3 autopilot/stress_fix.py script.txt` (voice_holos.py also runs it). Fix every WARNING word with a correct "+". Never guess a stress: check it or rephrase. Any word the owner reports as wrong goes into `autopilot/stress_dict.txt` the same turn.
+
+## Instagram safety (owner, 01.12)
+No dead bodies, coffins, crypts, blood or corpses on the cover or in the first 3 seconds: Instagram silently stopped distributing the Pirogov reel (2 views). Tell such stories through a document, a place, a date or an object.
