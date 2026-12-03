@@ -127,3 +127,6 @@ No dead bodies, coffins, crypts, blood or corpses on the cover or in the first 3
 Suspected shadowban (Pirogov 2 views, Bondarenko 0 after 4 h). Instagram PAUSED until 2026-12-03 07:00 Kyiv. After that: ONE reel a day on the evening run only. TikTok and YouTube continue as before. Owner warms the account manually (browsing, likes, comments, stories). Planned test: one reel posted manually from the phone after the pause.
 
 Pause cancelled 01.12 13:45 by the owner: the Kramatorsk reel got 134 views, so it was not an account ban. Instagram is back to 3 reels a day. Keep the no-harmed-person cover rule.
+
+## Topic rule (owner, 03.12)
+Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industrial accidents, classified events in Ukraine). No light or non-Ukrainian topics: they get 3-5x fewer views.
