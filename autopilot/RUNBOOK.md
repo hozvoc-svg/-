@@ -38,6 +38,11 @@ Memory between runs: `autopilot/log_ua.json` (every reel, topic, Instagram id, s
      (what it was, who did it, how it ended) for the second half, and the final twist for the last 5–8 s.
    - One open question in the middle ("Але навіщо?" / "І тут почалося найдивніше.") to stop the swipe.
    - Last line: a question for comments or a loop back to the start; never "підписуйся" as the only ending.
+   - **Subscribe call (owner, 11.12.2026): EVERY video ends with** the concrete question, then exactly
+     «Підпиши+сь, щоб не пропусти+ти насту+пну розсекре+чену істо+рію.» (replaces «Більше засекречених
+     історій — у профілі»). On screen in the last scene: label «ПІДПИШИСЬ 🔔» style → use text
+     'ПІДПИШИСЬ — НАСТУПНА ІСТОРІЯ ЗАВТРА' (white on red, F.label(..., WHITE, RED)); captions end with
+     «Підпишись, щоб не пропустити наступну розсекречену історію.» Long videos: same line before the outro.
 4. **Voice — ALL videos (owner's choice, 2026-11-29): HolosTTS Speaker_84, free.**
    `cd ua/NNN && python3 ../../autopilot/voice_holos.py script.txt 1.05` (install once per container:
    `pip install -q holos-tts-onnx git+https://github.com/patriotyk/ipa-uk.git`, owner-approved).
