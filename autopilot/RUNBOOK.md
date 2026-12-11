@@ -135,3 +135,10 @@ Pause cancelled 01.12 13:45 by the owner: the Kramatorsk reel got 134 views, so 
 
 ## Topic rule (owner, 03.12)
 Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industrial accidents, classified events in Ukraine). No light or non-Ukrainian topics: they get 3-5x fewer views.
+
+## AI visuals via the owner (11.12.2026)
+- Owner generates images himself from my prompts (no vidIQ credits spent by me).
+- Per upcoming reel I send ~6 English prompts (9:16, cinematic dark illustration, NO text, no harmed people)
+  + 1 cover prompt with empty top third for my headline. Owner sends images in chat or puts them in ua/NNN/img/.
+- Use them in film.py as full-frame backgrounds (slow Ken Burns push, grain, vignette) under my labels/captions.
+- If images are not there by run time → produce with the usual free vector graphics. Never block the schedule.
