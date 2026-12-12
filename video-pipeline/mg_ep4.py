@@ -406,11 +406,11 @@ CX = W / 2
 
 @frame
 def sc_dv_hook(c, t, d, T, a):
-    words(c, [("THE", WHITE, False), ("BIGGEST", WHITE, False)], CX, 520, 84, t, 0.2)
-    words(c, [("TAX", WHITE, False), ("BREAK", WHITE, False)], CX, 620, 84, t, 0.5)
-    words(c, [("ONLY", WHITE, False), ("WORKS", WHITE, False)], CX, 720, 84, t, 0.9)
-    words(c, [("WHEN", WHITE, False), ("YOU", WHITE, False), ("DIE.", ACC, True)], CX, 820, 84, t, 1.3)
-    burst(c, CX, 790, t, 1.8, col=ACC, seed=21)
+    words(c, [("THE", WHITE, False), ("BIGGEST", WHITE, False)], CX, 400, 66, t, 0.2)
+    words(c, [("TAX", WHITE, False), ("BREAK", WHITE, False)], CX, 485, 66, t, 0.5)
+    words(c, [("ONLY", WHITE, False), ("WORKS", WHITE, False)], CX, 570, 66, t, 0.9)
+    words(c, [("WHEN", WHITE, False), ("YOU", WHITE, False), ("DIE.", ACC, True)], CX, 655, 66, t, 1.3)
+    burst(c, CX, 630, t, 1.8, col=ACC, seed=21)
 
 
 @frame
@@ -423,7 +423,7 @@ def sc_dv_growth(c, t, d, T, a):
     text3d(c, counter(1e6 * (1000 ** p)), CX, 420, 90, WHITE, 1, "center", shadow=(0.18, 0.02, 0.18))
     q = outback((t - d * 0.6) / 0.5)
     if q > 0:
-        c.save(); c.translate(CX, 900); c.scale(q, q)
+        c.save(); c.translate(CX, 760); c.scale(q, q)
         rgba(c, RED); rrect(c, -260, -55, 520, 110, 55); c.fill()
         font(c, 46); s = "TAX ON $999M"; w = c.text_extents(s).x_advance; rgba(c, WHITE); c.move_to(-w / 2, 16); c.show_text(s)
         c.restore()
@@ -435,7 +435,7 @@ def sc_dv_reset(c, t, d, T, a):
     v = outback((t - 1.2) / 0.5)
     for k in range(3):
         if v > 0:
-            person_icon(c, CX - 150 + k * 150, 800, 1.0 * v, (ACC, GOLD, VIOLET)[k], min(1, v))
+            person_icon(c, CX - 150 + k * 150, 770, 1.0 * v, (ACC, GOLD, VIOLET)[k], min(1, v))
     s = clamp((t - d * 0.55) / 0.35)
     if s > 0:
         c.save(); c.translate(CX, 420); c.rotate(-0.05); sc = 0.4 + 0.6 * outback(s); c.scale(sc, sc)
@@ -454,7 +454,7 @@ def sc_dv_house(c, t, d, T, a):
     text3d(c, f"${100 + int(500 * q)}K", hx, hy - 90, 64, GOLD, q, "center")
     v = outback((t - d * 0.5) / 0.5)
     if v > 0:
-        c.save(); c.translate(CX, 820); c.scale(v, v)
+        c.save(); c.translate(CX, 750); c.scale(v, v)
         rgba(c, ACC); rrect(c, -270, -50, 540, 100, 50); c.fill()
         font(c, 40); s2 = "HEIRS: $0 GAIN"; w = c.text_extents(s2).x_advance; rgba(c, WHITE); c.move_to(-w / 2, 14); c.show_text(s2)
         c.restore()
