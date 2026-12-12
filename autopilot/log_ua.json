@@ -810,5 +810,13 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7718367634215030047",
   "youtube": null,
   "published": "2026-12-12 ~13:00 Kyiv (morning run's publish didn't go out: approval unanswered + worker restart)"
+ },
+ {
+  "id": "yt/003",
+  "topic": "РЛС «Дуга» / Чорнобиль-2 — довге відео (7:29)",
+  "youtube": "https://www.youtube.com/watch?v=llHtNIAHLjk",
+  "thumbnail": "thumb.png via thumbnailImageId",
+  "published": "2026-12-12 ~14:20 Kyiv",
+  "note": "final.mp4 348 MB uploaded via localFile, not committed (GitHub limit)"
  }
 ]
