@@ -142,5 +142,4 @@ Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industr
   + 1 cover prompt with empty top third for my headline. Owner sends images in chat or puts them in ua/NNN/img/.
 - Use them in film.py as full-frame backgrounds (slow Ken Burns push, grain, vignette) under my labels/captions.
 - If images are not there by run time → produce with the usual free vector graphics. Never block the schedule.
-- READY QUEUE: ua/020 (Ан-10 «Україна», AI stills) is finished → publish it on the 12.12 EVENING run (IG + TikTok + YouTube Short
-  with thumbnailImageId = cover.png, title from ua/020/POST.md) instead of making a new reel. Then remove this line.
+- VERIFIED 12.12: thumbnailImageId works for Shorts too (ua/020 kmVrXnSwHQI shows cover.png). Always pass it.
