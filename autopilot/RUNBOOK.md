@@ -143,3 +143,5 @@ Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industr
 - Use them in film.py as full-frame backgrounds (slow Ken Burns push, grain, vignette) under my labels/captions.
 - If images are not there by run time → produce with the usual free vector graphics. Never block the schedule.
 - VERIFIED 12.12: thumbnailImageId works for Shorts too (ua/020 kmVrXnSwHQI shows cover.png). Always pass it.
+- 12.12 evening: owner asked to remake ua/020 (AI stills) in the CLASSIC vector style and will repost it himself.
+  → Default to classic vector visuals. Do NOT send AI image prompts unless the owner asks again.
