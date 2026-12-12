@@ -1,4 +1,4 @@
-"""Reel ua/020 — An-10 "Ukraina" crash near Kharkiv, 18 May 1972; whole fleet grounded. Owner-generated AI stills + Ken Burns. No harmed people on screen.
+"""Reel ua/020 — An-10 "Ukraina" crash near Kharkiv, 18 May 1972; whole fleet grounded. Classic vector style. No harmed people on screen.
 Usage: python3 film.py | PREVIEW_DIR=d python3 film.py 1.0 ..."""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,155 +16,227 @@ T = dict(may=t_of('Вісімнадцятого'), km=t_of('До аеропор�
          worse=t_of('Найстрашніше'), many=t_of('І на багатьох'), daily=t_of('Тобто'), concl=t_of('Висновок'), aug=t_of('А в серпні'),
          forever=t_of('Назавжди'), tens=t_of('Десятки'), one=t_of('І ще одна'), name=t_of('У цього'), ukr=t_of('Ан-десять називався'),
          ask=t_of('Як думаєте'), sub=t_of('Підпишись'))
-WHITE = (1, 1, 1); RED = F.SOV_RED; S = F.S; ORANGE = (1, 178 / 255, 56 / 255)
+WHITE = (1, 1, 1); RED = F.SOV_RED; S = F.S; ORANGE = (1, 178 / 255, 56 / 255); GREEN = hx('7CFF6B')
+SILVER = hx('B9C0C8'); DARK = hx('0A0C10')
 
-_IMG = {}
-def img(n):
-    if n not in _IMG:
-        p = Image.open(os.path.join(HERE, 'img', f'{n}.jpg')).convert('RGB').resize((W, H), Image.LANCZOS)
-        a = np.dstack([np.asarray(p)[:, :, ::-1], np.full((H, W), 255, np.uint8)]).copy()
-        _IMG[n] = (cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H), a)
-    return _IMG[n][0]
+def sky(c, top, bot, h=H):
+    g = cairo.LinearGradient(0, 0, 0, h); g.add_color_stop_rgb(0, *top); g.add_color_stop_rgb(1, *bot); c.set_source(g); c.paint()
 
-R = 1080 / 756
-def still(c, n, lt, z0=1.04, z1=1.14, dx=0, dy=0, dur=10, dark=0.0, fx=0.5, fy=0.5, rot=0.0):
-    k = eio(lt / dur) if dur > 0 else 0; z = z0 + (z1 - z0) * k
-    c.save(); c.translate(W * fx + dx * k, H * fy + dy * k); c.rotate(rot * (k - 0.5)); c.scale(z, z); c.translate(-W * fx, -H * fy)
-    c.set_source_surface(img(n), 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint()
-    return z
-
-def shots(c, n, t, t0, spec, dark=0.0):
-    """several framings of one still, cut on beats; each shot: (start, fx, fy, z0, z1, dx, dy, rot). Returns local shot time."""
-    i = max(k for k in range(len(spec)) if t - t0 >= spec[k][0]); st, fx, fy, z0, z1, dx, dy, rot = spec[i]
-    end = spec[i + 1][0] if i + 1 < len(spec) else st + 6; lt = t - t0 - st
-    still(c, n, lt, z0, z1, dx, dy, max(0.5, end - st), 0, fx, fy, rot); c.restore()
-    if dark > 0: c.set_source_rgba(0, 0, 0, dark); c.paint()
-    if i > 0 and lt < 0.12: c.set_source_rgba(1, 1, 1, 0.35 * (1 - lt / 0.12)); c.paint()
-    return lt
-
-def dust(c, t, n=70, col=(1, 0.85, 0.6), a=0.5, up=-30, seed=1):
-    rnd = np.random.RandomState(seed); xs = rnd.rand(n) * W; ys = rnd.rand(n) * H; sp = 0.5 + rnd.rand(n); r = 1.5 + rnd.rand(n) * 3.5; ph = rnd.rand(n) * 6.28
-    for i in range(n):
-        x = (xs[i] + math.sin(t * 0.7 + ph[i]) * 40 + t * 12 * sp[i]) % W; y = (ys[i] + t * up * sp[i]) % H
-        circle(c, x, y, r[i], col, a * (0.4 + 0.6 * abs(math.sin(t * 1.3 + ph[i]))))
-
-def rain(c, t, n=160, a=0.22, seed=3):
-    rnd = np.random.RandomState(seed); xs = rnd.rand(n) * W; ys = rnd.rand(n) * H; sp = 0.7 + rnd.rand(n) * 0.6
-    c.set_line_width(2)
-    for i in range(n):
-        y = (ys[i] + t * 1500 * sp[i]) % (H + 100) - 50; x = (xs[i] - y * 0.12) % W
-        c.set_source_rgba(0.8, 0.85, 0.95, a); c.move_to(x, y); c.line_to(x - 7, y + 46); c.stroke()
-
-def smoke(c, t, x, y, a=0.10, seed=5):
+def clouds(c, t, y, col=(1, 1, 1), a=0.10, sp=40, seed=1, n=7):
     rnd = np.random.RandomState(seed)
-    for i in range(14):
-        ph = (t * 0.18 + i / 14) % 1; yy = y - ph * 520; xx = x + math.sin(ph * 6 + i) * 60 * ph + rnd.rand() * 20
-        g = cairo.RadialGradient(xx, yy, 0, xx, yy, 40 + 160 * ph); g.add_color_stop_rgba(0, 0.85, 0.85, 0.85, a * (1 - ph)); g.add_color_stop_rgba(1, 0.85, 0.85, 0.85, 0)
-        c.set_source(g); c.paint()
-
-def props(c, t, pts, z_ctx=None):
-    for (px, py, r) in pts:
-        for b in range(3):
-            ang = t * 38 + b * 2.094
-            c.save(); c.translate(px * R, py * R); c.scale(1, 0.55)
-            c.set_source_rgba(0.75, 0.75, 0.78, 0.18); c.arc(0, 0, r * R, ang, ang + 0.7); c.line_to(0, 0); c.close_path(); c.fill(); c.restore()
-        circle(c, px * R, py * R, r * R, (0.8, 0.8, 0.85), 0.06)
-
-def beam(c, t, x, y, ang, a=0.18, w=0.22):
-    fl = 0.8 + 0.2 * math.sin(t * 17) * math.sin(t * 7.3)
-    g = cairo.RadialGradient(x, y, 0, x, y, 700); g.add_color_stop_rgba(0, 1, 0.95, 0.8, a * fl); g.add_color_stop_rgba(1, 1, 0.95, 0.8, 0)
-    c.move_to(x, y); c.arc(x, y, 700, ang - w, ang + w); c.close_path(); c.set_source(g); c.fill()
+    for i in range(n):
+        x = (rnd.rand() * (W + 800) - t * sp * (0.6 + rnd.rand())) % (W + 800) - 400; yy = y + rnd.rand() * 500 - 250; r = 160 + rnd.rand() * 200
+        g = cairo.RadialGradient(x, yy, 0, x, yy, r); g.add_color_stop_rgba(0, *col, a); g.add_color_stop_rgba(1, *col, 0); c.set_source(g); c.paint()
 
 def topshade(c, h=700, a=0.55):
     g = cairo.LinearGradient(0, 0, 0, h); g.add_color_stop_rgba(0, 0, 0, 0, a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
     c.set_source(g); c.rectangle(0, 0, W, h); c.fill()
 
-PROPS1 = [(165, 650, 52), (305, 680, 50), (590, 772, 46), (688, 830, 44)]
-def plane_layer(c, t, z, fx, fy):
-    c.save(); c.translate(W * fx, H * fy); c.scale(z, z); c.translate(-W * fx, -H * fy); props(c, t, PROPS1); c.restore()
+def an10(c, x, y, s, t, col=SILVER, a=1.0, name=False, lights=True, props=True, stripe=True):
+    """side view of a four-engine high-wing turboprop, facing right; ~900 units long"""
+    c.save(); c.translate(x, y); S(c, s)
+    # tail fin
+    c.move_to(-430, -20); c.line_to(-470, -230); c.line_to(-390, -230); c.line_to(-300, -30); c.close_path(); fill(c, col, a)
+    c.move_to(-460, -10); c.line_to(-520, 10); c.line_to(-380, 10); c.close_path(); fill(c, tuple(v * 0.8 for v in col), a)
+    # fuselage
+    c.move_to(-450, -30); c.line_to(330, -45); c.curve_to(420, -45, 470, -10, 470, 10); c.curve_to(470, 35, 420, 45, 330, 45)
+    c.line_to(-380, 35); c.curve_to(-420, 30, -450, 10, -450, -30); c.close_path(); fill(c, col, a)
+    if stripe:
+        c.move_to(-430, 0); c.line_to(440, -2); c.line_to(440, 12); c.line_to(-430, 14); c.close_path(); fill(c, hx('1F4E9A'), a)
+    for k in range(16): rrect(c, -300 + k * 38, -25, 18, 22, 6); fill(c, hx('1A2230'), a)
+    c.move_to(400, -30); c.curve_to(430, -28, 455, -15, 462, 0); c.line_to(410, -5); c.close_path(); fill(c, hx('1A2230'), a)
+    # wing (high, seen edge-on) + engines
+    rrect(c, -40, -62, 260, 18, 9); fill(c, tuple(v * 0.85 for v in col), a)
+    for ex in (-10, 60, 130, 200):
+        rrect(c, ex - 10, -58, 80, 26, 12); fill(c, tuple(v * 0.75 for v in col), a)
+        if props:
+            for b in range(3):
+                ang = t * 40 + b * 2.094
+                c.save(); c.translate(ex + 72, -45); c.scale(0.18, 1)
+                c.set_source_rgba(0.85, 0.85, 0.9, 0.35 * a); c.arc(0, 0, 70, ang, ang + 0.8); c.line_to(0, 0); c.close_path(); c.fill(); c.restore()
+    # landing gear
+    c.set_line_width(8); c.set_source_rgba(*hx('2A2E34'), a); c.move_to(60, 40); c.line_to(60, 80); c.stroke(); circle(c, 60, 86, 14, hx('15171A'), a)
+    if name: text_c(c, 'УКРАЇНА', 347, -18, 24, hx('C61D1D'), a=a)
+    if lights:
+        on = (t * 1.2) % 1 < 0.15
+        circle(c, -470, -232, 7, (1, 0.2, 0.15), a * (1 if on else 0.3))
+    c.restore()
 
-def scene0(c, t):                 # 18 May 1972, approach to Kharkiv
-    lt = t - SCENES[0]; bob = math.sin(t * 1.3) * 10
-    c.save(); c.translate(0, bob); still(c, 1, lt, 1.0, 1.22, 0, 60, 13.6, 0, 0.55, 0.6, 0.03); props(c, t, PROPS1); c.restore(); c.restore()
-    dust(c, t, 40, (1, 0.6, 0.3), 0.35, -18); topshade(c)
-    F.label(c, W / 2, 300, '18 ТРАВНЯ 1972', pop(t, T['may'] + 0.2), 70, ORANGE)
-    F.label(c, W / 2, 420, 'ХАРКІВ · 22 КМ', pop(t, T['km'] + 0.2), 58)
-    F.stamp(c, W / 2, 600, pop(t, T['news'] + 1.2, 0.3), 'НЕ НАПИСАЛИ', RED, 62)
+def silhouette(c, x, y, s, col, flowers=False, t=0, kid=False):
+    c.save(); c.translate(x, y); S(c, s * (0.7 if kid else 1.0))
+    circle(c, 0, -230, 38, col); rrect(c, -55, -190, 110, 190, 40); fill(c, col)
+    c.rectangle(-45, -20, 35, 20); fill(c, col); c.rectangle(10, -20, 35, 20); fill(c, col)
+    if flowers:
+        sw = math.sin(t * 2 + x) * 0.05
+        c.save(); c.translate(55, -120); c.rotate(-0.3 + sw)
+        c.set_line_width(5); c.set_source_rgb(*hx('2E5A2E'))
+        for k in (-14, 0, 14): c.move_to(0, 0); c.line_to(k, -80); c.stroke()
+        for k, cc in ((-14, 'C8203A'), (0, 'E8D23A'), (14, 'C8203A')): circle(c, k, -88, 16, hx(cc))
+        c.restore()
+    c.restore()
 
-def scene1(c, t):                 # waiting hall with flowers
-    t0 = SCENES[1]
-    shots(c, 2, t, t0, [(0, 0.5, 0.5, 1.0, 1.1, 0, 0, 0), (2.4, 0.25, 0.68, 1.6, 1.75, 40, 0, 0), (4.7, 0.83, 0.48, 1.9, 2.3, 0, 0, 0)])
-    dust(c, t, 50, (1, 0.95, 0.8), 0.4, -10, 2); topshade(c)
-    F.label(c, W / 2, 300, 'ЗАЛ ЧЕКАННЯ', pop(t, T['hall'] + 0.3), 64)
-    F.label(c, W / 2, 420, 'АН-10 · ЗА КІЛЬКА ХВИЛИН', pop(t, T['an10'] + 0.4), 54, ORANGE)
+def radar(c, x, y, r, t, blip=True, lost=0.0):
+    circle(c, x, y, r + 16, hx('1A1E1A')); circle(c, x, y, r, hx('041208'))
+    c.set_line_width(2)
+    for k in (0.33, 0.66, 1.0): c.set_source_rgba(*GREEN, 0.3); c.arc(x, y, r * k, 0, 2 * math.pi); c.stroke()
+    c.move_to(x - r, y); c.line_to(x + r, y); c.move_to(x, y - r); c.line_to(x, y + r); c.stroke()
+    ang = t * 2.2
+    for k in range(30):
+        a2 = ang - k * 0.02; c.set_source_rgba(*GREEN, 0.25 * (1 - k / 30)); c.move_to(x, y); c.arc(x, y, r, a2 - 0.02, a2); c.close_path(); c.fill()
+    if blip and lost < 1:
+        bx, by = x + r * 0.45, y - r * 0.3; ph = ((ang - math.atan2(by - y, bx - x)) % (2 * math.pi)) / (2 * math.pi)
+        circle(c, bx, by, 12, GREEN, (1 - ph) * (1 - lost)); text_c(c, '1491', bx + 60, by - 20, 30, GREEN, a=(1 - lost) * 0.9)
+    text_c(c, 'ХАРКІВ', x, y + 40, 26, GREEN, a=0.6); circle(c, x, y, 6, GREEN)
 
-def scene2(c, t):                 # it never landed
-    lt = t - SCENES[2]; sh = 6 * math.sin(t * 23) * clamp((t - T['wings']) / 0.5) * (1 - clamp((t - T['wings'] - 3) / 2))
-    c.save(); c.translate(sh, sh * 0.6)
-    still(c, 1, lt, 1.3, 1.7, -40, -120, 9, 0, 0.42, 0.56, -0.08); props(c, t, PROPS1); c.restore(); c.restore()
-    c.set_source_rgba(0, 0, 0, 0.25 + 0.3 * clamp((t - T['died']) / 1.5)); c.paint()
-    c.set_source_rgba(0.6, 0.05, 0.02, (0.2 + 0.1 * math.sin(t * 9)) * clamp((t - T['wings']) / 0.6)); c.paint()
-    dust(c, t, 80, (1, 0.45, 0.15), 0.55, -120, 4); topshade(c)
-    F.label(c, W / 2, 300, 'ОБИДВА КРИЛА', pop(t, T['wings'] + 0.6), 74, ORANGE)
-    n = round(122 * clamp((t - T['died'] - 0.3) / 1.4))
-    if t > T['died']: F.label(c, W / 2, 440, f'ЗАГИНУЛИ: {n}', pop(t, T['died'] + 0.2), 64, WHITE, RED)
+def board(c, x, y, w, rows, t):
+    rrect(c, x - w / 2, y, w, 90 * len(rows) + 40, 16); fill(c, hx('101418'))
+    for i, (a_, b_, col) in enumerate(rows):
+        yy = y + 70 + i * 90
+        text_c(c, a_, x - w / 2 + 230, yy, 44, hx('E8E2C8')); text_c(c, b_, x + w / 2 - 210, yy, 40, col)
 
-CRACK = [(160, 552), (250, 590), (330, 640), (410, 685), (480, 735), (560, 780), (640, 840)]
-def scene3(c, t):                 # fatigue crack
-    t0 = SCENES[3]; spec = [(0, 0.5, 0.5, 1.0, 1.08, 0, 0, 0), (T['crack'] - t0, 0.45, 0.5, 1.5, 1.9, -60, 0, 0.02), (T['fat'] - t0, 0.5, 0.45, 1.15, 1.3, 0, 0, 0)]
-    i = max(k for k in range(3) if t - t0 >= spec[k][0]); st, fx, fy, z0, z1, dx, dy, rot = spec[i]
-    end = spec[i + 1][0] if i < 2 else st + 6; lt = t - t0 - st; k = eio(lt / (end - st)); z = z0 + (z1 - z0) * k
-    c.save(); c.translate(W * fx + dx * k, H * fy); c.rotate(rot * (k - 0.5)); c.scale(z, z); c.translate(-W * fx, -H * fy)
-    c.set_source_surface(img(3), 0, 0); c.paint()
-    g = clamp((t - T['crack']) / 3.0)
-    if g > 0:
-        pts = [(x * R, y * R) for x, y in CRACK]; m = g * (len(pts) - 1)
-        for w, a in ((22, 0.18), (9, 0.45), (3, 0.95)):
-            c.set_line_width(w); c.set_source_rgba(1, 0.35 + 0.3 * (w < 5), 0.1, a * (0.8 + 0.2 * math.sin(t * 12)))
-            c.move_to(*pts[0])
+def wing_plate(c, t, crack=0.0, glow=True):
+    sky(c, hx('2A2F36'), hx('15181C'))
+    c.save(); c.translate(W / 2, H / 2 + 60); c.rotate(-0.12)
+    rrect(c, -700, -420, 1400, 840, 20); fill(c, hx('8E969F'))
+    for j in range(-3, 4):
+        c.rectangle(-700, j * 120 - 3, 1400, 6); fill(c, hx('6E767F'))
+        for i in range(-14, 15): circle(c, i * 48, j * 120, 7, hx('B8C0C8')); circle(c, i * 48 + 2, j * 120 + 2, 7, hx('5E666E'), 0.5)
+    if crack > 0:
+        pts = [(x * 1.9, y * 2.2) for x, y in [(-300, 0), (-230, 18), (-180, -6), (-120, 22), (-60, 4), (0, 30), (60, 8), (130, 34), (200, 12), (280, 40)]]
+        m = crack * (len(pts) - 1)
+        for w, a, col in ((40, 0.18, (1, 0.35, 0.1)), (16, 0.45, (1, 0.45, 0.1)), (6, 1.0, (0.1, 0.05, 0.05))):
+            if not glow and w > 5: continue
+            c.set_line_width(w); c.set_source_rgba(*col, a * (0.85 + 0.15 * math.sin(t * 12))); c.move_to(*pts[0])
             for j in range(1, len(pts)):
                 if j <= m: c.line_to(*pts[j])
                 else:
                     f = m - (j - 1); c.line_to(pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f); break
             c.stroke()
     c.restore()
-    if i > 0 and lt < 0.12: c.set_source_rgba(1, 1, 1, 0.35 * (1 - lt / 0.12)); c.paint()
-    dust(c, t, 60, (0.8, 0.85, 1), 0.35, -8, 6); topshade(c)
-    F.label(c, W / 2, 300, 'ПРИЧИНА — ВСЕРЕДИНІ КРИЛА', pop(t, T['kom'] + 2.0), 54)
-    F.label(c, W / 2, 420, 'ВТОМА МЕТАЛУ', pop(t, T['fat'] + 0.1), 76, ORANGE)
+
+def folder(c, x, y, s, t):
+    c.save(); c.translate(x, y); S(c, s); c.rotate(0.04)
+    rrect(c, -360, -470, 720, 940, 16); fill(c, hx('B89B5E')); rrect(c, -330, -440, 660, 880, 10); fill(c, hx('E8DFC6'))
+    text_c(c, 'АКТ', 0, -350, 54, hx('2A2A2A')); text_c(c, 'комісії з розслідування', 0, -290, 30, hx('3A3A3A'))
+    for k in range(10):
+        c.rectangle(-270, -200 + k * 50, 540 - (k % 3) * 90, 12); fill(c, hx('3A3A3A'), 0.55)
+    c.restore()
+
+def grass(c, y, t, col, seed=1, h=60, n=140):
+    rnd = np.random.RandomState(seed); c.rectangle(0, y, W, H - y); fill(c, col)
+    c.set_line_width(4); c.set_source_rgb(*col)
+    for i in range(n):
+        x = rnd.rand() * W; hh = h * (0.5 + rnd.rand()); sw = math.sin(t * 1.5 + x * 0.02) * 10
+        c.move_to(x, y + 4); c.curve_to(x, y - hh * 0.5, x + sw, y - hh * 0.8, x + sw * 1.5, y - hh); c.stroke()
+
+def rain(c, t, n=150, a=0.2, seed=3):
+    rnd = np.random.RandomState(seed); xs = rnd.rand(n) * W; ys = rnd.rand(n) * H; sp = 0.7 + rnd.rand(n) * 0.6
+    c.set_line_width(2)
+    for i in range(n):
+        y = (ys[i] + t * 1500 * sp[i]) % (H + 100) - 50; x = (xs[i] - y * 0.12) % W
+        c.set_source_rgba(0.8, 0.85, 0.95, a); c.move_to(x, y); c.line_to(x - 7, y + 46); c.stroke()
+
+def scene0(c, t):                 # 18 May 1972, approach to Kharkiv
+    lt = t - SCENES[0]; sky(c, hx('1E2A44'), hx('C9875A')); clouds(c, t, 1200, (1, 0.85, 0.7), 0.12)
+    # city lights on the horizon
+    rnd = np.random.RandomState(4); c.rectangle(0, 1560, W, H); fill(c, hx('0C0E12'))
+    for i in range(40):
+        bx = rnd.rand() * W; bh = 40 + rnd.rand() * 140; c.rectangle(bx, 1560 - bh, 40 + rnd.rand() * 40, bh); fill(c, hx('101318'))
+        if rnd.rand() < 0.6: circle(c, bx + 15, 1560 - bh + 20, 4, (1, 0.8, 0.4), 0.5 + 0.5 * math.sin(t * 3 + i))
+    k = eio(lt / (SCENES[1] - SCENES[0]))
+    an10(c, 260 + 520 * k, 1000 + 220 * k + math.sin(t * 1.3) * 10, 1.0, t)
+    topshade(c)
+    F.label(c, W / 2, 300, '18 ТРАВНЯ 1972', pop(t, T['may'] + 0.2), 70, ORANGE)
+    F.label(c, W / 2, 420, 'МОСКВА → ХАРКІВ · 22 КМ', pop(t, T['km'] + 0.2), 54)
+    F.stamp(c, W / 2, 620, pop(t, T['news'] + 1.2, 0.3), 'НЕ НАПИСАЛИ', RED, 62)
+
+def scene1(c, t):                 # waiting hall with flowers
+    lt = t - SCENES[1]; sky(c, hx('2A3448'), hx('1A1E28'))
+    rrect(c, 60, 520, W - 120, 540, 10); fill(c, hx('6E86A8'), 0.35)          # big window
+    for i in range(1, 5): c.rectangle(60 + i * (W - 120) / 5 - 4, 520, 8, 540); fill(c, hx('20242C'))
+    an10(c, 1300 - lt * 70, 860, 0.5, t, a=0.7, lights=True)
+    board(c, W / 2, 1090, 900, [('МОСКВА', 'ОЧІКУЄТЬСЯ' if t < T['an10'] + 2 else 'ПОСАДКА', ORANGE)], t)
+    c.rectangle(0, 1420, W, H); fill(c, hx('15181E'))
+    for i, (x, kid, fl) in enumerate([(140, False, True), (290, True, False), (420, False, True), (640, False, False), (790, True, True), (930, False, True)]):
+        silhouette(c, x, 1560 + (i % 2) * 20, 1.1, hx('07080A'), fl, t, kid)
+    topshade(c)
+    F.label(c, W / 2, 300, 'ЗАЛ ЧЕКАННЯ · КВІТИ', pop(t, T['hall'] + 0.3), 60)
+    F.label(c, W / 2, 420, 'АН-10 · ЗА КІЛЬКА ХВИЛИН', pop(t, T['an10'] + 0.4), 54, ORANGE)
+
+def scene2(c, t):                 # it never landed — radar blip disappears
+    lt = t - SCENES[2]; sky(c, hx('08100C'), hx('020604'))
+    lost = clamp((t - T['wings'] - 0.4) / 0.8)
+    radar(c, W / 2, 1080, 400, t, True, lost)
+    if lost > 0: c.set_source_rgba(0.6, 0.05, 0.02, (0.18 + 0.1 * math.sin(t * 9)) * lost); c.paint()
+    c.set_source_rgba(0, 0, 0, 0.35 * clamp((t - T['died']) / 1.5)); c.paint(); topshade(c)
+    F.label(c, W / 2, 300, 'ВІН НЕ СІВ', pop(t, T['nosat'] + 0.2), 72)
+    F.label(c, W / 2, 420, 'ОБИДВА КРИЛА', pop(t, T['wings'] + 0.6), 70, ORANGE)
+    n = round(122 * clamp((t - T['died'] - 0.3) / 1.4))
+    if t > T['died']: F.label(c, W / 2, 560, f'ЗАГИНУЛИ: {n}', pop(t, T['died'] + 0.2), 64, WHITE, RED)
+
+def scene3(c, t):                 # fatigue crack
+    lt = t - SCENES[3]
+    if t < T['crack']:
+        sky(c, hx('201A14'), hx('0E0B08')); folder(c, W / 2, 1050, 1.0 + 0.06 * eio(lt / 6), t)
+        F.label(c, W / 2, 300, 'КОМІСІЯ', pop(t, T['kom'] + 0.2), 66)
+        F.label(c, W / 2, 420, 'ПРИЧИНА — ВСЕРЕДИНІ КРИЛА', pop(t, T['kom'] + 2.0), 52, ORANGE)
+    else:
+        c.save(); z = 1.0 + 0.25 * eio((t - T['crack']) / 6); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
+        wing_plate(c, t, clamp((t - T['crack']) / 3.0)); c.restore(); topshade(c)
+        F.label(c, W / 2, 300, 'ТРІЩИНА МІЖ ЗАКЛЕПКАМИ', pop(t, T['crack'] + 0.4), 52)
+        F.label(c, W / 2, 420, 'ВТОМА МЕТАЛУ', pop(t, T['fat'] + 0.1), 76, ORANGE)
 
 def scene4(c, t):                 # other An-10s checked
-    t0 = SCENES[4]
-    shots(c, 4, t, t0, [(0, 0.5, 0.45, 1.0, 1.12, 30, 0, 0), (T['many'] - t0, 0.75, 0.42, 1.7, 1.9, -50, 20, 0), (T['daily'] - t0, 0.3, 0.68, 1.6, 1.35, 0, 0, 0)])
-    beam(c, t, 0.6 * W, 0.42 * H, -2.6, 0.12); topshade(c, 600, 0.4); dust(c, t, 70, (1, 0.95, 0.8), 0.45, -6, 7)
-    F.label(c, W / 2, 1180, 'СХОЖІ ТРІЩИНИ', pop(t, T['many'] + 0.4), 70, ORANGE)
-    F.label(c, W / 2, 1300, 'І ВОНИ ЛІТАЛИ ЩОДНЯ', pop(t, T['daily'] + 0.6), 54)
+    lt = t - SCENES[4]; sky(c, hx('14181E'), hx('22282E'))
+    c.move_to(0, 700); c.curve_to(W / 3, 520, 2 * W / 3, 520, W, 700); c.line_to(W, H); c.line_to(0, H); c.close_path(); fill(c, hx('1A1E24'))
+    for k in range(9): c.move_to(k * W / 8, 560); c.line_to(k * W / 8, 1500); c.set_line_width(4); c.set_source_rgba(0.3, 0.33, 0.38, 0.5); c.stroke()
+    c.rectangle(0, 1500, W, H); fill(c, hx('2A2E34'))
+    off = -lt * 18
+    for i, (x, y, s) in enumerate([(470, 860, 0.55), (740, 1110, 0.62), (560, 1380, 0.72)]):
+        an10(c, x + off * (0.5 + i * 0.3), y, s, t, hx('8E969F'), props=False, lights=False)
+        if t > T['many'] + 0.3 + i * 0.4:
+            xx = x + off * (0.5 + i * 0.3) + 50 * s; yy = y - 55 * s
+            c.set_line_width(5); c.set_source_rgba(*RED, 0.95); c.arc(xx, yy, 60 * s * pop(t, T['many'] + 0.3 + i * 0.4), 0, 2 * math.pi); c.stroke()
+    bx = W / 2 + 300 * math.sin(t * 0.9); g = cairo.RadialGradient(bx, 1150, 0, bx, 1150, 260)
+    g.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.28); g.add_color_stop_rgba(1, 1, 0.95, 0.7, 0); c.set_source(g); c.paint()
+    topshade(c)
+    F.label(c, W / 2, 300, 'ПЕРЕВІРИЛИ ІНШІ АН-10', pop(t, T['worse'] + 1.6), 56)
+    F.label(c, W / 2, 420, 'СХОЖІ ТРІЩИНИ', pop(t, T['many'] + 0.4), 70, ORANGE)
+    F.label(c, W / 2, 540, 'І ВОНИ ЛІТАЛИ ЩОДНЯ', pop(t, T['daily'] + 0.6), 56, WHITE, RED)
 
 def scene5(c, t):                 # conclusions closed
-    t0 = SCENES[5]; fl = 0.06 * (math.sin(t * 13) * math.sin(t * 5.1) > 0.6)
-    shots(c, 5, t, t0, [(0, 0.5, 0.55, 1.0, 1.12, 0, 0, 0), (1.6, 0.35, 0.82, 1.9, 2.2, 0, -30, 0.02)])
-    smoke(c, t, 0.36 * W if t - t0 < 1.6 else 0.36 * W, 0.78 * H if t - t0 < 1.6 else 0.6 * H, 0.12)
-    c.set_source_rgba(0, 0, 0, fl); c.paint(); topshade(c)
-    F.stamp(c, W / 2, 380, pop(t, T['concl'] + 1.0, 0.3), 'ЦІЛКОМ ТАЄМНО', RED, 74)
+    lt = t - SCENES[5]; sky(c, hx('201A14'), hx('0E0B08'))
+    folder(c, W / 2, 1050, 1.05 + 0.05 * eio(lt / 5), t)
+    F.stamp(c, W / 2, 1000, pop(t, T['concl'] + 1.0, 0.3), 'ЦІЛКОМ ТАЄМНО', RED, 74)
+    F.label(c, W / 2, 360, 'ПАСАЖИРАМ — НІЧОГО', pop(t, T['concl'] + 2.6), 56)
 
 def scene6(c, t):                 # fleet grounded forever
-    t0 = SCENES[6]
-    shots(c, 6, t, t0, [(0, 0.85, 0.55, 1.5, 1.2, 0, 0, 0), (T['forever'] - t0, 0.5, 0.5, 1.0, 1.08, 0, 0, 0), (T['tens'] - t0 + 1.2, 0.15, 0.48, 1.4, 1.9, 120, 0, 0)])
-    rain(c, t, 120, 0.15); topshade(c)
+    lt = t - SCENES[6]; sky(c, hx('2A3038'), hx('5E646C')); clouds(c, t, 600, (0.8, 0.82, 0.86), 0.12, 20)
+    c.rectangle(0, 1250, W, H); fill(c, hx('3A3E3A'))
+    off = -lt * 25
+    for i, (x, y, s) in enumerate([(200, 1180, 0.5), (640, 1215, 0.55), (1060, 1250, 0.6), (430, 1400, 0.85)]):
+        an10(c, x + off, y, s, t, hx('7E868F'), props=False, lights=False)
+    grass(c, 1470, t, hx('23301E'), 2, 90)
+    if t > T['tens']:
+        g = clamp((t - T['tens']) / 4); grass(c, 1470 - 120 * g, t, hx('2C3A24'), 5, 110 * (0.5 + g), 80)
+    rain(c, t, 110, 0.14); topshade(c)
     F.label(c, W / 2, 300, 'СЕРПЕНЬ 1972', pop(t, T['aug'] + 0.2), 66)
     F.label(c, W / 2, 420, 'ВСІ АН-10 — НАЗАВЖДИ', pop(t, T['forever'] + 0.1), 60, WHITE, RED)
 
 def scene7(c, t):                 # the plane had a name
-    t0 = SCENES[7]
-    shots(c, 7, t, t0, [(0, 0.5, 0.45, 1.25, 1.0, 0, 0, 0), (T['ukr'] - t0, 0.45, 0.32, 1.6, 1.9, 0, 0, 0)], dark=0.15)
-    rain(c, t, 140, 0.2, 9); topshade(c)
+    lt = t - SCENES[7]; sky(c, hx('1E2A44'), hx('C9875A')); clouds(c, t, 1100, (1, 0.85, 0.7), 0.12)
+    s = 1.0 + 0.9 * eio((t - T['ukr']) / 2.5) if t > T['ukr'] else 1.0
+    an10(c, W / 2 - 60 * s + math.sin(t) * 6, 1150 + math.sin(t * 1.3) * 8, s, t, name=t > T['ukr'] + 0.6)
+    rain(c, t, 90, 0.1, 9); topshade(c)
     F.label(c, W / 2, 300, 'У ЛІТАКА БУЛО ІМ\'Я', pop(t, T['name'] + 0.3), 60)
-    s = pop(t, T['ukr'] + 0.8, 0.4)
-    if s > 0:
-        c.save(); c.translate(W / 2, 470); S(c, s); text_c(c, '«УКРАЇНА»', 0, 0, 120, ORANGE); c.restore()
+    p = pop(t, T['ukr'] + 0.8, 0.4)
+    if p > 0:
+        c.save(); c.translate(W / 2, 470); S(c, p); text_c(c, '«УКРАЇНА»', 0, 0, 120, ORANGE); c.restore()
 
 def scene8(c, t):                 # question + subscribe
-    t0 = SCENES[8]; shots(c, 6, t, t0, [(0, 0.5, 0.5, 1.0, 1.12, 0, 0, 0)], dark=0.55); rain(c, t, 100, 0.12, 11)
+    sky(c, hx('2A3038'), hx('5E646C')); c.rectangle(0, 1250, W, H); fill(c, hx('3A3E3A'))
+    an10(c, 540, 1380, 0.8, t, hx('7E868F'), props=False, lights=False, name=True); grass(c, 1470, t, hx('23301E'), 2, 120)
+    c.set_source_rgba(0, 0, 0, 0.6); c.paint(); rain(c, t, 100, 0.12, 11)
     F.label(c, W / 2, 500, 'АН-10 «УКРАЇНА»', pop(t, T['ask'] + 0.1), 58, ORANGE)
     text_c(c, 'ЧОМУ МОВЧАЛИ?', W / 2, 640, 96 * min(1, pop(t, T['ask'], 0.35)) + 1, ORANGE)
     F.label(c, W / 2, 800, 'ПИШІТЬ У КОМЕНТАРЯХ', pop(t, T['ask'] + 2.5), 58)
@@ -178,7 +250,7 @@ HITS = [T['news'] + 1.2, T['wings'] + 0.6, T['concl'] + 1.0, T['forever'] + 0.1]
 def frame(t):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     idx = max(k for k in range(len(SC)) if SCENES[k] <= t); lt = t - SCENES[idx]
-    z = 1.0 + 0.02 * eio(lt / 5); shake = 0
+    z = 1.0 + 0.06 * eio(lt / 5); shake = 0
     for h in HITS:
         if 0 <= t - h < 0.4: shake = 18 * (1 - (t - h) / 0.4)
     c.save(); c.translate(W / 2 + math.sin(t * 61) * shake + math.sin(t * 0.9) * 3, H / 2 + math.cos(t * 53) * shake + math.cos(t * 0.7) * 3)
