@@ -961,5 +961,14 @@
   "youtube": null,
   "thumbnail": "cover.png baked as frame 1",
   "published": "2026-12-13 ~11:15 Kyiv (morning run; delayed ~4 h by a worker restart)"
+ },
+ {
+  "id": "ua/023",
+  "topic": "«Чернівецька хімічна хвороба», 1988 (облисіння дітей, талій)",
+  "instagram": "https://www.instagram.com/reel/Dg5F9YWyr7S/",
+  "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7718795355915062559",
+  "youtube": "https://www.youtube.com/watch?v=6y526SkOSSg",
+  "thumbnail": "cover.png via thumbnailImageId",
+  "published": "2026-12-13 ~16:35 Kyiv (midday run; delayed ~4 h by unanswered approval + worker restarts)"
  }
 ]
