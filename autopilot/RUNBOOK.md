@@ -145,3 +145,5 @@ Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industr
 - VERIFIED 12.12: thumbnailImageId works for Shorts too (ua/020 kmVrXnSwHQI shows cover.png). Always pass it.
 - 12.12 evening: owner asked to remake ua/020 (AI stills) in the CLASSIC vector style and will repost it himself.
   → Default to classic vector visuals. Do NOT send AI image prompts unless the owner asks again.
+- BACKLOG (13.12): ua/022 «Куренівка 1961» is on IG+TikTok but NOT on YouTube (morning run). When a day has a spare
+  YouTube upload (3/day free), publish it as a YouTube-only Short (title in ua/022/POST.md, thumbnailImageId = cover.png). Then remove this line.
