@@ -97,3 +97,9 @@
 ## 2026-12-14 — daily report
 Channel 13 557 views (+2 546 for the day, best daily gain so far), 24 subs (+0), 20 videos. Today: Balaklava «Гора в Криму…» 466 views in 9 h (good pace), nuclear button field — just published. Yesterday's Chernivtsi grew to 1 236 (+506), Dnipro 988 (+356). Leader still Дністер 1 531.
 Conclusion: concrete place + secret object + statement title keeps working (Dnipro, Balaklava). Views grow, but subscribers are stuck at 24 for 2 days — tomorrow make the end card more direct: ask a question tied to a NEXT topic teaser ("завтра — …") so viewers have a reason to subscribe. Worker restarts delayed 2 of 3 publishes today again.
+
+## 2026-12-15 (звіт)
+- Канал: 15 477 переглядів (+1 920 за добу), 26 підписників (+2, перший приріст за кілька днів), 22 відео.
+- Шортси дня 14.12 добре набрали за добу: «Ядерна кнопка під полем» 1→783, Балаклава 466→1 176. Найкращий загалом — Стебник 1983 (1 531).
+- Довгі відео й далі майже без переглядів (9, 42, 25; yt/004 — 5 за 4 год). Ростуть лише Shorts. Висновок: довгі відео робити як розширення найкращого шорта й прив'язувати до нього (посилання/коментар у шорті), не чекати від них охоплення.
+- Ліміт vidIQ на 3 YouTube-завантаження спільний для всіх каналів власника: інший канал з'їв одне завантаження зранку.
