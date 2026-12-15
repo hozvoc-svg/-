@@ -1336,5 +1336,16 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7719490751763156238",
   "youtube": null,
   "note": "index 0 midday — no YouTube"
+ },
+ {
+  "id": "yt/004",
+  "topic": "Лінкор «Новоросійськ», Севастополь 1955 (довге відео)",
+  "date": "2026-12-15",
+  "slot": "15:00",
+  "duration": "5:47",
+  "youtube": "https://www.youtube.com/watch?v=wI5LJvK3jzg",
+  "yt_post_id": "ae35401f-c420-4196-99bd-16f8dbdf57be",
+  "thumbnail": "thumbnailImageId",
+  "note": "uploaded via localFile; vidIQ: 1 YouTube upload left today"
  }
 ]
