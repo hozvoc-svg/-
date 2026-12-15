@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(1.0, 0.30, 0.70), motif="waves", trans="iris", seed=8)
 MUSIC_SEED = 18
+COVER = [("JAN 7", "acc"), ("CEO STOPS", "white"), ("PAYING THIS TAX", "gold")]
 SHORT_HOOK = [("THIS CEO IS DONE", WHITE, 70), ("PAYING THIS TAX BY JAN 7", GOLD, 54)]
 SHORT = [
     seg("s_calendar", "A CEO making ten million dollars a year is finished paying one big tax by the first week of January.", month="JANUARY", day=7, tag="DONE FOR THE YEAR"),

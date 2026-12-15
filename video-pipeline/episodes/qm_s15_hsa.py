@@ -4,6 +4,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.25, 0.80, 1.0), motif="grid", trans="blinds", seed=15)
 MUSIC_SEED = 25
+COVER = [("0 TAXES", "acc"), ("THE ONLY", "white"), ("ACCOUNT LIKE IT", "gold")]
 SHORT_HOOK = [("THE ONLY ACCOUNT", WHITE, 72), ("TAXED ZERO TIMES", GOLD, 70)]
 SHORT = [
     seg("s_list", "Most accounts give you one tax break. A health savings account gives you three.", rows=[("GOING IN", "TAX-FREE"), ("GROWING", "TAX-FREE"), ("COMING OUT", "TAX-FREE")]),

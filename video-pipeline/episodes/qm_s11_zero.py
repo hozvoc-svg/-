@@ -4,6 +4,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.30, 1.0, 0.55), motif="grid", trans="zoom", seed=11)
 MUSIC_SEED = 21
+COVER = [("$0 TAX", "acc"), ("ON $128K", "white"), ("OF PROFIT", "gold")]
 SHORT_HOOK = [("$128,000 OF PROFIT.", WHITE, 70), ("$0 TAX.", GREEN, 96)]
 SHORT = [
     seg("s_number", "A married couple can make about a hundred twenty-eight thousand dollars of investment profit this year and pay zero federal income tax.", label="LONG-TERM GAINS", start=0, end=128200, kind="money", size=104, sub=["2025 · married couple"]),

@@ -7,6 +7,7 @@ EL_VOICE = "cjVigY5qzO86Huf0OWal"
 EL_MODEL = "eleven_v3"
 EL_SETTINGS = dict(stability=0.5, similarity_boost=0.8)
 MUSIC_SEED = 15
+COVER = [("$2K → $5B", "acc"), ("TAX-FREE", "white"), ("PETER THIEL'S IRA", "gold")]
 SHORT_HOOK = [("$2,000 → $5 BILLION", WHITE, 66), ("TAX-FREE", GOLD, 84)]
 SHORT = [
     seg("s_arrow", "One billionaire turned two thousand dollars into five billion. And he may never pay a cent of tax on it.", **{"from": "$2,000", "to": "$5 BILLION", "mid": "IN A ROTH IRA"}),

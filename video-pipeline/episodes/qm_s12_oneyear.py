@@ -4,6 +4,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(1.0, 0.56, 0.16), motif="shapes", trans="iris", seed=12)
 MUSIC_SEED = 22
+COVER = [("$4,500", "acc"), ("FOR WAITING", "white"), ("2 DAYS", "gold")]
 SHORT_HOOK = [("WAIT TWO DAYS,", WHITE, 76), ("SAVE $4,500", GOLD, 84)]
 SHORT = [
     seg("s_calendar", "You bought a stock and it's up fifty thousand dollars. Today is day three hundred sixty-four. Should you sell?", month="DAY", day=364, tag="SELL NOW?"),

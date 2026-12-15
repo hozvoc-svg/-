@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.55, 0.62, 1.0), motif="rays", trans="blinds", seed=9)
 MUSIC_SEED = 19
+COVER = [("17% vs 36%", "acc"), ("BUFFETT vs", "white"), ("HIS SECRETARY", "gold")]
 SHORT_HOOK = [("HIS SECRETARY", WHITE, 76), ("PAID MORE THAN HIM", GOLD, 64)]
 SHORT = [
     seg("s_quote", "In 2011, Warren Buffett, one of the richest people alive, admitted something in the New York Times.", lines=["My secretary pays", "a higher tax rate", "than I do."], who="Warren Buffett · 2011"),

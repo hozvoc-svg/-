@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(1.0, 0.33, 0.42), motif="rays", trans="zoom", seed=14)
 MUSIC_SEED = 24
+COVER = [("3.4%", "acc"), ("25 RICHEST", "white"), ("AMERICANS' TAX", "gold")]
 SHORT_HOOK = [("THE 25 RICHEST AMERICANS", WHITE, 58), ("PAID 3.4%", GOLD, 96)]
 SHORT = [
     seg("s_number", "From 2014 to 2018, the twenty-five richest Americans got four hundred and one billion dollars richer.", label="WEALTH GROWTH", start=0, end=401e9, kind="money"),

@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.25, 0.92, 1.0), motif="shapes", trans="wipe", seed=7)
 MUSIC_SEED = 17
+COVER = [("$1", "acc"), ("SALARY", "white"), ("BILLIONS IN STOCK", "gold")]
 SHORT_HOOK = [("$1 SALARY.", WHITE, 84), ("BILLIONS IN STOCK.", GOLD, 66)]
 SHORT = [
     seg("s_list", "Mark Zuckerberg's salary is one dollar. Steve Jobs took one dollar. Larry Page, one dollar.", rows=[("ZUCKERBERG", "$1"), ("STEVE JOBS", "$1"), ("LARRY PAGE", "$1")]),

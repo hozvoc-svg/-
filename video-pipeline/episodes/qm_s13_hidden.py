@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.62, 0.40, 1.0), motif="waves", trans="wipe", seed=13)
 MUSIC_SEED = 23
+COVER = [("7.65%", "acc"), ("HIDDEN TAX", "white"), ("ON YOUR JOB", "gold")]
 SHORT_HOOK = [("THE TAX ON YOUR JOB", WHITE, 66), ("YOU NEVER SEE", GOLD, 80)]
 SHORT = [
     seg("s_number", "If your salary is sixty thousand dollars, your job actually costs your employer more than that.", label="YOUR SALARY", start=0, end=60000, kind="money"),

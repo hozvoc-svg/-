@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(1.0, 0.55, 0.20), motif="grid", trans="blinds", seed=6)
 MUSIC_SEED = 16
+COVER = [("$0 TAX", "white"), ("+$4,000", "acc"), ("TAX CREDIT", "gold")]
 SHORT_HOOK = [("A BILLIONAIRE GOT", WHITE, 64), ("A $4,000 TAX CREDIT", GOLD, 70)]
 SHORT = [
     seg("s_number", "In 2011, Jeff Bezos was worth about eighteen billion dollars.", label="BEZOS · 2011", start=0, end=18e9, kind="money", count=1.6, sub=["net worth"]),

@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(1.0, 0.80, 0.22), motif="shapes", trans="iris", seed=16)
 MUSIC_SEED = 26
+COVER = [("$500K", "acc"), ("TAX-FREE", "white"), ("SELL YOUR HOUSE", "gold")]
 SHORT_HOOK = [("SELL YOUR HOUSE,", WHITE, 76), ("KEEP $500K TAX-FREE", GOLD, 64)]
 SHORT = [
     seg("s_arrow", "A couple bought their home for three hundred thousand dollars. They sell it for eight hundred thousand.", **{"from": "$300K", "to": "$800K", "mid": "YEARS LATER"}),

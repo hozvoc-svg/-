@@ -3,6 +3,7 @@ from episodes._qm_mgshort import *
 import mg_shorts
 mg_shorts.THEME.update(acc=(0.65, 1.0, 0.30), motif="grid", trans="zoom", seed=10)
 MUSIC_SEED = 20
+COVER = [("LESS TAX", "acc"), ("THAN A NURSE?", "white"), ("FUND MANAGERS", "gold")]
 SHORT_HOOK = [("FUND MANAGERS PAY", WHITE, 66), ("LESS THAN NURSES?", GOLD, 70)]
 SHORT = [
     seg("s_number", "Hedge fund and private equity managers usually get paid a cut of the profits. Often twenty percent.", label="THEIR CUT", start=0, end=20, kind="pct", sub=["of the fund's profits"]),
