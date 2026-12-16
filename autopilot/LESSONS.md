@@ -105,3 +105,5 @@ Conclusion: concrete place + secret object + statement title keeps working (Dnip
 - Ліміт vidIQ на 3 YouTube-завантаження спільний для всіх каналів власника: інший канал з'їв одне завантаження зранку.
 
 - 2026-12-15: уточнення власника — в IG/TikTok обкладинки ок, НЕ видно на YouTube Shorts. thumbnailImageId ставиться (i.ytimg.com показує наш cover), але стрічка/вкладка Shorts показує кадр із відео, а не thumbnail; змінити його можна лише в застосунку YouTube (Редагувати → Обкладинка → вибрати кадр). cover_first.sh тепер тримає обкладинку 0,5 с, щоб цей кадр легко було вибрати і щоб YouTube частіше брав його сам.
+
+- 2026-12-16: інструмент vidiq_instagram_publish_reel зник. Instagram тепер публікуємо через той самий vidiq_social_post_draft_create (destination INSTAGRAM, platformAccountId 28587255234282023) разом із TikTok — працює.
