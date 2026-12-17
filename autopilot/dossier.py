@@ -227,11 +227,12 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = (1 - 0.62 * np.clip(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.58)) ** 2, 0, 1) ** 1.3)[:, :, None]
 del yy, xx
 
-def halftone(img, x0, y0, x1, y1, cell=9, tint=(40, 30, 22), paper=(220, 207, 174)):
+def halftone(img, x0, y0, x1, y1, cell=9, tint=(40, 30, 22), paper=(220, 207, 174), contrast=1.0):
     """друкарський растр на прямокутнику (ілюстрація виглядає як газетний друк)"""
     x0 -= x0 % cell; y0 -= y0 % cell; x1 -= (x1 - x0) % cell; y1 -= (y1 - y0) % cell
     reg = img[y0:y1, x0:x1]; hh, ww = (y1 - y0) // cell, (x1 - x0) // cell
     lum = reg.reshape(hh, cell, ww, cell, 3).mean(axis=(1, 3, 4)) / 255.0
+    lum = np.clip((lum - 0.5) * contrast + 0.5, 0, 1)
     yy, xx = np.mgrid[0:cell, 0:cell].astype(np.float32); d = np.hypot(yy - cell / 2 + 0.5, xx - cell / 2 + 0.5) / (cell * 0.72)
     r = np.sqrt(1 - lum)[:, None, :, None]                 # радіус точки ~ темряві
     dot = (d[None, :, None, :] < r).astype(np.float32)
