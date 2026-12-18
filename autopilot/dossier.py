@@ -221,11 +221,15 @@ def caption_bar(c, s, y, t, t0, size=46):
     text(c, s, W / 2, y + 4, size, AMBER, 1.0, mono=True); c.restore()
 
 # ---------------------------------------------------------------- post-processing
-_rng = np.random.default_rng(7)
-GRAIN = [(_rng.normal(0, 11, (H // 2, W // 2, 1))).repeat(2, 0).repeat(2, 1).astype(np.float32) for _ in range(6)]
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-VIG = (1 - 0.62 * np.clip(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.58)) ** 2, 0, 1) ** 1.3)[:, :, None]
-del yy, xx
+def set_size(w, h):
+    """перемкнути бібліотеку на інший розмір кадру (довгі відео: set_size(1920, 1080))"""
+    global W, H, GRAIN, VIG
+    W, H = w, h
+    rng = np.random.default_rng(7)
+    GRAIN = [(rng.normal(0, 11, (H // 2, W // 2, 1))).repeat(2, 0).repeat(2, 1).astype(np.float32) for _ in range(6)]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    VIG = (1 - 0.62 * np.clip(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.58)) ** 2, 0, 1) ** 1.3)[:, :, None]
+set_size(W, H)
 
 def halftone(img, x0, y0, x1, y1, cell=9, tint=(40, 30, 22), paper=(220, 207, 174), contrast=1.0):
     """друкарський растр на прямокутнику (ілюстрація виглядає як газетний друк)"""
