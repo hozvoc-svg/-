@@ -2042,5 +2042,12 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7720632832284019981",
   "youtube": null,
   "note": "обідній запуск; публікація зірвалась через перезапуск (схвалення не встигло), повторено; vidIQ ~2 год"
+ },
+ {
+  "id": "yt/005",
+  "date": "2026-12-18",
+  "topic": "Прип'ять: 36 годин мовчання — довге відео (3:09), розширення ua/037, горизонтальний стиль «Досьє»",
+  "youtube": "pending (vidIQ postId b75b2c25-fec1-42b0-8d0d-8b530f0e7ded, queued)",
+  "note": "final.mp4 148 МБ — більше за ліміт GitHub 100 МБ, завантажено через vidIQ localFile"
  }
 ]
