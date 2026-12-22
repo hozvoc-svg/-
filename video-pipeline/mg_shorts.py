@@ -130,6 +130,10 @@ def fmt(v, kind):
         return f"{v:.0f}%" if v >= 10 or v == 0 else f"{v:.1f}%"
     if kind == "int":
         return f"{int(v):,}"
+    if kind == "k":  # compact money for side-by-side bars: $661K
+        return f"${v / 1e3:,.0f}K"
+    if kind == "m1":  # $1.14M style
+        return f"${v / 1e6:,.2f}M" if v >= 1e6 else counter(v)
     return str(v)
 
 
