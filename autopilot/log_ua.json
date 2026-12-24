@@ -3533,5 +3533,15 @@
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7722814369746128141",
   "youtube": null,
   "note": "день довгого відео — без YT опівдні; запасний YT Short"
+ },
+ {
+  "id": "yt/006",
+  "date": "2026-12-24",
+  "topic": "Операція «Захід» 1947 — довге відео 4:37 (розширення ua/048)",
+  "title_type": "question",
+  "upload_id": "75067b62-7772-4a78-ab09-2aff273e36bc",
+  "thumb_id": "d697e4f1-9461-468b-8d7b-32dbf573e3c8",
+  "youtube": "https://www.youtube.com/watch?v=AYYD17f8ibE",
+  "note": "final.mp4 215 МБ не в git (ліміт GitHub) — завантажено через localFile"
  }
 ]
