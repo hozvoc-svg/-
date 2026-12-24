@@ -3554,5 +3554,217 @@
   "youtube": "https://www.youtube.com/watch?v=LXpuEW3akyU",
   "instagram": "https://www.instagram.com/reel/DhVwoflM0c-/",
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7722926619790232845"
+ },
+ {
+  "id": "report",
+  "date": "2026-12-24",
+  "channel": {
+   "viewCount": "30643",
+   "subscriberCount": "50",
+   "hiddenSubscriberCount": false,
+   "videoCount": "39"
+  },
+  "videos": [
+   {
+    "id": "LXpuEW3akyU",
+    "title": "Хто насправді підірвав Успенський собор Лаври у 1941? #short",
+    "date": "2026-12-24",
+    "views": 268,
+    "likes": 3,
+    "comments": 0
+   },
+   {
+    "id": "AYYD17f8ibE",
+    "title": "Як за одну ніч із Західної України вивезли 76 000 людей?",
+    "date": "2026-12-24",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   {
+    "id": "996PYdw36OY",
+    "title": "Чому після війни мільйон українців голодували? 🗂 #shorts",
+    "date": "2026-12-23",
+    "views": 1232,
+    "likes": 28,
+    "comments": 3
+   },
+   {
+    "id": "bFXhwbsXxtE",
+    "title": "40 днів табір ГУЛАГу жив без охорони 🗂 #shorts",
+    "date": "2026-12-23",
+    "views": 1205,
+    "likes": 61,
+    "comments": 0
+   },
+   {
+    "id": "28P1TB8D2vg",
+    "title": "За три дні з Криму зникли 180 000 людей 🗂 #shorts",
+    "date": "2026-12-22",
+    "views": 1383,
+    "likes": 16,
+    "comments": 0
+   },
+   {
+    "id": "VV-w8qrGWzs",
+    "title": "Хто знищив собор, який стояв у Києві 800 років? #shorts",
+    "date": "2026-12-22",
+    "views": 1499,
+    "likes": 77,
+    "comments": 4
+   },
+   {
+    "id": "kDh1HqmyN_Q",
+    "title": "Куди за одну добу зникли 76 000 людей із західної України? #",
+    "date": "2026-12-21",
+    "views": 1644,
+    "likes": 33,
+    "comments": 0
+   },
+   {
+    "id": "Uy24JOILBps",
+    "title": "Чому ціле українське місто зникло з карт? Новогеоргіївськ #s",
+    "date": "2026-12-20",
+    "views": 1067,
+    "likes": 5,
+    "comments": 0
+   },
+   {
+    "id": "pSmjnnJlSGc",
+    "title": "У 1972-му ціле місто в Україні пішло штурмувати міліцію — Дн",
+    "date": "2026-12-20",
+    "views": 1262,
+    "likes": 11,
+    "comments": 0
+   },
+   {
+    "id": "HgS4NstGIBQ",
+    "title": "Лиман Сасик відрізали від моря дамбою в 14 км — і ось що ста",
+    "date": "2026-12-19",
+    "views": 1078,
+    "likes": 1,
+    "comments": 0
+   },
+   {
+    "id": "TvPjXEnptdo",
+    "title": "Що чекало українські села за «чорною дошкою» 1932? #shorts",
+    "date": "2026-12-19",
+    "views": 1107,
+    "likes": 26,
+    "comments": 1
+   },
+   {
+    "id": "itMDb8pjRE0",
+    "title": "Хто насправді підірвав Хрещатик у 1941? 🔥 #shorts",
+    "date": "2026-12-18",
+    "views": 1005,
+    "likes": 25,
+    "comments": 0
+   },
+   {
+    "id": "QmFsxcwyhRk",
+    "title": "Чому Прип'ять 36 годин не знала про вибух на ЧАЕС?",
+    "date": "2026-12-18",
+    "views": 4,
+    "likes": 0,
+    "comments": 0
+   },
+   {
+    "id": "ciSRXzyNGqk",
+    "title": "Чому це село закопали в землю разом із будинками? #shorts",
+    "date": "2026-12-17",
+    "views": 1041,
+    "likes": 11,
+    "comments": 0
+   },
+   {
+    "id": "eQkFJFUc5rs",
+    "title": "Що ховали всередині цієї гори в Криму? #shorts",
+    "date": "2026-12-17",
+    "views": 281,
+    "likes": 3,
+    "comments": 0
+   },
+   {
+    "id": "mKmjQfHWrj4",
+    "title": "Що сталося на старті ракети з Дніпра у 1960? #shorts",
+    "date": "2026-12-16",
+    "views": 250,
+    "likes": 4,
+    "comments": 2
+   },
+   {
+    "id": "o44wpuc99fk",
+    "title": "Хто насправді підірвав Дніпрогес у 1941? #shorts",
+    "date": "2026-12-16",
+    "views": 364,
+    "likes": 7,
+    "comments": 0
+   },
+   {
+    "id": "ft8oYHSL0rY",
+    "title": "Місто, якого не було на картах. Що там добували? #shorts",
+    "date": "2026-12-15",
+    "views": 270,
+    "likes": 2,
+    "comments": 0
+   },
+   {
+    "id": "wI5LJvK3jzg",
+    "title": "Лінкор перевернувся, а люди стукали зсередини. Що підірвало ",
+    "date": "2026-12-15",
+    "views": 11,
+    "likes": 0,
+    "comments": 0
+   },
+   {
+    "id": "r4tTIqZx-HI",
+    "title": "Під цим полем на Кіровоградщині чекали наказу почати ядерну ",
+    "date": "2026-12-14",
+    "views": 1026,
+    "likes": 30,
+    "comments": 6
+   },
+   {
+    "id": "_qt-7netCYQ",
+    "title": "Гора в Криму, всередині якої ховали підводні човни ⚓ Навіщо ",
+    "date": "2026-12-14",
+    "views": 1210,
+    "likes": 9,
+    "comments": 0
+   },
+   {
+    "id": "AEyGjS8wUBA",
+    "title": "Мільйонне місто, куди 20 років не пускали іноземців 🚀 Дніпро",
+    "date": "2026-12-13",
+    "views": 1008,
+    "likes": 20,
+    "comments": 2
+   },
+   {
+    "id": "6y526SkOSSg",
+    "title": "У 1988-му в Чернівцях у дітей почало випадати волосся. Причи",
+    "date": "2026-12-13",
+    "views": 1255,
+    "likes": 18,
+    "comments": 0
+   },
+   {
+    "id": "DAiYjelXn-k",
+    "title": "Після цього рейсу всі літаки «Україна» зняли назавжди ✈️ Хар",
+    "date": "2026-12-12",
+    "views": 1248,
+    "likes": 17,
+    "comments": 2
+   },
+   {
+    "id": "llHtNIAHLjk",
+    "title": "Секретна стіна біля ЧАЕС 13 років стукала на весь світ 📻 Чор",
+    "date": "2026-12-12",
+    "views": 37,
+    "likes": 0,
+    "comments": 0
+   }
+  ]
  }
 ]
