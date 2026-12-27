@@ -35,7 +35,7 @@ for k in range(3):
         vf = "trim=end_frame=96," + grain
     else:
         src = ["-framerate", "12", "-start_number", str(k * 48), "-i", os.path.join(PNG, "12", "f_%04d.png")]
-        vf = "trim=end_frame=48,tpad=stop_mode=clone:stop=1,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none," + grain
+        vf = "trim=end_frame=48,tpad=stop_mode=clone:stop=2,minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none," + grain
     subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-vf", vf + ",format=yuv420p", "-r", "24",
                     "-c:v", "libx264", "-crf", "15", "-preset", "slow", "-t", "4", seg], check=True)
 lst = os.path.join(RD, "segs.txt")

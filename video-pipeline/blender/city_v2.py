@@ -148,9 +148,32 @@ def mat_facade():
     desk = b.mul(b.lt(hv, 0.8), b.lt(b.m("ABSOLUTE", b.sub(hu, b.mul(Wr, 0.5))), b.mul(Wr, 0.3)))
     spread = b.sub(1.0, b.mul(b.m("ABSOLUTE", b.sub(b.div(hu, Wr), 0.5)), 1.1))
     back = b.mul(b.mul(b.mul(b.m("MULTIPLY_ADD", b.div(hv, Hf), 0.45, 0.55), 0.6), b.sub(1.0, b.mul(desk, 0.75))), spread)
-    lamp = b.mul(b.lt(b.m("ABSOLUTE", b.sub(hu, b.mul(Wr, 0.5))), 0.7), b.lt(b.m("ABSOLUTE", b.sub(wd, D * 0.45)), 0.5))
-    vert = b.mixf(pv, b.mul(b.mul(depthf, depthf), 0.12), b.add(b.mul(depthf, 0.45), b.mul(lamp, 8.0)))
+    lampz = b.lt(b.m("ABSOLUTE", b.sub(wd, D * 0.45)), 0.45)
+    lamp = b.mul(b.mx(b.lt(b.m("ABSOLUTE", b.sub(hu, b.mul(Wr, 0.27))), 0.5), b.lt(b.m("ABSOLUTE", b.sub(hu, b.mul(Wr, 0.73))), 0.5)), lampz)
+    vert = b.mixf(pv, b.mul(b.mul(depthf, depthf), 0.12), b.add(b.mul(depthf, 0.45), b.mul(lamp, 10.0)))
     ival = b.add(b.add(b.mul(isback, back), b.mul(isvert, vert)), b.mul(isside, b.mul(b.mul(depthf, depthf), 0.22)))
+    # silhouettes on vertical planes inside the room (parallax-correct): desk+chair at 2.4 m, person at 3.3 m, cabinet at back
+    rr, rrc = b.wnoise(b.comb(iur, iv, b.add(b.mul(rnd, 517.0), 9.0)))
+    ra, rb_, _ = b.sep(rrc)
+    def plane_hit(depth):
+        tp = b.div(depth, dw)
+        return b.lt(tp, t), b.add(ou, b.mul(tp, du)), b.add(ov, b.mul(tp, dv))
+    inf, hu2, hv2 = plane_hit(2.4)
+    dcx = b.mul(Wr, b.m("MULTIPLY_ADD", ra, 0.5, 0.25))
+    desk_top = b.mul(b.lt(b.m("ABSOLUTE", b.sub(hv2, 0.74)), 0.025), b.lt(b.m("ABSOLUTE", b.sub(hu2, dcx)), 0.8))
+    desk_leg = b.mul(b.lt(hv2, 0.74), b.lt(b.m("ABSOLUTE", b.sub(b.m("ABSOLUTE", b.sub(hu2, dcx)), 0.75)), 0.03))
+    chair = b.mul(b.lt(hv2, 1.0), b.lt(b.m("ABSOLUTE", b.sub(hu2, b.add(dcx, 0.35))), b.mixf(b.lt(hv2, 0.48), 0.04, 0.22)))
+    furn = b.mul(inf, b.mx(b.mx(desk_top, desk_leg), chair))
+    inp, hu3, hv3 = plane_hit(3.3)
+    pcx = b.mul(Wr, b.m("MULTIPLY_ADD", rb_, 0.6, 0.2))
+    pdx = b.sub(hu3, pcx)
+    body = b.mul(b.lt(hv3, 1.48), b.lt(b.m("ABSOLUTE", pdx), b.mixf(b.lt(hv3, 0.9), 0.24, 0.12)))
+    head = b.lt(b.add(b.mul(pdx, pdx), b.mul(b.sub(hv3, 1.62), b.sub(hv3, 1.62))), 0.012)
+    person = b.mul(b.mul(inp, b.mx(body, head)), b.lt(rr, 0.07))
+    cab = b.mul(isback, b.mul(b.lt(hv, 1.9), b.lt(b.m("ABSOLUTE", b.sub(hu, b.mul(Wr, b.m("MULTIPLY_ADD", rb_, 0.6, 0.2)))), 0.45)))
+    cab = b.mul(cab, b.gt(rr, 0.55))
+    ival = b.mixf(b.mx(furn, person), ival, b.mul(ival, 0.12))
+    ival = b.mixf(cab, ival, b.mul(ival, 0.45))
 
     # ---- which rooms are lit (groups: whole office floors / single flats)
     r1, rc = b.wnoise(b.comb(iur, iv, b.mul(rnd, 713.0)))
@@ -163,7 +186,8 @@ def mat_facade():
     lit = b.mixf(shop, lit, b.lt(r1, 0.75))
     T = b.mixf(office, b.m("MULTIPLY_ADD", b.mul(r3, r3), 2300.0, 2700.0), b.m("MULTIPLY_ADD", r2, 1300.0, 3700.0))
     T = b.mixf(shop, T, 3100.0)
-    bright = b.m("MULTIPLY_ADD", r3, 1.1, 0.4)
+    rbr = b.m("FRACT", b.mul(r1, 37.17))
+    bright = b.add(b.m("MULTIPLY_ADD", rbr, 0.45, 0.25), b.mul(b.gt(rbr, 0.9), 2.4))
     curtain = b.mul(b.mul(b.mul(b.lt(r2, 0.22), b.sub(1.0, office)), b.sub(1.0, shop)), b.gt(fvm, b.mul(Hf, b.m("MULTIPLY_ADD", r3, 0.5, 0.25))))
     cval = b.mul(b.m("MULTIPLY_ADD", b.m("SINE", b.mul(u, 18.0)), 0.08, 0.42), 1.0)
     ival = b.mixf(curtain, ival, cval)
@@ -260,7 +284,7 @@ def mat_ground():
     wv, _ = b.wnoise(b.comb(b.m("FLOOR", cx_), b.m("FLOOR", cy2), 3.0))
     ddx = b.sub(b.m("FRACT", cx_), 0.5); ddy = b.sub(b.m("FRACT", cy2), 0.5)
     spot = b.mul(b.lt(b.add(b.mul(ddx, ddx), b.mul(ddy, ddy)), 0.02), b.gt(wv, 0.8))
-    b.link(b.add(b.mul(pl, 0.3), b.mul(b.mul(spot, far), 25.0)), p.inputs["Emission Strength"])
+    b.link(b.add(b.mul(pl, 0.55), b.mul(b.mul(spot, far), 25.0)), p.inputs["Emission Strength"])
     b.link(p.outputs[0], out.inputs["Surface"])
     return m
 
@@ -268,13 +292,13 @@ def mat_ground():
 def mat_water():
     m, nt, out, b = new_mat("water")
     geo = b.node("ShaderNodeNewGeometry")
-    mp = b.node("ShaderNodeMapping"); b.link(geo.outputs["Position"], mp.inputs["Vector"]); mp.inputs["Scale"].default_value = (0.035, 0.12, 1.0)
+    mp = b.node("ShaderNodeMapping"); b.link(geo.outputs["Position"], mp.inputs["Vector"]); mp.inputs["Scale"].default_value = (0.06, 0.22, 1.0)
     n1 = b.node("ShaderNodeTexNoise", noise_dimensions="4D"); b.link(mp.outputs[0], n1.inputs["Vector"])
     n1.inputs["Scale"].default_value = 1.0; n1.inputs["Detail"].default_value = 6.0; n1.inputs["Roughness"].default_value = 0.55
     w = n1.inputs["W"]
     for f, val in ((0, 0.0), (NF, TOTAL_S * 0.12)):
         w.default_value = val; w.keyframe_insert("default_value", frame=f)
-    bump = b.node("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.35; bump.inputs["Distance"].default_value = 0.4
+    bump = b.node("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.14; bump.inputs["Distance"].default_value = 0.3
     b.link(n1.outputs["Fac"], bump.inputs["Height"])
     p = principled(b, (0.003, 0.006, 0.01, 1), 0.025, 0.0, IOR=1.33)
     b.link(bump.outputs[0], p.inputs["Normal"])
@@ -334,6 +358,18 @@ CARP = mat_car()
 HEAD = mat_emit("headlight", (1.0, 0.93, 0.82), 80.0)
 TAIL = mat_emit("taillight", (1.0, 0.04, 0.02), 40.0)
 LAMPH = mat_emit("lamphead", (1.0, 0.72, 0.42), 60.0)
+def mat_spire():
+    m, nt, out, b = new_mat("spire")
+    geo = b.node("ShaderNodeNewGeometry"); _, _, z_ = b.sep(geo.outputs["Position"])
+    p = principled(b, (0.7, 0.72, 0.75, 1), 0.2, 1.0)
+    p.inputs["Emission Color"].default_value = (1.0, 0.93, 0.82, 1)
+    g = b.m("MINIMUM", b.m("MAXIMUM", b.div(b.sub(z_, 640.0), 190.0), 0.0), 1.0)
+    b.link(b.add(b.mul(b.mul(g, g), 6.0), 0.4), p.inputs["Emission Strength"])
+    b.link(p.outputs[0], out.inputs["Surface"])
+    return m
+
+
+SPIRE = mat_spire()
 AVI = mat_emit("aviation", (1.0, 0.02, 0.01), 160.0, blink=True)
 
 
@@ -446,9 +482,9 @@ def hero_tower(cx, cy):
     obj("hero", mesh_from_bm("hero", bm), FACADE, P_TOWER)
     obj("hero_fins", mesh_from_bm("hero_fins", bmf), FIN)
     bm = bmesh.new()
-    bmesh.ops.create_cone(bm, segments=16, radius1=8.0, radius2=0.5, depth=828.0 - z, cap_ends=True,
+    bmesh.ops.create_cone(bm, segments=16, radius1=3.6, radius2=0.25, depth=828.0 - z, cap_ends=True,
                           matrix=__import__("mathutils").Matrix.Translation((cx, cy, z + (828.0 - z) / 2)))
-    obj("hero_spire", mesh_from_bm("hero_spire", bm), FIN)
+    obj("hero_spire", mesh_from_bm("hero_spire", bm), SPIRE)
     aviation([(cx, cy, 829.5), (cx, cy, z + 40), (cx, cy, z + 100)])
 
 
@@ -566,8 +602,8 @@ for j in range(0, 52):
 print("buildings", nb)
 
 # ---- ground, water, quay
-bm = bmesh.new(); bm_box(bm, -60000, -150, -0.2, 60000, 60000, 0); obj("ground", mesh_from_bm("ground", bm), GROUND)
-bm = bmesh.new(); bm_box(bm, -60000, -60000, -2.2, 60000, -150.5, -1.6); obj("water", mesh_from_bm("water", bm), WATER)
+bm = bmesh.new(); bm_box(bm, -800000, -150, -0.2, 800000, 800000, 0); obj("ground", mesh_from_bm("ground", bm), GROUND)
+bm = bmesh.new(); bm_box(bm, -800000, -800000, -2.2, 800000, -150.5, -1.6); obj("water", mesh_from_bm("water", bm), WATER)
 bm = bmesh.new(); bm_box(bm, -6500, -151, -2.4, 6500, -150, 0.6); obj("quay", mesh_from_bm("quay", bm), CONC)
 
 # ---- prototypes: lamp, tree, car
@@ -642,24 +678,34 @@ wnt = world.node_tree; wb = NB(wnt)
 bg = wnt.nodes["Background"]
 tc = wb.node("ShaderNodeTexCoord"); _, _, dz = wb.sep(tc.outputs["Generated"])
 dx, dy, _ = wb.sep(tc.outputs["Generated"])
-ramp = wb.node("ShaderNodeValToRGB"); cr = ramp.color_ramp; cr.interpolation = "B_SPLINE"
-els = [(0.0, (0.30, 0.13, 0.06)), (0.012, (0.14, 0.08, 0.10)), (0.04, (0.05, 0.05, 0.12)), (0.16, (0.02, 0.035, 0.10)), (0.55, (0.007, 0.014, 0.05))]
+ramp = wb.node("ShaderNodeValToRGB"); cr = ramp.color_ramp; cr.interpolation = "EASE"
+els = [(0.0, (0.030, 0.034, 0.048)), (0.007, (0.20, 0.10, 0.065)), (0.03, (0.10, 0.075, 0.11)), (0.08, (0.045, 0.05, 0.12)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
 cr.elements[0].position, cr.elements[0].color = els[0][0], (*els[0][1], 1)
 cr.elements[1].position, cr.elements[1].color = els[-1][0], (*els[-1][1], 1)
 for p_, c_ in els[1:-1]:
     e_ = cr.elements.new(p_); e_.color = (*c_, 1)
 wb.link(wb.m("MAXIMUM", dz, 0.0), ramp.inputs["Fac"])
 # warm band stronger toward the west (sunset side)
-west = wb.m("MULTIPLY_ADD", wb.mul(dx, -1.0), 0.35, 0.75)
+west = 1.0   # uniform horizon so the sky matches the haze everywhere
 cm = wb.node("ShaderNodeMix", data_type="RGBA"); cm.blend_type = "MULTIPLY"
 wb.link(1.0, [x for x in cm.inputs if x.name == "Factor" and x.type == "VALUE"][0])
 rgb_in = [x for x in cm.inputs if x.type == "RGBA"]
-wb.link(ramp.outputs["Color"], rgb_in[0]); wb.link(wb.comb(west, west, west), rgb_in[1])
+wb.link(ramp.outputs["Color"], rgb_in[0]); rgb_in[1].default_value = (1, 1, 1, 1)
 below = 1.0   # below the horizon = far hazy ground: keep the horizon glow
 cm2 = wb.node("ShaderNodeVectorMath", operation="SCALE"); wnt.links.new([x for x in cm.outputs if x.type == "RGBA"][0], cm2.inputs[0]); cm2.inputs[3].default_value = below
-wnt.links.new(cm2.outputs[0], bg.inputs["Color"])
+cmap = wb.node("ShaderNodeMapping"); wb.link(tc.outputs["Generated"], cmap.inputs["Vector"]); cmap.inputs["Scale"].default_value = (2.2, 2.2, 16.0)
+cn = wb.node("ShaderNodeTexNoise"); wb.link(cmap.outputs[0], cn.inputs["Vector"]); cn.inputs["Scale"].default_value = 1.6
+cn.inputs["Detail"].default_value = 6.0; cn.inputs["Roughness"].default_value = 0.6
+cr2 = wb.node("ShaderNodeMapRange"); wb.link(cn.outputs["Fac"], cr2.inputs["Value"]); cr2.inputs["From Min"].default_value = 0.52; cr2.inputs["From Max"].default_value = 0.72
+band = wb.mul(wb.m("MINIMUM", wb.m("MAXIMUM", wb.div(wb.sub(dz, 0.015), 0.06), 0.0), 1.0), wb.m("MAXIMUM", wb.sub(1.0, wb.div(dz, 0.45)), 0.0))
+cloud = wb.mul(wb.mul(cr2.outputs["Result"], band), 0.35)
+csky = wb.node("ShaderNodeMix", data_type="RGBA")
+wb.link(cloud, [x for x in csky.inputs if x.name == "Factor" and x.type == "VALUE"][0])
+cin = [x for x in csky.inputs if x.type == "RGBA"]
+wnt.links.new(cm2.outputs[0], cin[0]); cin[1].default_value = (0.11, 0.09, 0.12, 1)
+wnt.links.new([x for x in csky.outputs if x.type == "RGBA"][0], bg.inputs["Color"])
 bg.inputs["Strength"].default_value = 2.4
-world.mist_settings.start = 0.0; world.mist_settings.depth = 60000.0; world.mist_settings.falloff = "LINEAR"
+world.mist_settings.start = 0.0; world.mist_settings.depth = 1000000.0; world.mist_settings.falloff = "LINEAR"
 
 
 # ============================================================================ cameras: 3 shots x 4 s, level verticals (no pitch, lens shift)
@@ -669,7 +715,7 @@ def ease(s):
 
 def make_shot(name, k, lens, fn):
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0 * 1.5
-    cd.clip_start = 1.0; cd.clip_end = 20000.0
+    cd.clip_start = 1.0; cd.clip_end = 2000000.0
     cam = bpy.data.objects.new(name, cd); col.objects.link(cam)
     f0, f1 = int(k * 4 * FPS), int((k + 1) * 4 * FPS)
     for f in range(f0 - 1, f1 + 1):
@@ -685,8 +731,8 @@ def lerp(a, b, e): return tuple(x + (y - x) * e for x, y in zip(a, b))
 
 
 hx_, hy_ = HERO
-make_shot("shot1_water", 0, 35, lambda e: (lerp((-30, -1380, 5), (-5, -1200, 60), e), -1.0 * e, 0.24 - 0.05 * e))
-make_shot("shot2_facade", 1, 35, lambda e: (lerp((121, -2, 98), (125, 28, 108), e), -30 - 4 * e, 0.06))
+make_shot("shot1_water", 0, 35, lambda e: (lerp((-30, -800, 5), (-8, -680, 48), e), -1.0 * e, 0.24 - 0.04 * e))
+make_shot("shot2_facade", 1, 35, lambda e: (lerp((121, -2, 66), (125, 28, 74), e), -30 - 4 * e, -0.1))
 def orbit(e):
     a = radians(-112 + 30 * e); R = 800.0
     x, y = hx_ + R * cos(a), hy_ + R * sin(a)
@@ -729,6 +775,7 @@ else:
     cy_.use_distance_cull = True; cy_.distance_cull_margin = 80.0
     for o in small_objs + cars:
         o.cycles.use_camera_cull = True; o.cycles.use_distance_cull = True
+if "--samples" in A: cy_.samples = int(arg("--samples", "32"))
 sc.render.resolution_x = resx; sc.render.resolution_y = int(round(resx * 16 / 9 / 2) * 2)
 sc.render.resolution_percentage = 100
 sc.view_layers[0].use_pass_mist = True

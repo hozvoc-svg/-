@@ -16,8 +16,9 @@ _lk = OCIO.LookTransform(src="Linear Rec.709", dst="Linear Rec.709", looks="AgX 
 _proc_look = _cfg.getProcessor(_lk).getDefaultCPUProcessor()
 _proc = _cfg.getProcessor(_t).getDefaultCPUProcessor()
 
-FOG_COL = np.array([0.07, 0.065, 0.10], np.float32)
-FOG_FAR = np.array([0.42, 0.2, 0.12], np.float32)
+FOG_COL = np.array([0.072, 0.082, 0.115], np.float32)   # blue-grey haze == sky colour at the horizon (0.03,0.034,0.048) x 2.4
+FOG_FAR = FOG_COL
+MIST_DEPTH = float(os.environ.get("MIST_DEPTH", "1000000"))
 
 
 def read(path):
@@ -41,13 +42,13 @@ def blur(a, r):
     return out
 
 
-def process(rgb, mist, exp=0.0, fog=0.95, size=(1080, 1920)):
+def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920)):
     h, w, _ = rgb.shape
     # aerial perspective: blend distant geometry towards the horizon haze (sky itself has mist == 1 and is left as is)
     m = np.clip(mist, 0, 1)
     geo = (m < 0.9995).astype(np.float32)
-    dist = m * 60000.0                                   # mist pass: linear 0..60 km
-    k = (fog * (1.0 - np.exp(-dist / 3200.0)) * geo)[..., None]
+    dist = m * MIST_DEPTH                                # mist pass: linear 0..MIST_DEPTH
+    k = (fog * (1.0 - np.exp(-dist / 2600.0)) * geo)[..., None]
     kf = (1.0 - np.exp(-dist / 18000.0))[..., None]         # far haze picks up the warm horizon glow
     fogc = FOG_COL * (1 - kf) + FOG_FAR * kf
     rgb = rgb * (1 - k) + fogc * k
@@ -70,7 +71,7 @@ def process(rgb, mist, exp=0.0, fog=0.95, size=(1080, 1920)):
 if __name__ == "__main__":
     a = sys.argv[1:]
     exp = float(a[a.index("--exp") + 1]) if "--exp" in a else 0.0
-    fog = float(a[a.index("--fog") + 1]) if "--fog" in a else 0.95
+    fog = float(a[a.index("--fog") + 1]) if "--fog" in a else 1.0
     size = None if "--small" in a else (1080, 1920)
     src, dst = a[0], a[1]
     if os.path.isdir(src):
