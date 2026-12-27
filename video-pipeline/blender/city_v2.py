@@ -267,7 +267,7 @@ def mat_ground():
     mr = b.node("ShaderNodeMapRange"); b.link(pn.outputs["Fac"], mr.inputs["Value"])
     mr.inputs["From Min"].default_value = 0.45; mr.inputs["From Max"].default_value = 0.56
     wet_r = b.m("MULTIPLY_ADD", mr.outputs["Result"], 0.33, 0.03)
-    basev = b.add(b.add(b.mul(asph, 0.022), b.mul(side, 0.11)), b.mul(b.sub(1.0, road), 0.065))
+    basev = b.add(b.add(b.mul(asph, 0.011), b.mul(side, 0.10)), b.mul(b.sub(1.0, road), 0.065))
     basev = b.mixf(mk, basev, 0.55)
     basec = b.mixc(b.mul(yel, mk), b.comb(basev, basev, basev), (0.55, 0.38, 0.06, 1))
     rough = b.add(b.add(b.mul(asph, wet_r), b.mul(side, 0.3)), b.mul(b.sub(1.0, road), 0.6))
@@ -284,7 +284,7 @@ def mat_ground():
     wv, _ = b.wnoise(b.comb(b.m("FLOOR", cx_), b.m("FLOOR", cy2), 3.0))
     ddx = b.sub(b.m("FRACT", cx_), 0.5); ddy = b.sub(b.m("FRACT", cy2), 0.5)
     spot = b.mul(b.lt(b.add(b.mul(ddx, ddx), b.mul(ddy, ddy)), 0.02), b.gt(wv, 0.8))
-    b.link(b.add(b.mul(pl, 0.55), b.mul(b.mul(spot, far), 25.0)), p.inputs["Emission Strength"])
+    b.link(b.add(b.mul(pl, b.m("MULTIPLY_ADD", side, 0.45, 0.28)), b.mul(b.mul(spot, far), 25.0)), p.inputs["Emission Strength"])
     b.link(p.outputs[0], out.inputs["Surface"])
     return m
 
@@ -482,7 +482,7 @@ def hero_tower(cx, cy):
     obj("hero", mesh_from_bm("hero", bm), FACADE, P_TOWER)
     obj("hero_fins", mesh_from_bm("hero_fins", bmf), FIN)
     bm = bmesh.new()
-    bmesh.ops.create_cone(bm, segments=16, radius1=3.6, radius2=0.25, depth=828.0 - z, cap_ends=True,
+    bmesh.ops.create_cone(bm, segments=16, radius1=5.0, radius2=1.25, depth=828.0 - z, cap_ends=True,
                           matrix=__import__("mathutils").Matrix.Translation((cx, cy, z + (828.0 - z) / 2)))
     obj("hero_spire", mesh_from_bm("hero_spire", bm), SPIRE)
     aviation([(cx, cy, 829.5), (cx, cy, z + 40), (cx, cy, z + 100)])
@@ -635,6 +635,22 @@ for j in range(0, 14):
     for k in range(-43, 44):
         for sy, rot in ((-148.5, pi / 2), (-131.5, -pi / 2)):
             ob = obj("lamp", LAMP, loc=(30 * k, 130 * j + sy, 0)); ob.rotation_euler.z = rot; small_objs.append(ob)
+# raised sidewalks with curbs around the shot-2 tower (top uses the street shader: pavers + lamp pools)
+bm = bmesh.new()
+for i in range(-2, 5):
+    for j in range(0, 6):
+        y0, y1 = -130 + 130 * j, -20 + 130 * j
+        for x0 in (130 * i - 10, 130 * i + 7):
+            bm_box(bm, x0, y0, 0, x0 + 3, y1, 0.16)
+        x0, x1 = 130 * i + 10, 130 * (i + 1) - 10
+        for y_ in (-150 + 130 * j, -133 + 130 * j):
+            bm_box(bm, x0, y_, 0, x1, y_ + 3, 0.16)
+obj("sidewalks", mesh_from_bm("sidewalks", bm), GROUND)
+# plaza trees in front of the shot-2 tower and along the cross street
+for k in range(12):
+    small_objs.append(("tree", 150.0 + rng.uniform(-1, 1), 4.0 + 9.0 * k))
+for k in range(14):
+    small_objs.append(("tree", 145.0 + 9.0 * k, 106.5))
 # street trees
 for i in range(-7, 8):
     for k in range(-4, 50):
@@ -679,7 +695,7 @@ bg = wnt.nodes["Background"]
 tc = wb.node("ShaderNodeTexCoord"); _, _, dz = wb.sep(tc.outputs["Generated"])
 dx, dy, _ = wb.sep(tc.outputs["Generated"])
 ramp = wb.node("ShaderNodeValToRGB"); cr = ramp.color_ramp; cr.interpolation = "EASE"
-els = [(0.0, (0.030, 0.034, 0.048)), (0.007, (0.20, 0.10, 0.065)), (0.03, (0.10, 0.075, 0.11)), (0.08, (0.045, 0.05, 0.12)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
+els = [(0.0, (0.21, 0.105, 0.068)), (0.007, (0.20, 0.10, 0.065)), (0.03, (0.10, 0.075, 0.11)), (0.08, (0.045, 0.05, 0.12)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
 cr.elements[0].position, cr.elements[0].color = els[0][0], (*els[0][1], 1)
 cr.elements[1].position, cr.elements[1].color = els[-1][0], (*els[-1][1], 1)
 for p_, c_ in els[1:-1]:
@@ -713,14 +729,14 @@ def ease(s):
     s = min(max(s, 0.0), 1.0); return s * s * (3 - 2 * s)
 
 
-def make_shot(name, k, lens, fn):
+def make_shot(name, k, lens, fn, easef=lambda s: s):
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0 * 1.5
     cd.clip_start = 1.0; cd.clip_end = 2000000.0
     cam = bpy.data.objects.new(name, cd); col.objects.link(cam)
     f0, f1 = int(k * 4 * FPS), int((k + 1) * 4 * FPS)
     for f in range(f0 - 1, f1 + 1):
         s = (f - f0) / (f1 - f0)
-        loc, yaw, shift = fn(ease(s))
+        loc, yaw, shift = fn(easef(min(max(s, 0.0), 1.0)))
         cam.location = loc; cam.rotation_euler = (radians(90), 0, radians(yaw)); cd.shift_y = shift
         cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cd.keyframe_insert("shift_y", frame=f)
     mk = sc.timeline_markers.new(name, frame=f0); mk.camera = cam
@@ -731,14 +747,17 @@ def lerp(a, b, e): return tuple(x + (y - x) * e for x, y in zip(a, b))
 
 
 hx_, hy_ = HERO
-make_shot("shot1_water", 0, 35, lambda e: (lerp((-30, -800, 5), (-8, -680, 48), e), -1.0 * e, 0.24 - 0.04 * e))
+# smooth start only at the head of shot 1, smooth stop only at the tail of shot 3, constant motion through the cuts
+EASE_IN = lambda s: 2 * s * s - s ** 3          # v(0)=0, v(1)=1
+EASE_OUT = lambda s: 1 - EASE_IN(1 - s)          # v(0)=1, v(1)=0
+make_shot("shot1_water", 0, 35, lambda e: (lerp((-30, -800, 5), (-8, -680, 48), e), -1.0 * e, 0.24 - 0.04 * e), EASE_IN)
 make_shot("shot2_facade", 1, 35, lambda e: (lerp((121, -2, 66), (125, 28, 74), e), -30 - 4 * e, -0.1))
 def orbit(e):
     a = radians(-112 + 30 * e); R = 800.0
     x, y = hx_ + R * cos(a), hy_ + R * sin(a)
     yaw = math.degrees(math.atan2(-(hx_ - x), (hy_ - y)))
     return (x, y, 430.0), yaw, 0.12
-make_shot("shot3_orbit", 2, 42, orbit)
+make_shot("shot3_orbit", 2, 42, orbit, EASE_OUT)
 sc.camera = bpy.data.objects["shot1_water"]
 
 # ============================================================================ render settings
@@ -788,6 +807,22 @@ ims.color_depth = "16"; ims.exr_codec = "DWAA"
 sc.render.use_overwrite = False
 
 os.makedirs(OUT, exist_ok=True)
+# per-frame camera data (post uses it to colour the haze like the sky in that exact direction)
+import json
+cams = {}
+for f in range(0, NF + 1):
+    sc.frame_set(f)
+    cam_ = sc.camera
+    for mk in sorted(sc.timeline_markers, key=lambda m: m.frame):
+        if mk.frame <= f: cam_ = mk.camera
+    cams[f] = dict(m=[list(r) for r in cam_.matrix_world], lens=cam_.data.lens, sh=cam_.data.sensor_height,
+                   sx=cam_.data.shift_x, sy=cam_.data.shift_y)
+json.dump(dict(fps=FPS, cams=cams), open(os.path.join(OUT, "cams.json"), "w"))
+if "--border" in A:
+    bx0, bx1, by0, by1 = (float(x) for x in arg("--border", "0,1,0,1").split(","))
+    sc.render.use_border = True; sc.render.use_crop_to_border = False
+    sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = bx0, bx1, by0, by1
+sc.frame_step = int(arg("--step", "1"))
 t0 = time.time()
 if "--frame" in A:
     f = int(arg("--frame", "0")); sc.frame_set(f)

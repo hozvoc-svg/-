@@ -42,15 +42,58 @@ def blur(a, r):
     return out
 
 
-def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920)):
+# sky ramp of city_v2.py (EASE interpolation, world strength 2.4) - keep in sync
+SKY = [(0.0, (0.21, 0.105, 0.068)), (0.007, (0.20, 0.10, 0.065)), (0.03, (0.10, 0.075, 0.11)), (0.08, (0.045, 0.05, 0.12)),
+       (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
+SKY_STRENGTH = 2.4
+
+
+def sky_color(dz):
+    dz = np.clip(dz, 0, 1)
+    out = np.zeros(dz.shape + (3,), np.float32)
+    pos = [p for p, _ in SKY]; col = [np.array(c, np.float32) for _, c in SKY]
+    out[:] = col[-1]
+    out[dz <= pos[0]] = col[0]
+    for i in range(len(SKY) - 1):
+        m = (dz > pos[i]) & (dz <= pos[i + 1])
+        t = (dz[m] - pos[i]) / (pos[i + 1] - pos[i]); t = t * t * (3 - 2 * t)
+        out[m] = col[i] * (1 - t[:, None]) + col[i + 1] * t[:, None]
+    return out * SKY_STRENGTH
+
+
+def view_dz(cam, w, h):
+    """z component of the normalized view direction for every pixel (Blender camera, vertical sensor fit)."""
+    M = np.array(cam["m"], np.float64)[:3, :3]
+    sh, f = cam["sh"], cam["lens"]
+    xs = ((np.arange(w) + 0.5) / w - 0.5) * (w / h) + cam["sx"]
+    ys = (0.5 - (np.arange(h) + 0.5) / h) + cam["sy"]
+    X, Y = np.meshgrid(xs * sh, ys * sh)
+    d = np.stack([X, Y, -np.full_like(X, f)], -1) @ M.T
+    return (d[..., 2] / np.linalg.norm(d, axis=-1)).astype(np.float32)
+
+
+def cam_for(path):
+    import json, re
+    cj = os.path.join(os.path.dirname(path), "cams.json")
+    if not os.path.exists(cj):
+        cj = os.path.join(os.path.dirname(os.path.dirname(path)), "cams.json")
+    if not os.path.exists(cj):
+        return None
+    n = int(re.findall(r"(\d+)\.exr$", path)[0])
+    return json.load(open(cj))["cams"].get(str(n))
+
+
+def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None):
     h, w, _ = rgb.shape
     # aerial perspective: blend distant geometry towards the horizon haze (sky itself has mist == 1 and is left as is)
     m = np.clip(mist, 0, 1)
     geo = (m < 0.9995).astype(np.float32)
     dist = m * MIST_DEPTH                                # mist pass: linear 0..MIST_DEPTH
-    k = (fog * (1.0 - np.exp(-dist / 2600.0)) * geo)[..., None]
-    kf = (1.0 - np.exp(-dist / 18000.0))[..., None]         # far haze picks up the warm horizon glow
-    fogc = FOG_COL * (1 - kf) + FOG_FAR * kf
+    k = (fog * (1.0 - np.exp(-dist / 4200.0)) * geo)[..., None]
+    if cam is not None:      # haze takes the sky colour of that very direction (mirrored below the horizon)
+        fogc = sky_color(np.abs(view_dz(cam, w, h)))
+    else:
+        fogc = FOG_COL
     rgb = rgb * (1 - k) + fogc * k
     # soft glare from highlights (linear light)
     hi = np.maximum(rgb - 0.9, 0)
@@ -79,6 +122,6 @@ if __name__ == "__main__":
         for p in sorted(glob.glob(os.path.join(src, "*.exr"))):
             o = os.path.join(dst, os.path.basename(p)[:-4] + ".png")
             if not os.path.exists(o):
-                process(*read(p), exp, fog, size).save(o)
+                process(*read(p), exp, fog, size, cam_for(p)).save(o)
     else:
-        process(*read(src), exp, fog, size).save(dst)
+        process(*read(src), exp, fog, size, cam_for(src)).save(dst)
