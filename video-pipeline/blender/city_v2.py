@@ -796,6 +796,8 @@ else:
         o.cycles.use_camera_cull = True; o.cycles.use_distance_cull = True
 if "--samples" in A: cy_.samples = int(arg("--samples", "32"))
 sc.render.resolution_x = resx; sc.render.resolution_y = int(round(resx * 16 / 9 / 2) * 2)
+if "--wide" in A:     # landscape still (channel banner)
+    sc.render.resolution_x = int(arg("--wide", "1600")); sc.render.resolution_y = sc.render.resolution_x * 9 // 16
 sc.render.resolution_percentage = 100
 sc.view_layers[0].use_pass_mist = True
 ims = sc.render.image_settings
@@ -828,6 +830,8 @@ if "--frame" in A:
     f = int(arg("--frame", "0")); sc.frame_set(f)
     for mk in sorted(sc.timeline_markers, key=lambda m: m.frame):
         if mk.frame <= f: sc.camera = mk.camera
+    if "--wide" in A:
+        sc.camera.data.lens = float(arg("--lens", "50"))
     sc.render.filepath = os.path.join(OUT, f"test_{PRESET}_{f:04d}.exr"); sc.render.use_overwrite = True
     bpy.ops.render.render(write_still=True)
     print(f"RENDER_TIME {time.time() - t0:.1f}")
