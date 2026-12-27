@@ -4256,5 +4256,16 @@
   "instagram": "https://www.instagram.com/reel/Dhchv0dP_Sp/",
   "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7723901665610419486",
   "note": "publish stuck ~3h after worker restart; completed after re-call"
+ },
+ {
+  "id": "ua/064",
+  "date": "2026-12-27",
+  "run": "midday",
+  "topic": "Голод 1921–23 на півдні України — газети писали лише про Поволжя",
+  "hook_type": "приховане число",
+  "title_type": "question",
+  "instagram": "https://www.instagram.com/reel/Dhc1LDhTweb/",
+  "tiktok": "https://www.tiktok.com/@zasekrecheno.ua/video/7723945235910298894",
+  "note": "approval closed after restart; re-issued publish"
  }
 ]
