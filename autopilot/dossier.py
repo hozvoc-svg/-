@@ -116,7 +116,7 @@ def stamp(c, x, y, txt, t, t0, size=88, col=RED, rot=-0.12, d=0.28):
         c.arc(rnd.uniform(-w / 2, w / 2), rnd.uniform(-h / 2, h / 2), rnd.uniform(2, 9), 0, 6.283); fill(c, PAPER, 0.5 * p)
     c.restore()
 
-def folder(c, x, y, w, h, t, title='СПРАВА №', num='0001', rot=0.0, open_p=0.0, mark='ЦІЛКОМ ТАЄМНО'):
+def folder(c, x, y, w, h, t, title='СПРАВА №', num='0001', rot=0.0, open_p=0.0, mark='ЦІЛКОМ ТАЄМНО', org='СРСР · КДБ'):
     """папка-справа; open_p 0..1 відкриває обкладинку (вона «їде» вгору)"""
     c.save(); c.translate(x + w / 2, y + h / 2); c.rotate(rot); c.translate(-w / 2, -h / 2)
     shadow(c, 0, 0, w, h, 50)
@@ -128,7 +128,7 @@ def folder(c, x, y, w, h, t, title='СПРАВА №', num='0001', rot=0.0, open
         c.save(); c.translate(off, off * 0.15); c.rotate(0.25 * eio(open_p))
         c.rectangle(0, 0, w, h); fill(c, MANILA)
         c.set_line_width(3); c.set_source_rgba(*INK, 0.6); c.rectangle(40, 40, w - 80, h - 80); c.stroke()
-        text(c, 'СРСР · КДБ', w / 2, 150, 46, INK, 0.75, mono=True)
+        text(c, org, w / 2, 150, 46, INK, 0.75, mono=True)
         text(c, title + ' ' + num, w / 2, 290, 64, INK, 0.9, mono=True)
         c.set_line_width(3)
         for k in range(4):
