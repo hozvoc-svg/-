@@ -19,6 +19,8 @@ _proc = _cfg.getProcessor(_t).getDefaultCPUProcessor()
 FOG_COL = np.array([0.072, 0.082, 0.115], np.float32)   # blue-grey haze == sky colour at the horizon (0.03,0.034,0.048) x 2.4
 FOG_FAR = FOG_COL
 MIST_DEPTH = float(os.environ.get("MIST_DEPTH", "1000000"))
+FOG_START = float(os.environ.get("FOG_START", "0"))     # metres with no haze at all
+FOG_SCALE = float(os.environ.get("FOG_SCALE", "4200"))
 
 
 def read(path):
@@ -89,7 +91,7 @@ def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None):
     m = np.clip(mist, 0, 1)
     geo = (m < 0.9995).astype(np.float32)
     dist = m * MIST_DEPTH                                # mist pass: linear 0..MIST_DEPTH
-    k = (fog * (1.0 - np.exp(-dist / 4200.0)) * geo)[..., None]
+    k = (fog * (1.0 - np.exp(-np.maximum(dist - FOG_START, 0.0) / FOG_SCALE)) * geo)[..., None]
     if cam is not None:      # haze takes the sky colour of that very direction (mirrored below the horizon)
         fogc = sky_color(np.abs(view_dz(cam, w, h)))
     else:

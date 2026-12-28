@@ -27,7 +27,7 @@ def L(txt, size, color, path=F900):
 
 
 def badge(n, size=150):
-    k = ("badge", n)
+    k = ("badge", n, size)
     if k not in CACHE:
         im = Image.new("RGBA", (size + 40, size + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.ellipse((20, 20, 20 + size, 20 + size), fill=(10, 14, 30, 215), outline=GOLD + (255,), width=7)
@@ -47,35 +47,52 @@ def project(t, P):
     return u, v
 
 
+def bottom_shade(fr, strength, y0=0.52, y1=0.84):
+    """soft dark gradient behind the lower text block (60-76 % of the height)."""
+    if strength <= 0: return
+    y = np.arange(H) / H
+    up = np.clip((y - y0) / 0.1, 0, 1); dn = np.clip((y1 - y) / 0.08, 0, 1)
+    al = (np.minimum(up, dn) ** 1.5 * 150 * strength).astype(np.uint8)
+    g = np.zeros((H, W, 4), np.uint8); g[..., 3] = al[:, None]
+    fr.alpha_composite(Image.fromarray(g, "RGBA"))
+
+
 def overlay(fr, t):
-    top_shade(fr, 1.1)
-    a, dy = window(t, 0.2, 1.75, fout=0.25)
-    put(fr, L("أطول 5 أبراج في العالم", 90, WHITE), W / 2, 250, a, dy)
-    put(fr, L("2026", 62, GOLD, F800), W / 2, 365, a, dy)
+    # hook (top, over open sky) - fully gone before the first rank appears at 1.35 s
+    a, dy = window(t, 0.1, 1.25, fin=0.3, fout=0.3)
+    if a > 0:
+        top_shade(fr, a)
+        put(fr, L("أطول 5 أبراج مكتملة", 88, WHITE), W / 2, 215, a, dy)
+        put(fr, L("في العالم", 88, WHITE), W / 2, 320, a, dy)
     if t < T_SPLIT:
         for k, (rank, name, place, h) in enumerate(TOWERS):
             tk = 2.0 + 2.0 * k
-            t0, t1 = tk - 0.75, (tk + 1.15 if rank != 1 else T_SPLIT)
+            t0, t1 = tk - 0.65, (tk + 1.15 if rank != 1 else T_SPLIT)
             a, dy = window(t, t0, t1, fin=0.35, fout=0.25 if rank != 1 else 0.01)
             if a <= 0: continue
-            put(fr, badge(rank), W / 2, 225, a, dy)
-            put(fr, L(name, 96, WHITE), W / 2, 385, a, dy)
-            put(fr, L(place, 50, WHITE, F800), W / 2, 478, a * 0.9, dy)
-            n = int(round(h * ease((t - t0 - 0.1) / 0.9)))
-            put(fr, L(f"{n} م", 120, GOLD), W / 2, 600, a, dy)
+            bottom_shade(fr, a)
+            put(fr, badge(rank, 120), W / 2, 1170, a, dy)                    # 61 %
+            put(fr, L(name, 86, WHITE), W / 2, 1268, a, dy)
+            put(fr, L(place, 44, WHITE, F800), W / 2, 1340, a * 0.9, dy)
+            n = int(round(h * ease((t - t0 - 0.05) / 0.6)))
+            put(fr, L(f"{n} م", 96, GOLD), W / 2, 1420, a, dy)                # ends ~76 %
     else:
         u_ = (t - T_SPLIT)
         for k, (rank, name, place, h) in enumerate(TOWERS):
             u, v = project(t, (XS[k], ROW_Y, h + 30))
             a = ease((u_ - 0.15 * k) / 0.4)
-            put(fr, L(f"{h} م", 44, GOLD), u, v - 25, a)
-            put(fr, badge(rank, 64), u, v - 118, a)
+            put(fr, L(f"{h} م", 44, GOLD), u, v - 22, a)
+            put(fr, badge(rank, 60), u, v - 150, a)
         a, dy = window(t, T_SPLIT + 1.0, SECS + 1, fout=0.01)
-        put(fr, L("برج خليفة أطول بـ149 م", 74, WHITE), W / 2, 215, a, dy)
-        put(fr, L("من المركز الثاني!", 74, WHITE), W / 2, 305, a, dy)
+        if a > 0:
+            top_shade(fr, a * 0.8)
+            put(fr, L("برج خليفة أطول بـ149 م", 74, WHITE), W / 2, 200, a, dy)
+            put(fr, L("من المركز الثاني!", 74, WHITE), W / 2, 290, a, dy)
         a2, _ = window(t, T_SPLIT + 2.1, SECS + 1, fout=0.01)
-        put(fr, L("أيّها تريد أن تزوره؟ اكتب في التعليقات", 46, GOLD, F800), W / 2, H - 300, a2)
-        put(fr, L("تابعنا لمقارنات أكثر", 44, WHITE, F800), W / 2, H - 225, a2 * 0.9)
+        if a2 > 0:
+            bottom_shade(fr, a2 * 0.8, 0.62, 0.8)
+            put(fr, L("أيّها تريد أن تزوره؟ اكتب في التعليقات", 46, GOLD, F800), W / 2, 1335, a2)   # < 78 %
+            put(fr, L("تابعنا لمقارنات أكثر", 44, WHITE, F800), W / 2, 1410, a2 * 0.9)
     return fr
 
 
@@ -119,6 +136,7 @@ def score(path):
 def main():
     global CAMS
     a = sys.argv[1:]; src, cams, dst = a[0], a[1], a[2]
+    T0 = float(a[a.index("--t0") + 1]) if "--t0" in a else 0.0
     CAMS = json.load(open(cams))
     sw, sh = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                                       "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(","))
@@ -133,6 +151,7 @@ def main():
         for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
         sheet.save(dst); print(dst); return
     wav = dst[:-4] + ".wav"; score(wav)
+    if T0: subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(T0), "-i", wav, wav[:-4] + "_t.wav"], check=True); wav = wav[:-4] + "_t.wav"
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, *scale, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS),
                             "-i", "-", "-i", wav, "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
@@ -141,7 +160,7 @@ def main():
     while True:
         raw = dec.stdout.read(W * H * 4)
         if len(raw) < W * H * 4: break
-        enc.stdin.write(overlay(Image.frombytes("RGBA", (W, H), raw), i / FPS).tobytes()); i += 1
+        enc.stdin.write(overlay(Image.frombytes("RGBA", (W, H), raw), T0 + i / FPS).tobytes()); i += 1
     enc.stdin.close(); enc.wait(); dec.wait(); print(dst, i, "frames")
 
 

@@ -22,7 +22,8 @@ GOLD = mat_emit("gold_glow", (1.0, 0.72, 0.32), 6.0)
 CLOCK = mat_emit("clockface", (0.92, 0.97, 1.0), 3.5)
 CLOCKG = mat_emit("clockgreen", (0.15, 1.0, 0.45), 5.0)
 HANDS = mat_simple("hands", (0.02, 0.02, 0.025), 0.6)
-TOPW = mat_emit("crown_white", (0.85, 0.92, 1.0), 1.6)
+TOPW = mat_emit("crown_warm", (1.0, 0.78, 0.5), 2.2)
+WARM = mat_emit("warm_band", (1.0, 0.7, 0.38), 7.0)
 
 ROW_Y = bc(0, 5)[1]
 XS = [bc(i, 5)[0] for i in (-2, -1, 0, 1, 2)]              # #5 .. #1, one block (130 m) apart
@@ -62,7 +63,7 @@ def ping_an(cx, cy):
     for k, s in enumerate((0.74, 0.62, 0.5, 0.38, 0.27)):
         bm_prism(bm, chamfer_rect(cx, cy, 62 * s, 62 * s, 10 * s), z, z + 7); z += 7
     obj("pingan_crown", mesh_from_bm("pingan_crown", bm), FIN)
-    spire("pingan_tip", cx, cy, z, 599.0, 6.0, 0.6, SPIRE)
+    spire("pingan_tip", cx, cy, z, 599.0, 6.0, 2.0, SPIRE)
     # 8 stainless corner piers running the full height
     bmf = bmesh.new()
     for k in range(40):
@@ -111,21 +112,31 @@ def abraj(cx, cy):
             vs = [bm.verts.new(p0 - perp), bm.verts.new(p0 + perp), bm.verts.new(p0 + perp + dirv), bm.verts.new(p0 - perp + dirv)]
             bm.faces.new(vs)
         obj("hands", mesh_from_bm("hands", bm), HANDS)
-    # crown tiers, lit
-    bm = bmesh.new(); z = 452.0
-    for s, h in ((34, 18), (29, 16), (24, 16), (18, 14), (12, 12)):
-        bm_prism(bm, ngon(cx, cy, s, 8, pi / 8), z, z + h); z += h
+    # crown: stepped octagonal tiers (stone) with ribs, warm-lit bands and a balcony ring under each step
+    bm = bmesh.new(); bmr = bmesh.new(); bml = bmesh.new(); z = 452.0
+    for s_, h_ in ((36, 16), (31, 15), (26, 15), (20, 14), (14, 12), (9, 10)):
+        bm_prism(bm, ngon(cx, cy, s_, 8, pi / 8), z, z + h_)
+        bm_prism(bml, ngon(cx, cy, s_ + 0.6, 8, pi / 8), z + h_ - 1.6, z + h_ - 0.4)          # lit band
+        bm_prism(bmr, ngon(cx, cy, s_ + 1.4, 8, pi / 8), z - 0.2, z + 0.9)                    # balcony slab
+        for x_, y_ in ngon(cx, cy, s_ + 0.5, 8, pi / 8):                                      # corner ribs
+            bm_box(bmr, x_ - 0.7, y_ - 0.7, z, x_ + 0.7, y_ + 0.7, z + h_ - 1.6)
+        z += h_
     obj("abraj_crown", mesh_from_bm("abraj_crown", bm), TOPW)
-    spire("abraj_spire", cx, cy, z, 589.0, 4.0, 1.0, GOLD)
-    # crescent (gold) on top
-    bm = bmesh.new()
-    for k in range(25):
-        a0 = radians(-110 + 220 * k / 25); a1 = radians(-110 + 220 * (k + 1) / 25)
-        r_o, r_i = 6.0, 4.6 + 1.2 * abs(k - 12) / 12
-        q = [(cx + r_o * sin(a0), cy, 595 + r_o * cos(a0)), (cx + r_o * sin(a1), cy, 595 + r_o * cos(a1)),
-             (cx + r_i * sin(a1) + 1.0, cy, 595 + r_i * cos(a1)), (cx + r_i * sin(a0) + 1.0, cy, 595 + r_i * cos(a0))]
-        f = [bm.verts.new(p) for p in q]; bm.faces.new(f)
+    obj("abraj_ribs", mesh_from_bm("abraj_ribs", bmr), FIN)
+    obj("abraj_bands", mesh_from_bm("abraj_bands", bml), WARM)
+    spire("abraj_spire", cx, cy, z, 588.0, 4.5, 2.2, GOLD)
+    # crescent (gold, thick), top at 601 m
+    bm = bmesh.new(); C = 593.5; RO = 7.5
+    for k in range(32):
+        a0 = radians(-120 + 240 * k / 32); a1 = radians(-120 + 240 * (k + 1) / 32)
+        w0 = 2.6 * cos(radians(-120 + 240 * k / 32) * 0.75); w1 = 2.6 * cos(radians(-120 + 240 * (k + 1) / 32) * 0.75)
+        q = [(cx + RO * sin(a0), cy, C + RO * cos(a0)), (cx + RO * sin(a1), cy, C + RO * cos(a1)),
+             (cx + (RO - w1) * sin(a1), cy, C + (RO - w1) * cos(a1)), (cx + (RO - w0) * sin(a0), cy, C + (RO - w0) * cos(a0))]
+        ring = [bm.verts.new((x, y - 0.8, z)) for x, y, z in q] + [bm.verts.new((x, y + 0.8, z)) for x, y, z in q]
+        for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+            bm.faces.new([ring[i] for i in f])
     obj("crescent", mesh_from_bm("crescent", bm), GOLD)
+    bm = bmesh.new(); bm_box(bm, cx - 0.9, cy - 0.9, 586, cx + 0.9, cy + 0.9, 593.5 - RO + 1.0); obj("crescent_post", mesh_from_bm("cpost", bm), GOLD)
     aviation([(cx - 34, cy - 34, 384), (cx + 34, cy + 34, 384)])
 
 
@@ -161,12 +172,15 @@ def merdeka(cx, cy):
         return pts
     lv = [(H * k / 50, k / 50) for k in range(51)]
     loft("merdeka", FACADE, (0.5, 0.3, 0.5, 0.0), plan, lv)
-    spire("merdeka_spire", cx, cy, H, 679.0, 6.5, 1.25, SPIRE)
+    spire("merdeka_spire", cx, cy, H, 679.0, 7.0, 2.2, SPIRE)
     aviation([(cx, cy, 680.0), (cx, cy, H + 60), (cx, cy, H + 1)])
 
 
 # ---------------------------------------------------------------- build row + low surrounding city
 ping_an(XS[0], ROW_Y); abraj(XS[1], ROW_Y); shanghai(XS[2], ROW_Y); merdeka(XS[3], ROW_Y); hero_tower(XS[4], ROW_Y)
+_hs = bpy.data.objects["hero_spire"]; _z0 = min((_hs.matrix_world @ v.co).z for v in _hs.data.vertices)
+bpy.data.objects.remove(_hs, do_unlink=True)
+spire("hero_spire", XS[4], ROW_Y, _z0, 828.0, 6.5, 2.2, SPIRE)
 
 bm = bmesh.new(); bm_box(bm, -0.5, -0.5, 0, 0.5, 0.5, 1); CUBE = mesh_from_bm("bld", bm); CUBE.materials.append(FACADE)
 nb = 0
@@ -189,6 +203,10 @@ bm = bmesh.new(); bm_box(bm, -800000, -800000, -0.2, 800000, 800000, 0); obj("gr
 
 exec(part("# ============================================================================ world: blue hour",
           "# ============================================================================ cameras"), globals())
+TOP5_SKY = [(0.0, (0.18, 0.098, 0.07)), (0.005, (0.17, 0.094, 0.071)), (0.018, (0.075, 0.064, 0.105)),
+            (0.06, (0.04, 0.048, 0.115)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
+for e_, (p_, c_) in zip(sorted(cr.elements, key=lambda e: e.position), TOP5_SKY):
+    e_.position = p_; e_.color = (*c_, 1)
 
 
 # ---------------------------------------------------------------- cameras

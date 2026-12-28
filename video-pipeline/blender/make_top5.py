@@ -5,6 +5,9 @@ usage: python3 make_top5.py <render_dir> <out.mp4> [--small]
 import os, sys, glob, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import post_v2
+post_v2.SKY = [(0.0, (0.18, 0.098, 0.07)), (0.005, (0.17, 0.094, 0.071)), (0.018, (0.075, 0.064, 0.105)),
+               (0.06, (0.04, 0.048, 0.115)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
+post_v2.FOG_START, post_v2.FOG_SCALE = 2300.0, 6000.0     # the five towers (1.25-1.9 km away) stay clear
 
 a = sys.argv[1:]
 RD, OUTF = a[0], a[1]
