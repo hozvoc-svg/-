@@ -55,20 +55,21 @@ from PIL import Image as _I
 _vc = {}
 def vstill(key):
     if key not in _vc:
-        p = next((os.path.join(HERE, 'img', key + e) for e in ('.png', '.jpg') if os.path.exists(os.path.join(HERE, 'img', key + e))), None)
+        p = next((os.path.join(HERE, 'img', k2 + e) for k2 in (key + 'v', key) for e in ('.png', '.jpg') if os.path.exists(os.path.join(HERE, 'img', k2 + e))), None)
         if p:
             im = _I.open(p).convert('RGB'); sc = H * 1.06 / im.height; im = im.resize((int(im.width * sc), int(im.height * sc)), _I.LANCZOS)
             arr = np.dstack([np.array(im)[:, :, ::-1], np.full(im.size[::-1], 255, np.uint8)]).copy()
             _vc[key] = (cairo.ImageSurface.create_for_data(arr, cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4), arr)
         else: _vc[key] = None
     return _vc[key]
+FOCUS = {'p6': 0.3, 'p7': 0.31, 'p8': 0.38, 'p1': 0.45}
 def vimg(key, d=1):
     def f(c, t, lt):
         v = vstill(key)
         if v is None:
             c.rectangle(0, 0, W, H); fill(c, (0.12, 0.14, 0.2)); text(c, 'КАРТИНКА ' + key, W / 2, H / 2, 80, AMB); return
-        sf = v[0]; span = sf.get_width() - W; p = clamp(lt / 14.0)
-        ox = -span * (0.3 + 0.4 * p) if d > 0 else -span * (0.7 - 0.4 * p); oy = -(sf.get_height() - H) / 2
+        sf = v[0]; p = clamp(lt / 14.0); fx = FOCUS.get(key, 0.5) * sf.get_width()
+        ox = -(fx - W / 2) - d * 60 * (p - 0.5); ox = max(W - sf.get_width(), min(0, ox)); oy = -(sf.get_height() - H) / 2
         z = 1.0 + 0.04 * p; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
         c.set_source_surface(sf, ox, oy); c.paint(); c.restore()
     return f

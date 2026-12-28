@@ -86,3 +86,47 @@ Atmospheric oil painting, the dried bed of a drained reservoir in southern Ukrai
 ```
 Atmospheric oil painting, close-up of a rusted antique 17th–18th-century flintlock musket half buried in cracked dry mud of a riverbed, a few small shells around it, soft low evening light, shallow depth of field, muted earthy palette with warm highlights, painterly brushstrokes, archaeological mood, 16:9, no text, no letters, no watermark
 ```
+
+
+## Вертикальні версії для шортсів (9:16)
+Ті самі сцени, але кадр вертикальний, головне — по центру. Назви файли g1v, g2v … k4v.
+
+**g1v — церква в Гусинцях на острові**
+```
+Atmospheric oil painting, a small white stone Orthodox church with one green dome and a small bell tower standing alone on a tiny grassy island in the middle of a wide calm reservoir at night, mist over the water, full moon, the church reflected in the still water, far dark shoreline with forest, deep blue palette with soft silver light, painterly brushstrokes, lonely peaceful mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark, no people
+```
+
+**g2v — село Гусинці до затоплення**
+```
+Atmospheric oil painting, a Ukrainian village on green hills above the Dnipro in the late 1960s at sunset: whitewashed houses with gardens, orchards, dirt roads, a small white stone church with one green dome on the highest hill, the wide river below, warm golden evening light and long shadows, soft mist in the valley, painterly brushstrokes, nostalgic mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
+
+**g3v — вода забирає село, церква на пагорбі лишається**
+```
+Atmospheric oil painting, 1970s Ukraine, reservoir water slowly covering a village: roofs of empty houses and tops of orchard trees above the water surface, only the highest hill remains dry with a small white stone church with a green dome, dusk, low mist, cold blue palette with a faint warm horizon, no people, painterly brushstrokes, quiet sorrowful mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
+
+**g4v — врятована церква на острові на світанку**
+```
+Atmospheric oil painting, a restored small white stone church with a green dome on a small island in a wide reservoir at dawn, the island shore reinforced with stones, a small wooden boat approaching across calm water, soft pink and blue morning light, light mist, painterly brushstrokes, hopeful peaceful mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
+
+**k1v — руїни церкви під водою Каховського моря**
+```
+Atmospheric oil painting, dark calm water of a huge reservoir at night with moonlight, beneath the transparent surface the faint outline of ruined stone church walls and arches resting on the riverbed, small fish shadows, mist above the water, deep blue and teal palette, painterly brushstrokes, mysterious quiet mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark, no people
+```
+
+**k2v — село Покровське з кам'яною церквою, XIX століття**
+```
+Atmospheric oil painting, a 19th-century Ukrainian village on the bank of the lower Dnipro near Nikopol at dusk: whitewashed houses, a large stone church with three domes on the riverbank, steppe and willows, the wide river with mist, first stars, warm amber windows, painterly brushstrokes, calm nostalgic mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
+
+**k3v — оголене дно 2023 року, руїни виходять з мулу**
+```
+Atmospheric oil painting, the dried bed of a drained reservoir in southern Ukraine at dusk: vast cracked grey mud, low ruined brick walls of an old church emerging from the silt, young green willow shoots, a thin stream of the old river in the distance, pale moon rising, muted grey-blue palette with warm sunset light, no people, painterly brushstrokes, eerie quiet mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
+
+**k4v — козацька рушниця в мулі**
+```
+Atmospheric oil painting, close-up of a rusted antique 17th–18th-century flintlock musket half buried in cracked dry mud of a riverbed, a few small shells around it, soft low evening light, shallow depth of field, muted earthy palette with warm highlights, painterly brushstrokes, archaeological mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
+```
