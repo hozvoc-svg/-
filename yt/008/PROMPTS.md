@@ -130,3 +130,64 @@ Atmospheric oil painting, the dried bed of a drained reservoir in southern Ukrai
 ```
 Atmospheric oil painting, close-up of a rusted antique 17th–18th-century flintlock musket half buried in cracked dry mud of a riverbed, a few small shells around it, soft low evening light, shallow depth of field, muted earthy palette with warm highlights, painterly brushstrokes, archaeological mood, vertical 9:16 composition, main subject centered, tall sky above, no text, no letters, no watermark
 ```
+
+## Вступ — поле і руїни (16:9)
+
+**f1 — поле, під яким лежить давнє місто**
+```
+Atmospheric oil painting, a vast quiet Ukrainian steppe field at night after harvest, low gentle hills, faint rings of ancient earthen mounds barely visible under the grass, thin ground mist, full moon behind light clouds, a single old pear tree on the horizon, deep blue palette with soft silver moonlight and a faint warm glow at the horizon, painterly visible brushstrokes, calm mysterious mood, 16:9, no text, no letters, no watermark, no people
+```
+
+**r1 — руїни, які віддала вода**
+```
+Atmospheric oil painting, the dried bed of a drained reservoir at dusk, ruined brick and stone walls of an old Orthodox church with rounded arches emerging from cracked grey mud, young green willow shoots, a thin silver stream of the old river in the distance, pale moon rising, muted grey-blue palette with warm sunset light, painterly brushstrokes, eerie quiet mood, 16:9, no text, no letters, no watermark, no people
+```
+
+## Пліт на Дніпрі (для довгого і для шортсу)
+
+**raft — 16:9**
+```
+Atmospheric oil painting, late 18th-century Ukraine, a large raft made of numbered church logs floating down the very wide Dnipro river at night, a few Cossacks in long coats steering it with long poles, a lantern on the raft, the domes of a dismantled wooden church stacked on it, steppe banks far away, full moon and silver path on the water, light mist, muted blue palette with warm lantern light, painterly brushstrokes, calm mood, 16:9, no text, no letters, no watermark
+```
+
+**raftv — 9:16**
+```
+Atmospheric oil painting, late 18th-century Ukraine, a large raft made of numbered church logs floating down the very wide Dnipro river at night, a few Cossacks in long coats steering it with long poles, a lantern on the raft, the domes of a dismantled wooden church stacked on it, full moon and silver path on the water, light mist, muted blue palette with warm lantern light, painterly brushstrokes, calm mood, vertical 9:16 composition, raft centered, tall sky above, no text, no letters, no watermark
+```
+
+## Історія 2 — Воїнь (7 картинок, 16:9) + Гусинці (g1–g4 у 16:9, промпти вище)
+
+**v1 — фортеця Воїнь на мисі над гирлом Сули**
+```
+Atmospheric oil painting, an 11th-century Kyivan Rus wooden fortress on a high cape where a small river flows into the wide Dnipro, at dusk: earthen ramparts topped with log walls, a wooden gate tower facing the river, smoke from a few houses inside, the steppe stretching to the south, mist over the water, rising moon, deep blue palette with warm amber light, painterly visible brushstrokes, calm mood, 16:9, no text, no letters, no watermark
+```
+
+**v2 — дружина князя повертається до фортеці (без бою)**
+```
+Atmospheric oil painting, 11th-century Kyivan Rus, a small mounted princely retinue in chainmail and conical helmets with red shields riding slowly along the riverbank toward a wooden fortress on a cape at foggy dawn, banners hanging calm, no fighting, no wounded, pale cold blue and grey palette with a weak warm sunrise, painterly brushstrokes, solemn quiet mood, 16:9, no text, no letters, no watermark
+```
+
+**v3 — ремісники: різьблення з рогу й кістки**
+```
+Atmospheric oil painting, interior of a small log workshop in an 11th-century Kyivan Rus fortress at night: a craftsman carving a comb from deer antler at a wooden table, bone handles, wooden bowls and tools around, a clay oil lamp giving warm light, shavings on the floor, a small window with moonlight, warm amber palette with deep blue shadows, painterly brushstrokes, cosy quiet mood, 16:9, no text, no letters, no watermark
+```
+
+**v4 — рибалки на Дніпрі біля фортеці**
+```
+Atmospheric oil painting, early morning on the wide Dnipro, two fishermen in a wooden dugout boat pulling a net near the shore, a log fortress on a high cape above them, thick mist on the water, reeds, first pale light, muted blue-grey palette with a soft warm glow, painterly brushstrokes, peaceful mood, 16:9, no text, no letters, no watermark
+```
+
+**v5 — розкопки 1950-х на городищі**
+```
+Atmospheric oil painting, 1950s archaeological excavation on a high riverside cape in Ukraine at golden evening: long rectangular trenches revealing dark charred outlines of ancient log houses, archaeologists in caps and white shirts with shovels and brushes, wooden wheelbarrows, a canvas tent, the wide Dnipro below, warm amber light and long shadows, painterly brushstrokes, focused calm mood, 16:9, no text, no letters, no watermark
+```
+
+**v6 — село Воїнська Гребля перед затопленням**
+```
+Atmospheric oil painting, late 1950s Ukrainian riverside village being abandoned at dusk: empty whitewashed houses with open doors, a horse cart loaded with furniture and bundles slowly leaving along a dirt road, bare orchard, the wide river already spreading over the low meadows nearby, cold blue-grey palette with a faint warm sunset, small distant figures only, painterly brushstrokes, quiet sorrowful mood, 16:9, no text, no letters, no watermark
+```
+
+**v7 — водосховище над затопленим городищем**
+```
+Atmospheric oil painting, a huge calm reservoir at night, full moon, light mist, beneath the transparent dark water the faint outline of ancient earthen ramparts and rows of log house foundations on a submerged cape, a lone fishing boat far away, deep blue and teal palette with soft silver light, painterly brushstrokes, melancholic peaceful mood, 16:9, no text, no letters, no watermark, no people
+```

@@ -63,12 +63,14 @@ def vstill(key):
         else: _vc[key] = None
     return _vc[key]
 FOCUS = {'p6': 0.3, 'p7': 0.31, 'p8': 0.38, 'p1': 0.45}
+TMUL = [1.0]
 def vimg(key, d=1):
     def f(c, t, lt):
-        v = vstill(key)
+        v = vstill(key); k2 = key
+        if v is None and key == 'raft': v = vstill('p6'); k2 = 'p6r'
         if v is None:
             c.rectangle(0, 0, W, H); fill(c, (0.12, 0.14, 0.2)); text(c, 'КАРТИНКА ' + key, W / 2, H / 2, 80, AMB); return
-        sf = v[0]; p = clamp(lt / 14.0); fx = FOCUS.get(key, 0.5) * sf.get_width()
+        sf = v[0]; p = clamp(lt / 14.0); fx = {'p6r': 0.74}.get(k2, FOCUS.get(key, 0.5)) * sf.get_width()
         ox = -(fx - W / 2) - d * 60 * (p - 0.5); ox = max(W - sf.get_width(), min(0, ox)); oy = -(sf.get_height() - H) / 2
         z = 1.0 + 0.04 * p; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
         c.set_source_surface(sf, ox, oy); c.paint(); c.restore()
@@ -77,7 +79,7 @@ def withtitle(fn, s, col=WHITE, size=100):
     def f(c, t, lt):
         fn(c, t, lt)
         g = cairo.LinearGradient(0, 0, 0, 700); g.add_color_stop_rgba(0, 0, 0, 0, 0.6); g.add_color_stop_rgba(1, 0, 0, 0, 0); c.set_source(g); c.rectangle(0, 0, W, 700); c.fill()
-        title(c, s, fade(lt, 0.6), y=330, size=size, col=col); F.recon(c)
+        title(c, s, fade(lt - 0.7, 0.6) * TMUL[0], y=330, size=size, col=col); F.recon(c)
     return f
 def iend(key):
     def f(c, t, lt):
@@ -85,13 +87,13 @@ def iend(key):
         title(c, 'ПОВНА ІСТОРІЯ|У ДОВГОМУ ВІДЕО', fade(lt), y=640, size=96, col=AMB)
         text(c, 'НА КАНАЛІ «ЗАСЕКРЕЧЕНО»', W / 2, 960, 50, WHITE, fade(lt - 0.8))
     return f
-SH1I = [(None, withtitle(vimg('p6'), 'КОЛОДА|ЗА КОЛОДОЮ', AMB, 110)), ('Козаки сплавляють', withtitle(vimg('p7', -1), 'ДНІПРОМ|ДО БЕРИСЛАВА')),
-        ('Минає', withtitle(vimg('p8'), '1964|ПІД ВОДУ', AMB, 110)), ('А церква стоїть', withtitle(vimg('p7', 1), 'А ЦЕРКВА|СТОЇТЬ', AMB, 110)),
+SH1I = [(None, withtitle(vimg('p6'), 'КОЛОДА|ЗА КОЛОДОЮ', AMB, 110)), ('Козаки сплавляють', withtitle(vimg('raft', -1), 'ДНІПРОМ|ДО БЕРИСЛАВА')),
+        ('Минає', withtitle(vimg('p8'), '1964|ПІД ВОДУ', AMB, 110)), ('А церква стоїть', withtitle(vimg('p7', 1), 'А ЦЕРКВА|СТОЇТЬ', AMB, 110)), ('Вона пережила', withtitle(vimg('p7', -1), 'ВИСТОЯЛА ДО|УДАРУ ДРОНА', AMB, 100)),
         ('Повна історія', iend('p1'))]
 SH2I = [(None, withtitle(vimg('g1'), 'ЦЕРКВА|НА ВОДІ', AMB, 120)), ('Гусинці', withtitle(vimg('g2', -1), 'ГУСИНЦІ|1970-ті')),
         ('Людей переселили', withtitle(vimg('g3'), 'СЕЛО|ПІД ВОДОЮ', WHITE, 110)), ('Так Спасо', withtitle(vimg('g1', -1), 'ОДНА|ПОСЕРЕД ВОДИ')),
         ('А в двохтисячних', withtitle(vimg('g4'), 'ОСТРІВ|ПІДНЯЛИ', AMB, 110)), ('Повна історія', iend('g1'))]
-SH3I = [(None, withtitle(vimg('k1'), 'ПІД ВОДОЮ|СТОЇТЬ ЦЕРКВА', AMB, 96)), ('Село Покровське', withtitle(vimg('k2', -1), 'ПОКРОВСЬКЕ|БІЛЯ НІКОПОЛЯ', WHITE, 96)),
+SH3I = [(None, withtitle(vimg('k0'), 'ПІД ВОДОЮ|СТОЇТЬ ЦЕРКВА', AMB, 96)), ('Село Покровське', withtitle(vimg('k2', -1), 'ПОКРОВСЬКЕ|БІЛЯ НІКОПОЛЯ', WHITE, 96)),
         ('У п\'ятдесятих', withtitle(vimg('k1', -1), '1950-ті|КАХОВСЬКЕ МОРЕ', AMB, 100)), ('Шостого червня', withtitle(vimg('k3'), '6 ЧЕРВНЯ|2023', AMB, 110)),
         ('Археологи', withtitle(vimg('k4', -1), 'КОЗАЦЬКА|ЗБРОЯ', AMB, 110)), ('Повна історія', iend('k3'))]
 
@@ -228,7 +230,7 @@ def frame(t, cap=True):
     idx = max(k for k in range(len(SC)) if SCENES[k] <= t); lt = t - SCENES[idx]
     z = 1.0 + 0.05 * eio(lt / 8)
     if idx > 0 and lt < 1.0:
-        c.save(); SC[idx - 1](c, t, t - SCENES[idx - 1]); c.restore()
+        TMUL[0] = 1 - eio(min(1, lt / 0.5)); c.save(); SC[idx - 1](c, t, t - SCENES[idx - 1]); c.restore(); TMUL[0] = 1.0
         c.push_group(); SC[idx](c, t, lt); c.pop_group_to_source(); c.paint_with_alpha(eio(lt / 1.0))
     else:
         c.save(); SC[idx](c, t, lt); c.restore()

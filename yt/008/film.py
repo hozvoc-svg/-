@@ -269,17 +269,22 @@ def still(key):
         else: _cache[key] = None
     return _cache[key]
 PANS = {}
-def kb(key, t0, t1, d=0):
-    """Ken Burns: slow zoom 1.0→1.07 and gentle drift; d chooses direction."""
+FALLBACK = {'raft': ('p6', 0.74, 0.74, 1.6)}
+def kb(key, t0, t1, d=0, fx=0.5, fy=0.5, zb=1.0):
+    """Ken Burns: slow zoom and gentle drift around focus (fx, fy) with base zoom zb."""
     def f(c, t, lt):
-        sf = still(key); p = eio(clamp((t - t0) / max(1.0, t1 - t0)))
+        k2, x2, y2, z2 = key, fx, fy, zb
+        if still(k2) is None and k2 in FALLBACK: k2, x2, y2, z2 = FALLBACK[k2]
+        sf = still(k2); p = eio(clamp((t - t0) / max(1.0, t1 - t0)))
         if sf is None:
             c.rectangle(0, 0, W, H); fill(c, (0.12, 0.14, 0.2)); text(c, 'КАРТИНКА ' + key, W / 2, H / 2, 90, AMB); return
-        z = 1.0 + 0.07 * (p if d % 2 == 0 else 1 - p)
-        dx = (sf.get_width() - W) / 2; dy = (sf.get_height() - H) / 2
-        ox = -dx + dx * 0.8 * ((p - 0.5) if d in (0, 3) else (0.5 - p)); oy = -dy + dy * 0.4 * (0.5 - p)
-        c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
-        c.set_source_surface(sf, ox, oy); c.paint(); c.restore()
+        z = z2 * (1.0 + 0.07 * (p if d % 2 == 0 else 1 - p))
+        sw, sh = sf.get_width(), sf.get_height()
+        cx = x2 * sw + (sw - W) * 0.08 * ((p - 0.5) if d in (0, 3) else (0.5 - p)); cy = y2 * sh + (sh - H) * 0.1 * (0.5 - p)
+        # keep inside the image
+        hw, hh = W / 2 / z, H / 2 / z; cx = min(max(cx, hw), sw - hw); cy = min(max(cy, hh), sh - hh)
+        c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-cx, -cy)
+        c.set_source_surface(sf, 0, 0); c.paint(); c.restore()
     return f
 def toptext(c, a, s1, s2=None, size=96):
     g = cairo.LinearGradient(0, 0, 0, 420); g.add_color_stop_rgba(0, 0, 0, 0, 0.55 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
@@ -293,7 +298,9 @@ def chapcard(c, a, num, name):
 
 # overlays: (start_phrase, end_phrase_or_None, fn(c, a))
 OV = [('У тисяча сімсот', 'А сьогодні над', lambda c, a: toptext(c, a, '1709', 'ШВЕДСЬКА АРМІЯ СКЛАЛА ЗБРОЮ', 130)),
-      ('Куди зникають', 'А одне місце', lambda c, a: toptext(c, a, 'ПІД ВОДОЮ · ПІД ПОЛЕМ · РУЇНИ', None, 80)),
+      ('Одні пішли', 'Інші лежать', lambda c, a: toptext(c, a, 'ПІД ВОДОЮ', None, 120)),
+      ('Інші лежать', 'А одне місце', lambda c, a: toptext(c, a, 'ПІД ПОЛЕМ', None, 120)),
+      ('А одне місце', 'Сьогодні десять', lambda c, a: toptext(c, a, 'ВОДА ВІДДАЛА', None, 120)),
       ('Сьогодні десять', 'Історія перша', lambda c, a: toptext(c, a, '10 ІСТОРІЙ', 'ВЛАШТОВУЙТЕСЯ ЗРУЧНІШЕ', 130)),
       ('Історія перша', 'Полтавщина.', lambda c, a: chapcard(c, a, 'ПЕРША', 'ПЕРЕВОЛОЧНА')),
       ('Тому тут', 'Працювала митниця', lambda c, a: toptext(c, a, 'XVII СТОЛІТТЯ', 'ФОРТЕЦЯ НАД ПЕРЕПРАВОЮ', 100)),
@@ -301,12 +308,13 @@ OV = [('У тисяча сімсот', 'А сьогодні над', lambda c, a
       ('Того року', 'У квітні', lambda c, a: toptext(c, a, 'ПІДТРИМАЛИ ЗАПОРОЖЦІВ І МАЗЕПУ', None, 76)),
       ('У квітні', 'Минуло два', lambda c, a: toptext(c, a, 'КВІТЕНЬ 1709', None, 100)),
       ('Тут, біля', 'Містечко пережило', lambda c, a: toptext(c, a, 'КАПІТУЛЯЦІЯ', '1709 · ПЕРЕВОЛОЧНА', 110)),
-      ('Містечко пережило', 'І тут починається', lambda c, a: toptext(c, a, 'СВЯТО-ВВЕДЕНСЬКА ЦЕРКВА', None, 84)),
+      ('Його відбудували', 'І тут починається', lambda c, a: toptext(c, a, 'СВЯТО-ВВЕДЕНСЬКА ЦЕРКВА', None, 84)),
       ('І тут починається', 'І сплавили', lambda c, a: toptext(c, a, '1784', 'КОЛОДА ЗА КОЛОДОЮ', 140)),
       ('І сплавили', 'Бо в тисяча', lambda c, a: toptext(c, a, 'БЕРИСЛАВ', 'ЦЕРКВУ ЗІБРАЛИ ЗНОВУ', 100)),
       ('Бо в тисяча', 'Почало наповнюватися', lambda c, a: toptext(c, a, '1964', 'ГРЕБЛЯ НА ДНІПРІ', 150)),
       ('Почало наповнюватися', 'Людей переселили', lambda c, a: toptext(c, a, 'ДЕСЯТКИ СІЛ ПІД ВОДОЮ', None, 84)),
       ('Людей переселили', 'А її церква', lambda c, a: toptext(c, a, 'СВІТЛОГІРСЬКЕ', None, 100)),
+      ('А її церква', 'Тож Переволочна', lambda c, a: toptext(c, a, 'БЕРИСЛАВ', None, 100)),
       ('Тож Переволочна', 'Історія друга', lambda c, a: toptext(c, a, 'ЗНИКЛА ДВІЧІ', '1709 · 1964', 140)),
       ('Історія друга', 'Піднімемося', lambda c, a: chapcard(c, a, 'ДРУГА', 'ВОЇНЬ'))]
 OVT = [(t_of(p), t_of(q) if q else DUR, fn) for p, q, fn in OV]
@@ -329,15 +337,19 @@ def map3(c, t, lt):
     text(c, 'ДНІПРОМ УНИЗ', 560, 760, 70, MAPI, fade(lt - 1), shadow=False)
 
 # shot list: (start phrase, scene fn). Images p1..p8 — see PROMPTS.md
-_sh = [(None, 'p1'), ('Полтавщина.', map1), ('Тут здавна', 'p2'), ('Працювала митниця', 'p3'),
-       ('У квітні', 'p4'), ('І відступала', map2), ('Переправитися', 'p5'), ('Містечко пережило', 'p6'),
-       ('І сплавили', 'p7'), ('Бо в тисяча', 'p8'), ('Тож Переволочна', 'p1'), ('Піднімемося', s_next)]
+_sh = [(None, 'p1'), ('Інші лежать', 'f1'), ('А одне місце', 'r1'), ('Полтавщина.', map1), ('Тут здавна', 'p2'), ('Працювала митниця', 'p3'),
+       ('У квітні', 'p4'), ('І відступала', map2), ('Переправитися', 'p5'), ('Його відбудували', ('p2', 0.41, 0.4, 1.5)),
+       ('І тут починається', 'p6'), ('І сплавили', 'raft'), ('Там храм', 'p7'), ('Бо в тисяча', 'p8'),
+       ('А її церква', ('p7', 0.3, 0.45, 1.3)), ('Тож Переволочна', 'p1'), ('Піднімемося', s_next)]
 SCENES = [0.0]
 for p, _ in _sh[1:]: SCENES.append(t_of(p, SCENES[-1]))
 SC = []
 for k, (_, f) in enumerate(_sh):
     t1 = SCENES[k + 1] if k + 1 < len(SCENES) else DUR
-    SC.append(kb(f, SCENES[k], t1, k) if isinstance(f, str) else f)
+    if isinstance(f, str): SC.append(kb(f, SCENES[k], t1, k))
+    elif isinstance(f, tuple): SC.append(kb(f[0], SCENES[k], t1, k, f[1], f[2], f[3]))
+    else: SC.append(f)
+assert max(SCENES[i + 1] - SCENES[i] for i in range(len(SCENES) - 1)) <= 40, 'кадр довше 40 с'
 assert all(SCENES[i] < SCENES[i + 1] for i in range(len(SCENES) - 1)), SCENES
 
 _fc = ImageFont.truetype(FS, 56)
@@ -367,9 +379,9 @@ def frame(t):
     else:
         draw_scene(c, idx, t)
     for t0, t1, fn in OVT:
-        if t0 - 0.2 <= t < t1:
-            a = min(eio((t - t0 + 0.2) / 1.0), eio((t1 - t) / 0.8)); fn(c, a)
-    if _cache and any(v is not None for v in _cache.values()) and isinstance(_sh[idx][1], str): recon(c)
+        if t0 <= t < t1 - 0.6:
+            a = min(eio((t - t0) / 0.7), eio((t1 - 0.6 - t) / 0.6)); fn(c, a)
+    if _cache and any(v is not None for v in _cache.values()) and isinstance(_sh[idx][1], (str, tuple)): recon(c)
     g = cairo.RadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05)
     g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.45); c.set_source(g); c.paint()
     a = np.ndarray((H, W, 4), np.uint8, surf.get_data())[:, :, [2, 1, 0]]
