@@ -108,7 +108,7 @@ def overlay(fr, t):
         if a > 0:
             top_shade(fr, a * 0.8)
             put(fr, L("برج خليفة أطول بـ149 م", 74, WHITE), W / 2, 200, a, dy)
-            put(fr, L("من المركز الثاني!", 74, WHITE), W / 2, 290, a, dy)
+            put(fr, L("من المركز الثاني!", 74, WHITE), W / 2, 310, a, dy)
         a2, _ = window(t, T_SPLIT + 2.1, SECS + 1, fout=0.01)
         if a2 > 0:
             bottom_shade(fr, a2 * 0.8, 0.62, 0.8)
@@ -158,6 +158,7 @@ def main():
     global CAMS
     a = sys.argv[1:]; src, cams, dst = a[0], a[1], a[2]
     T0 = float(a[a.index("--t0") + 1]) if "--t0" in a else 0.0
+    NOTEXT = "--notext" in a
     CAMS = json.load(open(cams))
     sw, sh = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                                       "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(","))
@@ -181,7 +182,8 @@ def main():
     while True:
         raw = dec.stdout.read(W * H * 4)
         if len(raw) < W * H * 4: break
-        enc.stdin.write(overlay(Image.frombytes("RGBA", (W, H), raw), T0 + i / FPS).tobytes()); i += 1
+        fr = Image.frombytes("RGBA", (W, H), raw)
+        enc.stdin.write((fr if NOTEXT else overlay(fr, T0 + i / FPS)).tobytes()); i += 1
     enc.stdin.close(); enc.wait(); dec.wait(); print(dst, i, "frames")
 
 
