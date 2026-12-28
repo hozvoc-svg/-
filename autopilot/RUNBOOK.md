@@ -147,3 +147,10 @@ Pick ONLY Ukrainian hidden Soviet disasters/secrets (radiation, ecology, industr
   → Default to classic vector visuals. Do NOT send AI image prompts unless the owner asks again.
 - BACKLOG (13.12): ua/022 «Куренівка 1961» is on IG+TikTok but NOT on YouTube (morning run). When a day has a spare
   YouTube upload (3/day free), publish it as a YouTube-only Short (title in ua/022/POST.md, thumbnailImageId = cover.png). Then remove this line.
+
+## Пов'язані шортс + лонг (план власника з 29.12.2026, замість 3-денного циклу)
+- Щодня о 13:23 Київ — довге відео (yt/NNN) на НОВУ тему; у POST.md розділ «TEASER» — найсильніший момент/число без відповіді.
+- Вечірній запуск (20:17) — шортс-тизер ТІЄЇ Ж теми: ті самі факти, кінець «Повна історія — у нашому новому відео на каналі». YouTube: опис починається з «Повне відео: <посилання>». Лог: "teaser_of": "yt/NNN".
+- Ранок і обід — нові теми, лише IG/TikTok (YouTube-ліміт vidIQ: 3/день → лонг + вечірній шортс).
+- У описі лонга: «Коротка версія — у наших Shorts».
+- Мета: шортс веде глядача на лонг (переходи + час перегляду → монетизація).
