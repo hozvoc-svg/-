@@ -50,6 +50,50 @@ def dam(c, y, a=1.0):
     c.rectangle(80, y, W - 160, 120); fill(c, (0.55, 0.55, 0.55), a); c.set_source_rgba(0.3, 0.3, 0.3, a); c.set_line_width(4)
     for k in range(7): c.rectangle(120 + k * 125, y + 30, 70, 90); c.stroke()
 
+# ------------------------------------------------ painted stills, vertical crop with slow horizontal drift
+from PIL import Image as _I
+_vc = {}
+def vstill(key):
+    if key not in _vc:
+        p = next((os.path.join(HERE, 'img', key + e) for e in ('.png', '.jpg') if os.path.exists(os.path.join(HERE, 'img', key + e))), None)
+        if p:
+            im = _I.open(p).convert('RGB'); sc = H * 1.06 / im.height; im = im.resize((int(im.width * sc), int(im.height * sc)), _I.LANCZOS)
+            arr = np.dstack([np.array(im)[:, :, ::-1], np.full(im.size[::-1], 255, np.uint8)]).copy()
+            _vc[key] = (cairo.ImageSurface.create_for_data(arr, cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4), arr)
+        else: _vc[key] = None
+    return _vc[key]
+def vimg(key, d=1):
+    def f(c, t, lt):
+        v = vstill(key)
+        if v is None:
+            c.rectangle(0, 0, W, H); fill(c, (0.12, 0.14, 0.2)); text(c, 'КАРТИНКА ' + key, W / 2, H / 2, 80, AMB); return
+        sf = v[0]; span = sf.get_width() - W; p = clamp(lt / 14.0)
+        ox = -span * (0.3 + 0.4 * p) if d > 0 else -span * (0.7 - 0.4 * p); oy = -(sf.get_height() - H) / 2
+        z = 1.0 + 0.04 * p; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
+        c.set_source_surface(sf, ox, oy); c.paint(); c.restore()
+    return f
+def withtitle(fn, s, col=WHITE, size=100):
+    def f(c, t, lt):
+        fn(c, t, lt)
+        g = cairo.LinearGradient(0, 0, 0, 700); g.add_color_stop_rgba(0, 0, 0, 0, 0.6); g.add_color_stop_rgba(1, 0, 0, 0, 0); c.set_source(g); c.rectangle(0, 0, W, 700); c.fill()
+        title(c, s, fade(lt, 0.6), y=330, size=size, col=col); F.recon(c)
+    return f
+def iend(key):
+    def f(c, t, lt):
+        vimg(key)(c, t, lt + 20); c.rectangle(0, 0, W, H); c.set_source_rgba(0, 0, 0, 0.5 * fade(lt)); c.fill()
+        title(c, 'ПОВНА ІСТОРІЯ|У ДОВГОМУ ВІДЕО', fade(lt), y=640, size=96, col=AMB)
+        text(c, 'НА КАНАЛІ «ЗАСЕКРЕЧЕНО»', W / 2, 960, 50, WHITE, fade(lt - 0.8))
+    return f
+SH1I = [(None, withtitle(vimg('p6'), 'КОЛОДА|ЗА КОЛОДОЮ', AMB, 110)), ('Козаки сплавляють', withtitle(vimg('p7', -1), 'ДНІПРОМ|ДО БЕРИСЛАВА')),
+        ('Минає', withtitle(vimg('p8'), '1964|ПІД ВОДУ', AMB, 110)), ('А церква стоїть', withtitle(vimg('p7', 1), 'А ЦЕРКВА|СТОЇТЬ', AMB, 110)),
+        ('Повна історія', iend('p1'))]
+SH2I = [(None, withtitle(vimg('g1'), 'ЦЕРКВА|НА ВОДІ', AMB, 120)), ('Гусинці', withtitle(vimg('g2', -1), 'ГУСИНЦІ|1970-ті')),
+        ('Людей переселили', withtitle(vimg('g3'), 'СЕЛО|ПІД ВОДОЮ', WHITE, 110)), ('Так Спасо', withtitle(vimg('g1', -1), 'ОДНА|ПОСЕРЕД ВОДИ')),
+        ('А в двохтисячних', withtitle(vimg('g4'), 'ОСТРІВ|ПІДНЯЛИ', AMB, 110)), ('Повна історія', iend('g1'))]
+SH3I = [(None, withtitle(vimg('k1'), 'ПІД ВОДОЮ|СТОЇТЬ ЦЕРКВА', AMB, 96)), ('Село Покровське', withtitle(vimg('k2', -1), 'ПОКРОВСЬКЕ|БІЛЯ НІКОПОЛЯ', WHITE, 96)),
+        ('У п\'ятдесятих', withtitle(vimg('k1', -1), '1950-ті|КАХОВСЬКЕ МОРЕ', AMB, 100)), ('Шостого червня', withtitle(vimg('k3'), '6 ЧЕРВНЯ|2023', AMB, 110)),
+        ('Археологи', withtitle(vimg('k4', -1), 'КОЗАЦЬКА|ЗБРОЯ', AMB, 110)), ('Повна історія', iend('k3'))]
+
 # ------------------------------------------------ sh1: Переволочна church
 def a0(c, t, lt):
     F.sky(c, t, 1.2); F.water(c, t, 1000); raft(c, 200 + lt * 60, 1150 + 8 * math.sin(t)); F.wchurch(c, 620, 1000, 0.8, 0.35)
@@ -154,33 +198,39 @@ def c8(c, t, lt): under_ruins(c, t, 1370, 1.0); title(c, 'ВОДА|ВІДДАЛ�
 SH3 = [(None, c0), ('Село Покровське', c1), ('Тарас Шевченко', c2), ('У п\'ятдесятих', c3), ('А разом', c4),
        ('Шостого червня', c5), ('І з мулу', c6), ('Археологи', c7), ('Вода ховала', c8), ('Повна історія', endcard)]
 
-S = {'sh1': SH1, 'sh2': SH2, 'sh3': SH3}[FOLD]
+S = {'sh1': SH1I, 'sh2': SH2I, 'sh3': SH3I}[FOLD]
 SCENES = [0.0]
 for p, _ in S[1:]: SCENES.append(t_of(p, SCENES[-1]))
 SC = [f for _, f in S]
 assert all(SCENES[i] < SCENES[i + 1] for i in range(len(SCENES) - 1)), SCENES
 
-_fc = ImageFont.truetype(F.FB, 78)
+_fc = ImageFont.truetype(F.FB, 74)
+CAP_Y = int(H * 0.66)
 def caption(img, t):
     cur = [w for w in WORDS if w[1] - 0.05 <= t]
     if not cur: return
     k = len(cur) - 1; g0 = k - (k % 3); grp = WORDS[g0:g0 + 3]
     if t > grp[-1][2] + 0.6: return
-    d = ImageDraw.Draw(img); line = ' '.join(w[0] for w in grp).upper()
-    size = 78
-    while ImageFont.truetype(F.FB, size).getlength(line) > W - 120: size -= 4
-    f = ImageFont.truetype(F.FB, size); x = (W - f.getlength(line)) / 2
+    d = ImageDraw.Draw(img); lines = [[]]
     for w in grp:
-        s = w[0].upper() + ' '; col = (255, 200, 80) if w[1] <= t <= w[2] + 0.05 else (250, 248, 240)
-        d.text((x, 1560), s, font=f, fill=col, stroke_width=7, stroke_fill=(0, 0, 0)); x += f.getlength(s)
+        trial = ' '.join(x[0] for x in lines[-1] + [w]).upper()
+        if lines[-1] and _fc.getlength(trial) > W - 100: lines.append([w])
+        else: lines[-1].append(w)
+    for li, ln in enumerate(lines):
+        line = ' '.join(x[0] for x in ln).upper(); x = (W - _fc.getlength(line)) / 2; y = CAP_Y + li * 92
+        for w in ln:
+            s_ = w[0].upper() + ' '; col = (255, 200, 80) if w[1] <= t <= w[2] + 0.05 else (250, 248, 240)
+            d.text((x, y), s_, font=_fc, fill=col, stroke_width=7, stroke_fill=(0, 0, 0)); x += _fc.getlength(s_)
 
 def frame(t, cap=True):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     idx = max(k for k in range(len(SC)) if SCENES[k] <= t); lt = t - SCENES[idx]
     z = 1.0 + 0.05 * eio(lt / 8)
-    c.save(); c.translate(W / 2 + math.sin(t * 0.4) * 5, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2)
-    SC[idx](c, t, lt); c.restore()
-    if lt < 0.4 and idx > 0: c.rectangle(0, 0, W, H); c.set_source_rgba(0, 0, 0, 1 - eio(lt / 0.4)); c.fill()
+    if idx > 0 and lt < 1.0:
+        c.save(); SC[idx - 1](c, t, t - SCENES[idx - 1]); c.restore()
+        c.push_group(); SC[idx](c, t, lt); c.pop_group_to_source(); c.paint_with_alpha(eio(lt / 1.0))
+    else:
+        c.save(); SC[idx](c, t, lt); c.restore()
     g = cairo.RadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.5); c.set_source(g); c.paint()
     a = np.ndarray((H, W, 4), np.uint8, surf.get_data())[:, :, [2, 1, 0]]
     img = Image.fromarray(a.copy())
