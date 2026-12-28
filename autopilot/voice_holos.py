@@ -17,8 +17,12 @@ VOICE = os.environ.get('HOLOS_VOICE', 'Speaker_84')
 speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.05
 GAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.2
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stress_fix.py'), sys.argv[1]], check=True)
-raw = open(sys.argv[1]).read().replace('\n', ' ').strip()
-sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', raw) if s.strip()]
+# pauses: GAP between sentences, PARA_GAP (env) at each line break, TAIL (env) of silence at the very end
+PARA = float(os.environ.get('PARA_GAP', GAP)); TAIL = float(os.environ.get('TAIL', 0))
+sents, para_end = [], []
+for line in open(sys.argv[1]).read().split('\n'):
+    ss = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', line.strip()) if s.strip()]
+    sents += ss; para_end += [False] * (len(ss) - 1) + [True] * (len(ss) > 0)
 
 m = HolosTTS('patriotyk/HolosTTS/onnx', providers=['CPUExecutionProvider'])
 sr = m.sample_rate
@@ -42,9 +46,9 @@ for i, s in enumerate(sents):
         for k, ch in enumerate(seg):
             cs = pos + wdur * k / len(seg); chars.append(ch); starts.append(cs); ends.append(cs + wdur / len(seg))
         pos += wdur
-    gap = GAP if i < len(sents) - 1 else 0.0
+    gap = (PARA if para_end[i] else GAP) if i < len(sents) - 1 else TAIL
     audio += [x, np.zeros(int(gap * sr), np.float32)]
-    if i < len(sents) - 1:
+    if gap > 0:
         chars.append(' '); starts.append(t + dur); ends.append(t + dur + gap)
     t += dur + gap
 y = np.concatenate(audio); y = y / max(1e-6, np.abs(y).max()) * 0.9
