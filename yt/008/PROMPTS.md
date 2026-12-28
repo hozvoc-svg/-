@@ -191,3 +191,46 @@ Atmospheric oil painting, late 1950s Ukrainian riverside village being abandoned
 ```
 Atmospheric oil painting, a huge calm reservoir at night, full moon, light mist, beneath the transparent dark water the faint outline of ancient earthen ramparts and rows of log house foundations on a submerged cape, a lone fishing boat far away, deep blue and teal palette with soft silver light, painterly brushstrokes, melancholic peaceful mood, 16:9, no text, no letters, no watermark, no people
 ```
+
+## Історія 3 — Тальянки (8 картинок, 16:9)
+Те саме правило: без тексту, однаковий стиль. Трипільці — мідна доба, близько 6 000 років тому.
+
+**t1 — поле з неба: світлі овали**
+```
+Atmospheric oil painting, high aerial view of wide Ukrainian farm fields at dusk, faint pale oval rings of soil marks arranged in concentric circles across the ploughed land, like ripples on water, a small village and a winding dirt road at the edge, soft low mist in the hollows, warm amber light on the horizon, muted earthy palette with deep blue shadows, painterly brushstrokes, mysterious calm mood, 16:9, no text, no letters, no watermark, no people
+```
+
+**t2 — топограф 1960-х над аерознімками**
+```
+Atmospheric oil painting, a 1960s Soviet-era military topographer in a plain uniform shirt sitting at a wooden desk at night, studying large black-and-white aerial photographs of fields with a magnifying glass, a green desk lamp casting warm light, maps pinned to the wall, a cup of tea, seen from behind and slightly to the side, face not visible, warm amber and deep blue palette, painterly brushstrokes, quiet focused mood, 16:9, no text, no letters, no watermark
+```
+
+**t3 — трипільське поселення на світанку: кола будинків**
+```
+Atmospheric oil painting, a huge Copper Age Trypillia settlement 6,000 years ago seen from a gentle hill at dawn: hundreds of rectangular houses with clay walls and steep thatched roofs arranged in great concentric rings, a wide empty open space in the centre, thin smoke rising from many roofs, fields and forest around, light mist, soft pink and gold sunrise, painterly visible brushstrokes, peaceful majestic mood, 16:9, no text, no letters, no watermark
+```
+
+**t4 — вулиця між будинками, побут**
+```
+Atmospheric oil painting, a street inside a Copper Age Trypillia settlement in warm evening light: clay-plastered houses painted with red and white spiral patterns, a woman in a simple linen dress grinding grain on a stone quern, a child carrying a painted clay pot, a few cattle in the distance, smoke from a hearth, small figures, warm amber palette with soft blue shadows, painterly brushstrokes, calm homely mood, 16:9, no text, no letters, no watermark
+```
+
+**t5 — гончар розписує посуд**
+```
+Atmospheric oil painting, close view of a Trypillia potter's workshop at night, large clay vessels painted with flowing red, white and black spiral ornaments standing on a reed mat, a hand holding a thin brush adding a black line, an oil lamp and a small kiln glowing orange in the background, clay figurines on a shelf, warm amber palette with deep shadows, painterly brushstrokes, intimate quiet mood, 16:9, no text, no letters, no watermark
+```
+
+**t6 — поля і худоба біля поселення**
+```
+Atmospheric oil painting, Copper Age fields around a large settlement on a summer evening: strips of ripe emmer wheat and barley, rows of pea plants, a herd of cattle grazing near a stream, a lone herdsman with a staff far away, rings of thatched roofs on the horizon, golden sunset light and long shadows, painterly brushstrokes, peaceful pastoral mood, 16:9, no text, no letters, no watermark
+```
+
+**t7 — будинки горять уночі, без людей**
+```
+Atmospheric oil painting, a ring of Copper Age clay-and-thatch houses burning at night on the open steppe, tall orange flames and sparks rising into a starry sky, smoke drifting, painted clay pots standing outside one doorway, no people, deep blue night with intense warm orange light, painterly visible brushstrokes, solemn mysterious mood, 16:9, no text, no letters, no watermark
+```
+
+**t8 — розкопки: перепалена глина і розписані горщики**
+```
+Atmospheric oil painting, an archaeological excavation in a Ukrainian field at golden evening: a shallow trench revealing a layer of red burnt clay, fragments of painted pottery with spiral ornaments and a small clay figurine half uncovered, brushes, a trowel and a measuring rod lying beside, wheat field and distant village behind, warm amber light, painterly brushstrokes, quiet discovery mood, 16:9, no text, no letters, no watermark
+```
