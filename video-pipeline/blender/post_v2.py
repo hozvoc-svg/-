@@ -33,6 +33,34 @@ def read(path):
     return rgb, mist
 
 
+def read_full(path):
+    """rgb (premultiplied when the film is transparent), mist, alpha, environment (sky, already weighted by 1-alpha)."""
+    f = OpenEXR.File(path, separate_channels=True)
+    ch = {}
+    for p in f.parts:
+        ch.update(p.channels)
+    g = lambda n: ch[n].pixels.astype(np.float32)
+    rgb = np.stack([g("ViewLayer.Combined." + c) for c in "RGB"], -1)
+    out = dict(rgb=rgb, mist=g("ViewLayer.Mist.Z"))
+    if "ViewLayer.Environment.R" in ch:
+        out["alpha"] = g("ViewLayer.Combined.A")
+        out["env"] = np.stack([g("ViewLayer.Environment." + c) for c in "RGB"], -1)
+        # OIDN mis-shades partial-coverage edge pixels (dark / bright specks along thin spires).  Rebuild every edge
+        # pixel as (colour of the neighbouring fully covered pixels) x (its exact coverage alpha from the render).
+        a = np.clip(out["alpha"], 0, 1)
+        inner = (a > 0.985).astype(np.float32)
+        num = np.zeros_like(rgb); den = np.zeros_like(a)
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
+                wgt = 1.0 / (1 + dx * dx + dy * dy)
+                num += np.roll(np.roll(rgb * inner[..., None], dy, 0), dx, 1) * wgt
+                den += np.roll(np.roll(inner, dy, 0), dx, 1) * wgt
+        edge = (a > 0.003) & (a <= 0.985) & (den > 1e-4)
+        col = num / np.maximum(den, 1e-6)[..., None]
+        out["rgb"] = np.where(edge[..., None], col * a[..., None], rgb)
+    return out
+
+
 def blur(a, r):
     """cheap wide blur: shrink by ~r then grow back (bicubic), per channel (float)."""
     h, w = a.shape[:2]
@@ -48,6 +76,7 @@ def blur(a, r):
 SKY = [(0.0, (0.21, 0.105, 0.068)), (0.007, (0.20, 0.10, 0.065)), (0.03, (0.10, 0.075, 0.11)), (0.08, (0.045, 0.05, 0.12)),
        (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
 SKY_STRENGTH = 2.4
+SHARPEN = True
 
 
 def sky_color(dz):
@@ -85,8 +114,18 @@ def cam_for(path):
     return json.load(open(cj))["cams"].get(str(n))
 
 
-def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None):
+def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None, alpha=None, env=None):
     h, w, _ = rgb.shape
+    if alpha is not None:
+        # transparent film: haze on the geometry by its own (de-mixed) mist, weighted by true pixel coverage,
+        # then the sky goes back underneath -> anti-aliased edges are kept exactly as Cycles filtered them
+        a = np.clip(alpha, 0, 1)
+        mg = np.where(a > 1e-3, np.clip((mist - (1 - a)) / np.maximum(a, 1e-3), 0, 1), 1.0)
+        dist = mg * MIST_DEPTH
+        k = (fog * (1.0 - np.exp(-np.maximum(dist - FOG_START, 0.0) / FOG_SCALE)))[..., None]
+        fogc = sky_color(np.abs(view_dz(cam, w, h))) if cam is not None else FOG_COL
+        rgb = rgb * (1 - k) + fogc * k * a[..., None] + env
+        return finish(rgb, exp, size)
     # aerial perspective: blend distant geometry towards the horizon haze (sky itself has mist == 1 and is left as is)
     m = np.clip(mist, 0, 1)
     geo = (m < 0.9995).astype(np.float32)
@@ -97,6 +136,11 @@ def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None):
     else:
         fogc = FOG_COL
     rgb = rgb * (1 - k) + fogc * k
+    return finish(rgb, exp, size)
+
+
+def finish(rgb, exp, size):
+    h, w, _ = rgb.shape
     # soft glare from highlights (linear light)
     hi = np.maximum(rgb - 0.9, 0)
     small = hi[::2, ::2]
@@ -109,7 +153,8 @@ def process(rgb, mist, exp=0.0, fog=1.0, size=(1080, 1920), cam=None):
     _proc.applyRGB(rgb)
     img = Image.fromarray((np.clip(rgb, 0, 1) * 255 + 0.5).astype(np.uint8))
     if size and img.size != size:
-        img = img.resize(size, Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.2, percent=35, threshold=2))
+        img = img.resize(size, Image.LANCZOS)
+        if SHARPEN: img = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=35, threshold=2))
     return img
 
 

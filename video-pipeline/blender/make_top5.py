@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import post_v2
 post_v2.SKY = [(0.0, (0.18, 0.098, 0.07)), (0.005, (0.17, 0.094, 0.071)), (0.018, (0.075, 0.064, 0.105)),
                (0.06, (0.04, 0.048, 0.115)), (0.2, (0.018, 0.032, 0.095)), (0.55, (0.007, 0.014, 0.05))]
+post_v2.SHARPEN = False                                  # plain Lanczos: no halo on spire edges
 post_v2.FOG_START, post_v2.FOG_SCALE = 2300.0, 6000.0     # the five towers (1.25-1.9 km away) stay clear
 
 a = sys.argv[1:]
@@ -20,7 +21,7 @@ png = os.path.join(RD, "png"); os.makedirs(png, exist_ok=True)
 for p in sorted(glob.glob(os.path.join(RD, "frames", "*.exr"))):
     o = os.path.join(png, os.path.basename(p)[:-4] + ".png")
     if not os.path.exists(o):
-        im = post_v2.process(*post_v2.read(p), cam=post_v2.cam_for(p))
+        im = post_v2.process(**post_v2.read_full(p), cam=post_v2.cam_for(p))
         if SMALL: im = im.resize((540, 960))
         im.save(o)
 segs = []

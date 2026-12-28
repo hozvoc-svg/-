@@ -124,19 +124,20 @@ def abraj(cx, cy):
     obj("abraj_crown", mesh_from_bm("abraj_crown", bm), TOPW)
     obj("abraj_ribs", mesh_from_bm("abraj_ribs", bmr), FIN)
     obj("abraj_bands", mesh_from_bm("abraj_bands", bml), WARM)
-    spire("abraj_spire", cx, cy, z, 588.0, 4.5, 2.2, GOLD)
-    # crescent (gold, thick), top at 601 m
-    bm = bmesh.new(); C = 593.5; RO = 7.5
-    for k in range(32):
-        a0 = radians(-120 + 240 * k / 32); a1 = radians(-120 + 240 * (k + 1) / 32)
-        w0 = 2.6 * cos(radians(-120 + 240 * k / 32) * 0.75); w1 = 2.6 * cos(radians(-120 + 240 * (k + 1) / 32) * 0.75)
-        q = [(cx + RO * sin(a0), cy, C + RO * cos(a0)), (cx + RO * sin(a1), cy, C + RO * cos(a1)),
-             (cx + (RO - w1) * sin(a1), cy, C + (RO - w1) * cos(a1)), (cx + (RO - w0) * sin(a0), cy, C + (RO - w0) * cos(a0))]
-        ring = [bm.verts.new((x, y - 0.8, z)) for x, y, z in q] + [bm.verts.new((x, y + 0.8, z)) for x, y, z in q]
+    # crescent (gold, horns up, 1.5x), sits on the spire; horn tips at 601 m
+    RO, WD, C = 11.0, 3.9, 595.5
+    spire("abraj_spire", cx, cy, z, C - RO + 1.2, 4.5, 2.4, GOLD)
+    bm = bmesh.new()
+    for k in range(40):
+        a0 = radians(60 + 240 * k / 40); a1 = radians(60 + 240 * (k + 1) / 40)
+        w0 = WD * sin((a0 - radians(60)) / 240 * 180 / 180 * pi * 0 + (a0 - radians(60)) * 180 / 240); w1 = WD * sin((a1 - radians(60)) * 180 / 240)
+        w0 = max(w0, 0.35); w1 = max(w1, 0.35)
+        q = [(cx + RO * sin(a0), C + RO * cos(a0)), (cx + RO * sin(a1), C + RO * cos(a1)),
+             (cx + (RO - w1) * sin(a1), C + (RO - w1) * cos(a1)), (cx + (RO - w0) * sin(a0), C + (RO - w0) * cos(a0))]
+        ring = [bm.verts.new((x, cy - 1.2, z_)) for x, z_ in q] + [bm.verts.new((x, cy + 1.2, z_)) for x, z_ in q]
         for f in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
             bm.faces.new([ring[i] for i in f])
     obj("crescent", mesh_from_bm("crescent", bm), GOLD)
-    bm = bmesh.new(); bm_box(bm, cx - 0.9, cy - 0.9, 586, cx + 0.9, cy + 0.9, 593.5 - RO + 1.0); obj("crescent_post", mesh_from_bm("cpost", bm), GOLD)
     aviation([(cx - 34, cy - 34, 384), (cx + 34, cy + 34, 384)])
 
 
@@ -248,4 +249,10 @@ camB.keyframe_insert("rotation_euler", frame=fA)
 sc.timeline_markers.new("B", frame=fA).camera = camB
 sc.camera = camA
 
-exec(part("# ============================================================================ render settings"), globals())
+if "--res" not in A: A += ["--res", "720"]
+exec(part("# ============================================================================ render settings", "os.makedirs(OUT, exist_ok=True)"), globals())
+sc.render.film_transparent = True                  # true coverage alpha for the sky / geometry edge
+sc.view_layers[0].use_pass_environment = True      # the sky itself, composited back in post (under the alpha)
+cy_.pixel_filter_type = "BLACKMAN_HARRIS"; cy_.filter_width = 1.5
+cy_.adaptive_min_samples = int(arg("--minspp", "8"))
+exec(part("os.makedirs(OUT, exist_ok=True)"), globals())

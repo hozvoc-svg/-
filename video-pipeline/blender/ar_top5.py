@@ -6,7 +6,7 @@ import os, sys, json, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ar_title import text_layer, put, window, ease, top_shade, F900, F800, WHITE, GOLD
+from ar_title import font, put, window, ease, top_shade, F900, F800, WHITE, GOLD
 
 W, H, FPS, SECS = 1080, 1920, 24, 15.0
 T_SPLIT = 11.5
@@ -20,6 +20,27 @@ TOWERS = [  # rank, name, place, height
     (1, "برج خليفة", "دبي، الإمارات", 828),
 ]
 CACHE = {}
+
+
+def text_layer(txt, size, color, path=F900, shadow=True, ss=3):
+    """Shaped RTL line rendered at ss x size into ONE coverage mask (no per-glyph overwrite -> no seams at the
+    joins), downsampled with Lanczos; soft drop shadow composited underneath."""
+    from PIL import ImageFilter
+    f = font(path, size * ss)
+    box = f.getbbox(txt, direction="rtl", language="ar")
+    pad = 40 * ss
+    w, h = box[2] - box[0] + 2 * pad, box[3] - box[1] + 2 * pad
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).text((pad - box[0], pad - box[1]), txt, font=f, fill=255, direction="rtl", language="ar")
+    m = m.resize((w // ss, h // ss), Image.LANCZOS)
+    W_, H_ = m.size
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    if shadow:
+        sh = Image.new("L", (W_, H_), 0); sh.paste(m.point(lambda v: v * 200 // 255), (0, 6))
+        sh = sh.filter(ImageFilter.GaussianBlur(14))
+        layer = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); layer.putalpha(sh); im.alpha_composite(layer)
+    fill = Image.new("RGBA", (W_, H_), color + (0,)); fill.putalpha(m); im.alpha_composite(fill)
+    return im
 def L(txt, size, color, path=F900):
     k = (txt, size, color, path)
     if k not in CACHE: CACHE[k] = text_layer(txt, size, color, path)
@@ -73,9 +94,9 @@ def overlay(fr, t):
             bottom_shade(fr, a)
             put(fr, badge(rank, 120), W / 2, 1170, a, dy)                    # 61 %
             put(fr, L(name, 86, WHITE), W / 2, 1268, a, dy)
-            put(fr, L(place, 44, WHITE, F800), W / 2, 1340, a * 0.9, dy)
+            put(fr, L(place, 44, WHITE, F800), W / 2, 1356, a * 0.9, dy)
             n = int(round(h * ease((t - t0 - 0.05) / 0.6)))
-            put(fr, L(f"{n} م", 96, GOLD), W / 2, 1420, a, dy)                # ends ~76 %
+            put(fr, L(f"{n} م", 96, GOLD), W / 2, 1432, a, dy)                # ends ~76 %
     else:
         u_ = (t - T_SPLIT)
         for k, (rank, name, place, h) in enumerate(TOWERS):
