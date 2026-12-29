@@ -7,10 +7,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 W, H, FPS = 1920, 1080, 30
-ALIGN = os.environ.get('ALIGN', 'align.json')
+PART = os.environ.get('PART', '1')
+PDIR = '.' if PART == '1' else f'part{PART}'
+ALIGN = os.environ.get('ALIGN', os.path.join(PDIR, 'align.json'))
 A = json.load(open(ALIGN))
 CH, ST, EN = A['characters'], A['character_start_times_seconds'], A['character_end_times_seconds']
-TEXT = ''.join(CH); DUR = EN[-1] + 1.5
+TEXT = ''.join(CH); DUR = EN[-1] + 0.05
 def t_of(p, after=0.0):
     k = TEXT.find(p)
     while k >= 0 and ST[k] < after: k = TEXT.find(p, k + 1)
@@ -316,6 +318,7 @@ OV = [('У тисяча сімсот', 'А сьогодні над', lambda c, a
       ('Людей переселили', 'А її церква', lambda c, a: toptext(c, a, 'СВІТЛОГІРСЬКЕ', None, 100)),
       ('А її церква', 'Тож Переволочна', lambda c, a: toptext(c, a, 'БЕРИСЛАВ', None, 100)),
       ('Тож Переволочна', None, lambda c, a: toptext(c, a, 'ЗНИКЛА ДВІЧІ', '1709 · 1964', 140))]
+if PART != '1': exec(open(os.path.join(PDIR, 'shots.py')).read())
 OVT = [(t_of(p), t_of(q) if q else DUR, fn) for p, q, fn in OV]
 
 def map1(c, t, lt):
@@ -336,7 +339,7 @@ def map3(c, t, lt):
     text(c, 'ДНІПРОМ УНИЗ', 560, 760, 70, MAPI, fade(lt - 1), shadow=False)
 
 # shot list: (start phrase, scene fn). Images p1..p8 — see PROMPTS.md
-_sh = [(None, 'p1'), ('Інші лежать', 'f1'), ('А одне місце', 'r1'), ('Полтавщина.', map1), ('Тут здавна', 'p2'), ('Працювала митниця', 'p3'),
+if PART == '1': _sh = [(None, 'p1'), ('Інші лежать', 'f1'), ('А одне місце', 'r1'), ('Полтавщина.', map1), ('Тут здавна', 'p2'), ('Працювала митниця', 'p3'),
        ('У квітні', 'p4'), ('І відступала', map2), ('Переправитися', 'p5'), ('Його відбудували', ('p2', 0.41, 0.4, 1.5)),
        ('І тут починається', 'p6'), ('І сплавили', 'raft'), ('Там храм', 'p7'), ('Бо в тисяча', 'p8'),
        ('А її церква', ('p7', 0.3, 0.45, 1.3)), ('Тож Переволочна', 'p1')]
@@ -392,6 +395,6 @@ if __name__ == '__main__':
     else:
         NF = int(DUR * FPS)
         p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', 'video.mp4'], stdin=subprocess.PIPE)
+                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', os.path.join(PDIR, 'video.mp4')], stdin=subprocess.PIPE)
         for f in range(NF): p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close(); p.wait(); print('dur', DUR)

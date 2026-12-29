@@ -29,3 +29,10 @@ ua/*/__pycache__/
 yt/*/*.mp4
 yt/*/*.wav
 yt/*/final.mp4
+yt/008/stories_*.mp4
+yt/008/**/video.mp4
+yt/008/video.mp4
+yt/008/**/mixed.mp4
+yt/008/mixed.mp4
+yt/008/**/bed.wav
+yt/008/bed.wav

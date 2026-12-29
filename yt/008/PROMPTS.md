@@ -234,3 +234,45 @@ Atmospheric oil painting, a ring of Copper Age clay-and-thatch houses burning at
 ```
 Atmospheric oil painting, an archaeological excavation in a Ukrainian field at golden evening: a shallow trench revealing a layer of red burnt clay, fragments of painted pottery with spiral ornaments and a small clay figurine half uncovered, brushes, a trowel and a measuring rod lying beside, wheat field and distant village behind, warm amber light, painterly brushstrokes, quiet discovery mood, 16:9, no text, no letters, no watermark
 ```
+
+## Історія 4 — Червоногород (8 картинок, 16:9)
+
+**c1 — водоспад Джурин і дві вежі в улоговині**
+```
+Atmospheric oil painting, a deep green river canyon in western Ukraine at dusk, a wide waterfall about sixteen metres high pouring over a rocky ledge, and nearby on a hill in the middle of the hollow two old ruined stone castle towers overgrown with ivy, mist rising from the falling water, first stars, deep blue and green palette with warm last light on the towers, painterly visible brushstrokes, calm mysterious mood, 16:9, no text, no letters, no watermark, no people
+```
+
+**c2 — середньовічне містечко XV ст. біля річки**
+```
+Atmospheric oil painting, a small 15th-century Eastern European market town in a deep river valley at evening: a wooden town hall, a market square with stalls and craftsmen's workshops, whitewashed and timber houses with steep roofs, a small stone church, a river winding below, warm lantern light in windows, soft mist, deep blue sky with amber horizon, painterly brushstrokes, peaceful lively mood, small distant figures, 16:9, no text, no letters, no watermark
+```
+
+**c3 — кам'яний замок XVII ст. на пагорбі в улоговині**
+```
+Atmospheric oil painting, an early 17th-century stone castle with four round towers standing on a steep hill in the centre of a deep river hollow, surrounded by a winding river and steep wooded slopes, banners on the towers, morning fog in the valley, soft golden sunrise, painterly visible brushstrokes, majestic quiet mood, 16:9, no text, no letters, no watermark
+```
+
+**c4 — замок у руїнах після 1648 року (без людей)**
+```
+Atmospheric oil painting, a damaged 17th-century stone castle on a hill after a siege, collapsed walls and roofless towers, thin smoke drifting from the ruins, a grey overcast sky, the river and wooded slopes below, crows in the distance, no people, no bodies, muted grey-brown palette with a pale cold light, painterly brushstrokes, sombre quiet mood, 16:9, no text, no letters, no watermark
+```
+
+**c5 — палац Понінських на старих мурах, XIX ст.**
+```
+Atmospheric oil painting, a romantic 19th-century neo-gothic palace built on the old walls of a castle, two ancient round towers incorporated into it, tall pointed windows glowing warm, a landscaped park with old trees and paths, a small waterfall nearby, summer evening, soft mist, deep blue sky with golden sunset, painterly brushstrokes, elegant nostalgic mood, 16:9, no text, no letters, no watermark
+```
+
+**c6 — княгиня в палаці, 1930-ті (зі спини)**
+```
+Atmospheric oil painting, an elderly aristocratic woman in a dark 1930s dress standing by a tall arched window in an old palace room, seen from behind, looking out at a waterfall and a park at dusk, a writing desk with letters and an oil lamp, faded wallpaper and family portraits, warm amber lamplight and cool blue window light, painterly brushstrokes, quiet melancholic mood, 16:9, no text, no letters, no watermark
+```
+
+**c7 — руїни костелу і поросла стежка**
+```
+Atmospheric oil painting, ruins of a small baroque stone Catholic church in a deep green valley, roofless walls with an empty arched window, ivy and young trees growing inside, an overgrown path and old gravestones nearby, soft evening light through the trees, light mist, muted green and stone palette with warm highlights, painterly brushstrokes, peaceful forgotten mood, 16:9, no text, no letters, no watermark, no people
+```
+
+**c8 — дві вежі вночі під місяцем, шум води**
+```
+Atmospheric oil painting, two lonely ruined stone castle towers on a grassy hill at night, full moon above, the silver ribbon of a waterfall glowing in the moonlight nearby, mist filling the deep valley, fireflies in the grass, deep blue palette with soft silver light, painterly visible brushstrokes, calm dreamlike mood, 16:9, no text, no letters, no watermark, no people
+```
